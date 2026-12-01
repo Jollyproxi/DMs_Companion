@@ -108,6 +108,8 @@ Merge feature pull requests into `main`. When you are ready to publish, open a G
 
 Before opening the promotion PR, set `VERSION` on `main` to the intended release tag. Use `vM.m.f` (major, minor, fix), for example `v1.2.3`. The promotion check rejects an existing tag. Merging the PR publishes the ZIPs in a GitHub Release with that tag and title at the merged commit. Pull requests and manual workflow runs build preview packages.
 
+See [VERSIONING.md](VERSIONING.md) for the versioning policy and release checklist, and [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
 ---
 
 ## Work in Progress & Contributions
