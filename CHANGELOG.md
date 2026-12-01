@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to `DMs_Companion` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to the versioning rules defined in [`VERSIONING.md`](VERSIONING.md).
+
+## [Unreleased]
+
+## [v0.1.1] - 2026-12-01
+
+### Added
+
+* Added [`VERSIONING.md`](VERSIONING.md) and [`CHANGELOG.md`](CHANGELOG.md) documenting the `vM.m.f` versioning policy, release promotion workflow, and change history.
+
+### Changed
+
+* Assigned repository-wide code ownership via `.github/CODEOWNERS` (#12).
+
+## [v0.1.0] - 2026-11-24
+
+### Added
+
+* Initial multi-language `DMs_Companion` toolkit (`it`, `en-gb`, `fr`, `de`) built on the Ten-Tome World Architecture and notarial-fidelity principles, with automated orphan language-branch synchronisation ([`.github/workflows/sync-language-branches.yml`](.github/workflows/sync-language-branches.yml)).
+* 14 modular Agent Skills across all four locales: world initialisation, structure validation, mandatory proper-name linking, session minutes with NotebookLM/LLM structured transcription prompt, pre-transcription spelling-only glossary, PC/NPC character dossiers, unique magic items, step-by-step and full-file lore audits, review status dashboard, setting bible & JSON structure synchronisation, customs/festivals/events, Markwhen graphical timelines, and campaign knowledge & rumour register (#3, #5).
+* Standalone Campaign Archivist agent definitions generated and verified via [`scripts/sync_agents.py`](scripts/sync_agents.py) across VS Code Copilot, Google Antigravity, OpenAI Codex, Claude Code, Cursor, OpenCode, and Gemini CLI.
+* Localised usage guides ([`USAGE.md`](locales/en-gb/USAGE.md), [`GUIDA-UTILIZZO.md`](locales/it/GUIDA-UTILIZZO.md), [`GUIDE-UTILISATION.md`](locales/fr/GUIDE-UTILISATION.md), [`NUTZUNGSANLEITUNG.md`](locales/de/NUTZUNGSANLEITUNG.md)), [`CONTRIBUTING.md`](CONTRIBUTING.md), and CC BY-NC-SA 4.0 [`LICENSE`](LICENSE).
+* Automated release packaging workflow ([`.github/workflows/release-packages.yml`](.github/workflows/release-packages.yml) and [`scripts/build_packages.py`](scripts/build_packages.py)) building 28 per-language, per-harness ZIP archives and publishing versioned GitHub Releases from the `release` branch using [`VERSION`](VERSION) (#8, #10).
+
+### Changed
+
+* Generalised NPC archive conventions and character organisation across locales.
+* Standardised structured multi-choice question tools across VS Code Copilot, Claude Code, Google Antigravity, and OpenAI Codex with plain-chat fallbacks.
+* Parameterised installation instructions by language and documented `main` → `release` pull request promotion (#8).
+
+### Fixed
+
+* Removed unsupported `call_mcp_tool` references from standalone agent definitions across locales.
+* Fixed installation examples, multi-choice Codex prompts, version synchronisation, and minor typos across locales.
+
+[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...HEAD
+[v0.1.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.0...v0.1.1
+[v0.1.0]: https://github.com/Jollyproxi/DMs_Companion/releases/tag/v0.1.0
