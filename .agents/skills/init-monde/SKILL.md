@@ -36,6 +36,8 @@ Avant de créer des fichiers ou des dossiers, posez au MJ les questions suivante
    - Options : *Utiliser les noms et la structure standard* (recommandé), *Personnaliser sur demande* — le cas échéant, demandez au MJ les choix souhaités (parmi : `<plans>/` et `<pantheon>/` dans `01_cosmologie/` ; branches supplémentaires `11_+` ou juridictions dans `04_droit_et_lois/` ; noms `Joueurs/`/`Non_Joueurs/`, regroupement PJ par campagne ou groupe dans `05_personnages/` ; `<groupes_lieux>/` dans `06_lieux/` ; `<groupes_factions>/` dans `07_factions/` ; nom du Tome VIII `08_...` et `<categories>/` ; `<campagnes>/` et `<sessions>/` dans `09_chroniques/`).
 
 9. Pour les nouveaux projets, utilisez par défaut `<Zone_de_reference>/<Lieu_de_reference>/<Nom_PNJ>.md` sous la racine des PNJ, avec un index à la racine et à chaque niveau utilisé. La zone peut être une région ou un autre regroupement stable défini par le projet. Le classement suit le lien géographique ou narratif documenté. Présentez cette base et recueillez les éventuelles adaptations des noms, niveaux, catégories et du traitement des données incertaines. Passez à une archive à plat à la demande explicite du MJ. Dans ce cas, placez les fiches directement à la racine des PNJ avec un seul index pour l’archive. Consignez la convention dans le README du tome des personnages.
+10. **`support_obsidian`**: *Souhaitez-vous également configurer ce dossier comme un Vault Obsidian ?*
+   - Options : *Non (Markdown standard uniquement)*, *Oui — Niveau 1 (Obsidian-Ready : `.obsidian/app.json` avec liens Markdown relatifs et filtres d'exclusion des dossiers IA)*, *Oui — Niveau 1 + 2 (Obsidian-Enhanced : ajoute le frontmatter YAML synchronisé avec les badges `🛡️`, les callouts repliables pour les secrets du MJ et un tableau de bord Obsidian optionnel)*.
 
 ---
 
@@ -65,7 +67,12 @@ Une fois les réponses du MJ reçues, générez la structure modulaire à l'aide
    Chaque dossier reçoit un `README.md` doté de l'index thématique initial et du badge d'état :
    `> 🛡️ *Vérifié : [DATE_DU_JOUR] | Modifié : [DATE_DU_JOUR]*`
 
-4. **Validation Finale** :
+4. **Configuration Obsidian (si demandée à la question 10)** :
+   Suivez [obsidian-vault](./references/obsidian-vault.md) :
+   - Avec **Niveau 1** ou **Niveau 1 + 2** : créez `.obsidian/app.json` (uniquement s'il n'existe pas encore ; sinon affichez les clés à fusionner sans écraser).
+   - Avec **Niveau 1 + 2** : consignez le mode dans le `README.md` racine de l'univers, activez le frontmatter YAML synchronisé avec les badges `🛡️`, utilisez des callouts repliables (`> [!warning]- Secret MJ`) pour les secrets du MJ et créez `TABLEAU_DE_BORD_OBSIDIAN.md` sur demande.
+
+5. **Validation Finale** :
    Une fois la création terminée, appelez la compétence `valider-structure` afin de certifier que l'arborescence est complète et dépourvue de liens brisés.
 
 ## Ragots et rumeurs
