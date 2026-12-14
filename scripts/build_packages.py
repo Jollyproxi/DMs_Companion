@@ -27,7 +27,9 @@ def build_packages(output):
         if not any(skills.glob("*/SKILL.md")):
             raise ValueError(f"No skills found in {skills}")
         skill_files = sorted(path for path in skills.rglob("*") if path.is_file())
-        guide, = sorted(set(locale.glob("*.md")) - {locale / "AGENTS.md", locale / "CLAUDE.md"})
+        guides = sorted(set(locale.glob("*.md")) - {locale / "AGENTS.md", locale / "CLAUDE.md"})
+        if not guides:
+            raise ValueError(f"No guide files found in {locale}")
         for harness, (instructions, skill_dir, agent_pattern) in HARNESSES.items():
             source = "CLAUDE.md" if harness == "claude-code" else "AGENTS.md"
             files = {instructions: locale / source}
@@ -44,7 +46,8 @@ def build_packages(output):
                     if path.suffix == ".md":
                         data = data.replace(b".agents/skills", skill_dir.encode())
                     package.writestr(name, data)
-                package.write(guide, f"docs/DMs_Companion/{guide.name}")
+                for guide in guides:
+                    package.write(guide, f"docs/DMs_Companion/{guide.name}")
                 package.write(ROOT / "LICENSE", "docs/DMs_Companion/LICENSE")
 
 

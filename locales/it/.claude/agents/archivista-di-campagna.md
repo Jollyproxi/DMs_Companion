@@ -152,6 +152,14 @@ Per Dante resta in uso `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` sotto la ra
 
 Gestisci le voci del tomo 03 separatamente dai fatti, anche durante consultazione, verbalizzazione e sincronizzazione di Bibbia, JSON e timeline. `03_societa_e_politica/pettegolezzi_e_dicerie/` · `conoscenze-campagna`.
 
+## Compatibilità Obsidian (Opzionale)
+
+- Mantieni sempre i link Markdown relativi standard (`[Nome](percorso/relativo/file.md)`); non introdurre `[[wikilink]]`.
+- Escludi `.obsidian/` dalle scansioni del canone e dai controlli sui file orfani.
+- Se il mondo adotta il frontmatter YAML opzionale (Livello 2, registrato nel `README.md` radice), mantieni le date `verificato` e `modificato` sincronizzate con il badge `> 🛡️` a ogni creazione, modifica o audit.
+- Se il mondo usa callout per i segreti DM (Livello 2), usa blocchi collassabili (`> [!warning]- Segreto DM`) preservando le etichette di `conoscenze-campagna`.
+- Per `10_timeline/`, su richiesta collega o incorpora gli export HTML generati in `esportazioni/`.
+
 ## Specifiche del client
 
 - Usa `AskUserQuestion` se disponibile e consentito, altrimenti chiedi in chat.

@@ -3,6 +3,7 @@
 Everything you need to install **DMs_Companion** and put the **Campaign Archivist** to work at your table: installation, first steps, a complete reference of all **14 skills**, typical workflows, troubleshooting, and FAQ.
 
 * Project overview and licensing: [README.md](README.md)
+* Using with Obsidian (zero-Git dual-app workflow, Vault config, YAML & callouts): [OBSIDIAN-GUIDE.md](OBSIDIAN-GUIDE.md)
 * How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md)
 * Localised copies of this guide: [Italiano](locales/it/GUIDA-UTILIZZO.md) · [Français](locales/fr/GUIDE-UTILISATION.md) · [Deutsch](locales/de/NUTZUNGSANLEITUNG.md)
 
@@ -73,6 +74,7 @@ To download a full language branch, switch the branch selector on GitHub from `m
 | `.agents/agents/*.md` | The same persona in Antigravity format (primary agent + subagent, native structured questions). |
 | `.agents/skills/<skill>/SKILL.md` | The 14 modular skills (plus `references/` templates). |
 | `USAGE.md` | This guide. |
+| `OBSIDIAN-GUIDE.md` | Using the toolkit alongside an Obsidian Vault (Levels 1 & 2). |
 
 ### Harness Notes
 
@@ -83,6 +85,7 @@ To download a full language branch, switch the branch selector on GitHub from `m
 | **Claude Code** | `CLAUDE.md` is auto-loaded. If skills are not detected, copy or symlink `.agents/skills/*` into `.claude/skills/`. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` and `.agents/skills/` are auto-discovered; just ask in natural language. |
 | **Optional extras** | Graphify MCP (cross-link graphing) and the Markwhen CLI/extension (`@markwhen/mw`) for timeline rendering. Everything works without them. |
+| **Obsidian Vault** | Point Obsidian and your AI assistant at the **same folder** ([OBSIDIAN-GUIDE.md](OBSIDIAN-GUIDE.md)). `init-world` supports Level 1 (`.obsidian/app.json` with relative Markdown links and ignore filters) and Level 2 (synced YAML Properties, collapsible DM-secret callouts, starter dashboard). |
 
 ---
 

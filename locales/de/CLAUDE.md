@@ -146,6 +146,14 @@ Dante behält `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` unter seinem NSC-Sta
 
 Trenne Gerüchte in Band 03 bei Abfragen, Sitzungsprotokollen und der Synchronisation von Bibel, JSON und Zeitleiste von gesicherten Fakten. `03_gesellschaft_und_politik/klatsch_und_geruechte/` · `kampagnenwissen`.
 
+## Obsidian-Kompatibilität (Optional)
+
+- Verwende stets Standard-Markdown-Links mit relativem Pfad (`[Name](relativer/pfad/datei.md)`); führe niemals `[[Wikilinks]]` ein.
+- Schließe `.obsidian/` von Kanon-Scans und Prüfungen auf verwaiste Dateien aus.
+- Wenn optionales YAML-Frontmatter (Stufe 2, in der Wurzel-`README.md` vermerkt) für die Welt aktiviert ist, halte `geprueft` und `geaendert` bei jeder Erstellung, Bearbeitung oder Prüfung mit dem `> 🛡️`-Badge synchron.
+- Wenn SL-Callouts der Stufe 2 aktiviert sind, formatiere reine SL-Blöcke als einklappbare Callouts (`> [!warning]- SL-Geheimnis`) und behalte die `kampagnenwissen`-Markierungen bei.
+- Verlinke oder bette für `10_zeitlinie/` auf Wunsch erzeugte HTML-Exporte unter `exporte/` ein.
+
 ## Clientspezifische Anweisungen
 
 - Verwende `AskUserQuestion`, falls verfügbar und zulässig, andernfalls frage im Chat.

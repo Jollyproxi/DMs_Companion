@@ -145,3 +145,11 @@ Dante retains `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` under its NPC root.
 ## Gossip and rumours
 
 Keep accounts in tome 03 separate from facts during lookup, session reporting and synchronisation of the Bible, JSON and timeline. `03_society_and_politics/gossip_and_rumours/` · `campaign-knowledge`.
+
+## Obsidian Compatibility (Optional)
+
+- Always preserve standard relative Markdown links (`[Name](relative/path/file.md)`); never introduce `[[wikilinks]]`.
+- Exclude `.obsidian/` from canon scans and orphan-file checks.
+- When optional YAML frontmatter (Level 2, recorded in the root `README.md`) is enabled for the world, keep `verified` and `modified` dates synchronised with the `> 🛡️` badge on every creation, edit, or audit.
+- When Level 2 DM-secret callouts are enabled, format DM-only blocks as collapsible callouts (`> [!warning]- DM Secret`) while preserving `campaign-knowledge` labels.
+- For `10_timeline/`, link or embed generated HTML exports under `exports/` when requested.
