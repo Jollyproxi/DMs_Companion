@@ -36,6 +36,8 @@ Before creating files or directories, ask the DM the following questions (using 
    - Options: *Use standard names and layout* (recommended), *Customise on request* — if selected, ask the DM which customisations they want (from: `<planes>/` and `<pantheon>/` in `01_cosmology/`; extra branches `11_+` or jurisdictions in `04_law_and_statutes/`; `Player_Characters/`/`Non_Player_Characters/` names, PC grouping by campaign or party, in `05_characters/`; `<location_groups>/` in `06_locations/`; `<faction_groups>/` in `07_factions/`; Tome VIII name `08_...` and `<categories>/`; `<campaigns>/` and `<sessions>/` in `09_chronicles/`).
 
 9. For new projects, start with `<Reference_area>/<Reference_location>/<NPC_Name>.md` under the NPC root, with an index in the root and at each level used. The area can be a region or another stable grouping defined by the project. Placement follows the documented geographical or narrative connection. Present this as the default and collect any changes to names, levels, categories and handling of unresolved details. Use a flat archive only at the GM’s explicit request. In that case, keep the sheets directly under the NPC root with one archive index. Record the convention in the character volume README.
+10. **`obsidian_support`**: *Would you like to configure this folder as an Obsidian Vault as well?*
+   - Options: *No (standard Markdown only)*, *Yes — Level 1 (Obsidian-Ready: `.obsidian/app.json` with relative Markdown links and AI-folder ignore filters)*, *Yes — Level 1 + 2 (Obsidian-Enhanced: adds YAML frontmatter synced with `🛡️` badges, collapsible DM-secret callouts, and an optional Obsidian dashboard)*.
 
 ---
 
@@ -65,7 +67,12 @@ Once the DM's answers are received, generate the modular structure using file-wr
    Each directory receives a `README.md` with an initial thematic index and status badge:
    `> 🛡️ *Verified: [TODAY_DATE] | Modified: [TODAY_DATE]*`
 
-4. **Final Validation**:
+4. **Obsidian Setup (if requested in question 10)**:
+   Follow [obsidian-vault](./references/obsidian-vault.md):
+   - With **Level 1** or **Level 1 + 2**: create `.obsidian/app.json` (only if it does not already exist; otherwise present the keys to merge without overwriting).
+   - With **Level 1 + 2**: record the Obsidian mode in the world's root `README.md`, enable YAML frontmatter synced with `🛡️` badges, use collapsible callouts (`> [!warning]- DM Secret`) for DM-only secrets, and create `OBSIDIAN_DASHBOARD.md` on request.
+
+5. **Final Validation**:
    Once creation is complete, invoke the `validate-structure` skill to certify that the directory tree is complete and free of broken links.
 
 ## Gossip and rumours
