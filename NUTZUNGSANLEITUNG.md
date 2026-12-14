@@ -3,6 +3,7 @@
 Alles, was Sie brauchen, um den **Kampagnen-Archivar** an Ihrem Spieltisch arbeiten zu lassen: Installation, erste Schritte, vollständige Referenz aller **14 Fähigkeiten**, typische Arbeitsabläufe, Fehlerbehebung und FAQ.
 
 * Lokalisierte Fassungen dieser Anleitung: [Italiano](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/it/GUIDA-UTILIZZO.md) · [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) — siehe auch das projekteigene [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) auf dem `main`-Branch.
+* Du nutzt **Obsidian**? Siehe [OBSIDIAN-ANLEITUNG.md](OBSIDIAN-ANLEITUNG.md) (Einrichtung ohne Git, Stufe-1-Vault-Konfiguration und Stufe-2-Funktionen wie YAML, Callouts und Dashboard).
 
 ---
 
@@ -43,8 +44,9 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Einstiegspunkt für Claude Code. |
 | `.github/agents/kampagnen-archivar.agent.md` | Die Persona *Kampagnen-Archivar* (Eintrag im Agenten-Auswahlmenü von VS Code). |
 | `.agents/agents/kampagnen-archivar.md` | Dieselbe Persona im Antigravity-Format: Hauptagent und Subagent, mit nativen strukturierten Rückfragen. |
-| `.agents/skills/<faehigkeit>/SKILL.md` | Die 13 modularen Fähigkeiten (plus Vorlagen unter `references/`). |
+| `.agents/skills/<faehigkeit>/SKILL.md` | Die 14 modularen Fähigkeiten (plus Vorlagen unter `references/`). |
 | `NUTZUNGSANLEITUNG.md` | Diese Anleitung. |
+| `OBSIDIAN-ANLEITUNG.md` | Nutzung eines Obsidian-Vaults zusammen mit dem Kampagnen-Archivar (Stufe 1 & 2). |
 
 ### Hinweise je Harness
 
@@ -55,6 +57,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | **Claude Code** | `CLAUDE.md` wird automatisch geladen. Werden die Fähigkeiten nicht erkannt, kopieren Sie `.agents/skills/*` nach `.claude/skills/` oder erstellen Sie einen Symlink. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` und `.agents/skills/` werden automatisch erkannt; fragen Sie einfach in natürlicher Sprache. |
 | **Optionale Erweiterungen** | Graphify MCP (Querverlinkungs-Graph) und die Markwhen-CLI/-Erweiterung (`@markwhen/mw`) für den Timeline-Render. Alles funktioniert auch ohne sie. |
+| **Obsidian-Vault** | Öffne **denselben Ordner** in Obsidian und in deinem KI-Assistenten ([OBSIDIAN-ANLEITUNG.md](OBSIDIAN-ANLEITUNG.md)). `welt-initialisieren` unterstützt Stufe 1 (`.obsidian/app.json` mit relativen Markdown-Links und Ausschlussfiltern) sowie Stufe 2 (synchronisiertes YAML-Frontmatter, einklappbare SL-Geheimnis-Callouts, Starter-Dashboard). |
 
 ---
 

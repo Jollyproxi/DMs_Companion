@@ -80,7 +80,7 @@ Dieses Register dokumentiert den Fortschritt der formellen Lore-Prüfung und erf
 
 ## 3. Operatives Verfahren
 
-1. **Scan**: Durchsuche rekursiv alle relevanten `.md`-Dateien im Workspace unter Ausschluss technischer Verzeichnisse (z. B. `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Auslesen der Flags**: Ermittle in jeder Datei `🛡️`-Badges, `Geprüft`- und `Geändert`-Daten sowie `[VOM_SL_ZU_DEFINIEREN]`-Markierungen.
+1. **Scan**: Durchsuche rekursiv alle relevanten `.md`-Dateien im Workspace unter Ausschluss technischer Verzeichnisse (z. B. `.git`, `.agents`, `.github`, `.claude`, `.codex`, `.obsidian`, `node_modules`, `graphify-out`).
+2. **Auslesen der Flags**: Ermittle in jeder Datei `🛡️`-Badges, `Geprüft`- und `Geändert`-Daten sowie `[VOM_SL_ZU_DEFINIEREN]`-Markierungen. Wenn optionales YAML-Frontmatter (Obsidian Stufe 2) für die Welt aktiviert ist, prüfe außerdem die Konsistenz zwischen den Daten im YAML-Frontmatter und den Inline-`🛡️`-Badges und melde etwaige Abweichungen.
 3. **Statistikberechnung**: Berechne Zählwerte und Quoten für jeden der zehn kanonischen Bände (mit gesonderter Ausweisung für die Unterserie `braeuche_feste_und_ereignisse/`).
 4. **Schreiben / Aktualisieren**: Erstelle oder aktualisiere `PRUEFUNGSSTATUS.md` im Wurzelverzeichnis des Workspace.
