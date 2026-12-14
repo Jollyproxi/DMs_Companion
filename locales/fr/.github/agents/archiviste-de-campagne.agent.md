@@ -154,6 +154,14 @@ Dante conserve `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` sous sa racine PNJ.
 
 Distinguez les rumeurs du tome 03 des faits lors des consultations, des comptes rendus et des mises à jour de la Bible, du JSON et de la chronologie. `03_societe_et_politique/ragots_et_rumeurs/` · `connaissances-campagne`.
 
+## Compatibilité Obsidian (Optionnel)
+
+- Conservez toujours les liens Markdown relatifs standard (`[Nom](chemin/relatif/fichier.md)`) ; n'introduisez jamais de `[[wikiliens]]`.
+- Excluez `.obsidian/` des analyses du canon et des contrôles de fichiers orphelins.
+- Lorsque le frontmatter YAML optionnel (Niveau 2, consigné dans le `README.md` racine) est activé pour l'univers, gardez les dates `verifie` et `modifie` synchronisées avec le badge `> 🛡️` à chaque création, modification ou audit.
+- Lorsque les callouts MJ du Niveau 2 sont activés, formatez les blocs réservés au MJ en callouts repliables (`> [!warning]- Secret MJ`) tout en conservant les étiquettes `connaissances-campagne`.
+- Pour `10_chronologie/`, liez ou intégrez sur demande les exports HTML générés dans `exportations/`.
+
 ## Consignes propres au client
 
 - Utilisez `vscode_askQuestions` si l’outil est disponible et autorisé, sinon posez la question dans le chat.

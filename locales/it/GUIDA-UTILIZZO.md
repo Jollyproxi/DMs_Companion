@@ -3,6 +3,7 @@
 Tutto ciò che serve per mettere a lavoro l'**Archivista di Campagna** al tuo tavolo: installazione, primi passi, riferimento completo delle **14 skill**, flussi di lavoro tipici, risoluzione dei problemi e FAQ.
 
 * Copie localizzate di questa guida: [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) · [Deutsch](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/de/NUTZUNGSANLEITUNG.md) — vedi anche il [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) di progetto sul branch `main`.
+* Usi **Obsidian**? Consulta la guida dedicata [GUIDA-OBSIDIAN.md](GUIDA-OBSIDIAN.md) (setup senza Git, configurazione Vault Livello 1 e funzioni Livello 2 con YAML, callout e dashboard).
 
 ---
 
@@ -46,6 +47,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `.agents/agents/archivista-di-campagna.md` | La stessa persona in formato Antigravity: agente primario e subagent, con domande strutturate native. |
 | `.agents/skills/<skill>/SKILL.md` | Le 14 skill modulari (più i template in `references/`). |
 | `GUIDA-UTILIZZO.md` | Questa guida. |
+| `GUIDA-OBSIDIAN.md` | Guida per usare il Vault Obsidian insieme all'Archivista AI (Livelli 1 e 2). |
 
 ### Note per Harness
 
@@ -57,6 +59,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | **OpenAI Codex** | Apri la cartella della campagna. Per una skill scrivi «Usa `$verbale-sessione` per intervistarmi». Per delegare un compito scrivi «Usa il subagente `archivista-di-campagna` per controllare il verbale». |
 | **Cursor / OpenCode / Gemini CLI** | `AGENTS.md` e `.agents/skills/` vengono scoperti automaticamente; basta chiedere in linguaggio naturale. |
 | **Estensioni opzionali** | Graphify MCP (grafia dei cross-link) e la CLI/estensione Markwhen (`@markwhen/mw`) per il rendering delle timeline. Tutto funziona anche senza. |
+| **Obsidian Vault** | Apri la **stessa cartella** in Obsidian e nel tuo assistente AI ([GUIDA-OBSIDIAN.md](GUIDA-OBSIDIAN.md)). `init-mondo` supporta il Livello 1 (`.obsidian/app.json` con link relativi e filtri di esclusione) e il Livello 2 (frontmatter YAML sincronizzato, callout collassabili per segreti DM, dashboard iniziale). |
 
 ---
 

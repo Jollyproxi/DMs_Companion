@@ -22,3 +22,6 @@ __pycache__/
 
 # Local scripts (non versionated)
 *.ps1
+
+# Local planning notes
+plans/

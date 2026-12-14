@@ -3,6 +3,7 @@
 Everything you need to put the **Campaign Archivist** to work at your table: installation, first steps, a complete reference of all **14 skills**, typical workflows, troubleshooting, and FAQ.
 
 * Localised copies of this guide: [Italiano](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/it/GUIDA-UTILIZZO.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) · [Deutsch](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/de/NUTZUNGSANLEITUNG.md) — see also the project-level [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) on the `main` branch.
+* Using **Obsidian**? See [OBSIDIAN-GUIDE.md](OBSIDIAN-GUIDE.md) for the zero-Git dual-app setup, Level 1 Vault config, and Level 2 YAML/callout/dashboard features.
 
 ---
 
@@ -43,8 +44,9 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Claude Code entry point. |
 | `.github/agents/campaign-archivist.agent.md` | The *Campaign Archivist* persona (agent picker entry in VS Code). |
 | `.agents/agents/campaign-archivist.md` | The same persona in Antigravity format: primary agent and subagent, with native structured questions. |
-| `.agents/skills/<skill>/SKILL.md` | The 13 modular skills (plus `references/` templates). |
+| `.agents/skills/<skill>/SKILL.md` | The 14 modular skills (plus `references/` templates). |
 | `USAGE.md` | This guide. |
+| `OBSIDIAN-GUIDE.md` | Using an Obsidian Vault alongside the Campaign Archivist (Levels 1 & 2). |
 
 ### Harness Notes
 
@@ -55,6 +57,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | **Claude Code** | `CLAUDE.md` is auto-loaded. If skills are not detected, copy or symlink `.agents/skills/*` into `.claude/skills/`. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` and `.agents/skills/` are auto-discovered; just ask in natural language. |
 | **Optional extras** | Graphify MCP (cross-link graphing) and the Markwhen CLI/extension (`@markwhen/mw`) for timeline rendering. Everything works without them. |
+| **Obsidian Vault** | Point Obsidian and your AI assistant at the **same folder** ([OBSIDIAN-GUIDE.md](OBSIDIAN-GUIDE.md)). `init-world` supports Level 1 (`.obsidian/app.json` with relative Markdown links and ignore filters) and Level 2 (synced YAML Properties, collapsible DM-secret callouts, starter dashboard). |
 
 ---
 

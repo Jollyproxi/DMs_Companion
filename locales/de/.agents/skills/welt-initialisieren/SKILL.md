@@ -36,6 +36,8 @@ Stelle dem SL vor dem Anlegen von Dateien oder Ordnern folgende Fragen (mit dem 
    - Optionen: *Standardnamen und -struktur verwenden* (empfohlen), *Auf Wunsch anpassen* — falls gewählt, frage den SL nach den gewünschten Anpassungen (aus: `<ebenen>/` und `<pantheon>/` in `01_kosmologie/`; zusätzliche Rechtsgebiete `11_+` oder Gerichtsbarkeiten in `04_recht_und_gesetze/`; Namen `Spielercharaktere/`/`Nichtspielercharaktere/`, SC-Gruppierung nach Kampagne oder Gruppe in `05_charaktere/`; `<ortsgruppen>/` in `06_orte/`; `<fraktionsgruppen>/` in `07_fraktionen/`; Band-VIII-Name `08_...` und `<kategorien>/`; `<kampagnen>/` und `<sitzungen>/` in `09_chroniken/`).
 
 9. Verwende für neue Projekte standardmäßig `<Bezugsgebiet>/<Bezugsort>/<NSC_Name>.md` unter dem NSC-Stammordner, mit einem Index im Stammordner und auf jeder genutzten Ebene. Das Gebiet kann eine Region oder eine andere dauerhafte, vom Projekt definierte Gruppierung sein. Die Ablage folgt der belegten geografischen oder erzählerischen Bindung. Stelle die Standardstruktur vor und erfasse gewünschte Anpassungen an Namen, Ebenen, Kategorien und am Umgang mit ungeklärten Angaben. Verwende eine flache Ablage nur auf ausdrücklichen Wunsch der SL. Lege dann die Bögen direkt im NSC-Stammordner mit einem einzigen Archivindex ab. Halte die Konvention im README des Charakterbands fest.
+10. **`obsidian_unterstuetzung`**: *Möchtest du diesen Ordner auch als Obsidian-Vault einrichten?*
+   - Optionen: *Nein (nur Standard-Markdown)*, *Ja — Stufe 1 (Obsidian-Ready: `.obsidian/app.json` mit relativen Markdown-Links und Ausschlussfiltern für KI-Ordner)*, *Ja — Stufe 1 + 2 (Obsidian-Enhanced: ergänzt mit `🛡️`-Badges synchronisiertes YAML-Frontmatter, einklappbare SL-Geheimnis-Callouts und ein optionales Obsidian-Dashboard)*.
 
 ---
 
@@ -65,7 +67,12 @@ Erzeuge nach Erhalt der Antworten des SL die modulare Struktur mithilfe der Schr
    Jeder Ordner erhält eine `README.md` mit thematischem Eingangsindex und Status-Badge:
    `> 🛡️ *Geprüft: [HEUTIGES_DATUM] | Geändert: [HEUTIGES_DATUM]*`
 
-4. **Abschließende Validierung**:
+4. **Obsidian-Einrichtung (falls in Frage 10 gewünscht)**:
+   Folge [obsidian-vault](./references/obsidian-vault.md):
+   - Bei **Stufe 1** oder **Stufe 1 + 2**: lege `.obsidian/app.json` an (nur wenn noch nicht vorhanden; andernfalls zeige die zusammenzuführenden Schlüssel ohne Überschreiben).
+   - Bei **Stufe 1 + 2**: vermerke den Modus in der Wurzel-`README.md` der Welt, aktiviere mit `🛡️`-Badges synchronisiertes YAML-Frontmatter, nutze einklappbare Callouts (`> [!warning]- SL-Geheimnis`) für SL-Geheimnisse und lege auf Wunsch `OBSIDIAN_DASHBOARD.md` an.
+
+5. **Abschließende Validierung**:
    Rufe nach Abschluss der Erstellung den Skill `struktur-validieren` auf, um sicherzustellen, dass der Verzeichnisbaum vollständig und frei von defekten Links ist.
 
 ## Klatsch und Gerüchte

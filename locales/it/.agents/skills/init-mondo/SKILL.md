@@ -36,6 +36,8 @@ Prima di creare file o cartelle, poni al Master le seguenti domande (usando lo s
    - Opzioni: *Usa i nomi e la struttura standard* (consigliato), *Personalizza su richiesta* — se scelto, chiedi al Master quali personalizzazioni vuole (tra: `<piani>/` e `<pantheon>/` in `01_cosmologia/`; branche extra `11_+` o giurisdizioni in `04_diritto_e_leggi/`; nomi `Giocanti/`/`Non-Giocanti/`, raggruppamento PG per campagna o party in `05_personaggi/`; `<gruppi_luoghi>/` in `06_luoghi/`; `<gruppi_fazioni>/` in `07_fazioni/`; nome tomo VIII `08_...` e `<categorie>/`; `<campagne>/` e `<sessioni>/` in `09_cronache/`).
 
 9. Per i nuovi progetti usa come base `<Area_di_riferimento>/<Luogo_di_riferimento>/<Nome_PNG>.md` sotto la radice PNG, con un indice alla radice e ai livelli utilizzati. L’area può essere una regione o un altro raggruppamento stabile definito dal progetto. La collocazione segue il legame geografico o narrativo documentato. Presenta la struttura come base e raccogli eventuali personalizzazioni di nomi, livelli, categorie e gestione dei dati incerti. Passa a un archivio piatto solo su richiesta esplicita del Master. In quel caso salva le schede direttamente nella radice PNG e mantieni un solo indice per l’archivio. Registra la convenzione nel README del tomo dei personaggi.
+10. **`supporto_obsidian`**: *Vuoi configurare questa cartella anche come Vault di Obsidian?*
+   - Opzioni: *No (solo Markdown standard)*, *Sì — Livello 1 (Obsidian-Ready: `.obsidian/app.json` con link Markdown relativi e filtri per cartelle AI)*, *Sì — Livello 1 + 2 (Obsidian-Enhanced: aggiunge frontmatter YAML sincronizzato coi badge `🛡️`, callout collassabili per segreti DM e dashboard Obsidian opzionale)*.
 
 ---
 
@@ -65,7 +67,12 @@ Una volta ricevute le risposte del Master, genera la struttura modulare utilizza
    Ogni cartella riceve un `README.md` con l'indice tematico iniziale e il badge di stato:
    `> 🛡️ *Verificato: [DATA_ODIERNA] | Modificato: [DATA_ODIERNA]*`
 
-4. **Validazione Finale**:
+4. **Configurazione Obsidian (se richiesta al punto 10)**:
+   Applica le istruzioni di [obsidian-vault](./references/obsidian-vault.md):
+   - Con **Livello 1** o **Livello 1 + 2**: crea `.obsidian/app.json` (solo se non esiste già; altrimenti mostra le chiavi da unire senza sovrascrivere).
+   - Con **Livello 1 + 2**: registra la modalità nel `README.md` radice del mondo, abilita il frontmatter YAML sincronizzato con i badge `🛡️`, usa callout collassabili (`> [!warning]- Segreto DM`) per i segreti DM e genera `DASHBOARD_OBSIDIAN.md` su richiesta.
+
+5. **Validazione Finale**:
    Al termine della creazione, invoca la skill `valida-struttura` per certificare che l'alberatura sia completa e priva di collegamenti rotti.
 
 ## Pettegolezzi e dicerie

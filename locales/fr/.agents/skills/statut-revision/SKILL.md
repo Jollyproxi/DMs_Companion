@@ -80,7 +80,7 @@ Ce registre suit l'avancement de l'audit officiel du lore, en recensant les sect
 
 ## 3. Procédure Opératoire
 
-1. **Analyse** : Parcourez récursivement tous les fichiers `.md` pertinents de l'espace de travail en excluant les répertoires techniques (ex. `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Extraction des Balises** : Relevez dans chaque fichier la présence des badges `🛡️`, les dates `Vérifié` et `Modifié`, ainsi que les marqueurs `[A_DEFINIR_MJ]`.
+1. **Analyse** : Parcourez récursivement tous les fichiers `.md` pertinents de l'espace de travail en excluant les répertoires techniques (ex. `.git`, `.agents`, `.github`, `.claude`, `.codex`, `.obsidian`, `node_modules`, `graphify-out`).
+2. **Extraction des Balises** : Relevez dans chaque fichier la présence des badges `🛡️`, les dates `Vérifié` et `Modifié`, ainsi que les marqueurs `[A_DEFINIR_MJ]`. Lorsque le frontmatter YAML optionnel (Obsidian Niveau 2) est activé pour l'univers, vérifiez également la cohérence entre les dates du frontmatter YAML et les badges `🛡️` en ligne, et signalez tout décalage.
 3. **Calcul des Statistiques** : Calculez les décomptes et pourcentages pour chacun des dix tomes canoniques (en distinguant séparément la sous-série `coutumes_fetes_et_evenements/`).
 4. **Écriture / Mise à Jour** : Rédigez ou mettez à jour `STATUT_REVISION.md` à la racine de l'espace de travail.

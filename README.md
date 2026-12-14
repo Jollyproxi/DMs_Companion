@@ -26,6 +26,7 @@ The `main` branch holds only this project overview, the source localisations und
 ## Quick Start: Copy or Install into Your Campaign
 
 > **New here?** The [Usage Guide](USAGE.md) walks you through installation, first steps, every skill, typical workflows, and troubleshooting. Localised: [Italiano](locales/it/GUIDA-UTILIZZO.md) · [British English](locales/en-gb/USAGE.md) · [Français](locales/fr/GUIDE-UTILISATION.md) · [Deutsch](locales/de/NUTZUNGSANLEITUNG.md).
+> **Using Obsidian?** See the [Obsidian Guide](OBSIDIAN-GUIDE.md) ([Italiano](locales/it/GUIDA-OBSIDIAN.md) · [British English](locales/en-gb/OBSIDIAN-GUIDE.md) · [Français](locales/fr/GUIDE-OBSIDIAN.md) · [Deutsch](locales/de/OBSIDIAN-ANLEITUNG.md)) for the zero-Git dual-app setup, Level 1 Vault config, and Level 2 YAML/callout/dashboard features.
 
 Choose your language once in the Bash shell where you will run the installation commands.
 
@@ -75,6 +76,7 @@ Every language package ships with harness-agnostic entrypoints and graceful fall
 | **Cursor / OpenCode / Gemini CLI** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Reads `AGENTS.md` instructions and standard Agent Skills automatically; prompts fall back to chat. |
 | **Claude Code** | `CLAUDE.md`, `.claude/agents/*.md`, `.agents/skills/*/SKILL.md` | Copy or symlink `.agents/skills/*` into `.claude/skills/` if not auto-detected; uses `AskUserQuestion` or chat. |
 | **Optional Extensions & MCPs** | `graphify/*`, `@markwhen/mw` / Markwhen extension | Enhanced cross-link graphing and timeline HTML/SVG rendering when installed; all skills work without them. |
+| **Obsidian Vault (Companion App)** | `.obsidian/app.json` (via `init-world`), [Obsidian Guide](OBSIDIAN-GUIDE.md) | Dual-app Vault workflow (read/browse in Obsidian while running AI skills on the same folder), Level 1 relative Markdown links & ignore filters, and Level 2 opt-in YAML frontmatter, collapsible DM-secret callouts, and starter dashboard. |
 
 ---
 
@@ -102,7 +104,7 @@ Edit translations on `main` inside `locales/<lang>/`, then let the pipeline sync
 
 ### Building a versioned release
 
-Run `python scripts/build_packages.py dist` to build the ZIPs locally, or run **Build release packages** from the Actions tab to download a preview. Each of the four languages has a separate ZIP for Copilot, Antigravity, Codex, Claude Code, Cursor, OpenCode and Gemini CLI. Each archive places the instructions and skills at the campaign root in the layout for that harness. The localised guide and licence are under `docs/DMs_Companion/`.
+Run `python scripts/build_packages.py dist` to build the ZIPs locally, or run **Build release packages** from the Actions tab to download a preview. Each of the four languages has a separate ZIP for Copilot, Antigravity, Codex, Claude Code, Cursor, OpenCode and Gemini CLI. Each archive places the instructions and skills at the campaign root in the layout for that harness. The localised guides (Usage Guide + Obsidian Guide) and licence are under `docs/DMs_Companion/`.
 
 Merge feature pull requests into `main`. When you are ready to publish, open a GitHub pull request with **base** `release` and **compare** `main`. Use **Create a merge commit** to keep the promoted commits in the release branch history.
 

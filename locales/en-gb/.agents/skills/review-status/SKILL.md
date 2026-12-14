@@ -80,7 +80,7 @@ This register tracks the progress of the formal lore audit, logging sections val
 
 ## 3. Operational Procedure
 
-1. **Scan**: Recursively locate all relevant `.md` files in the workspace, excluding technical directories (e.g. `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Parse Flags**: Extract `🛡️` badges, `Verified` and `Modified` dates, and `[TO_BE_DEFINED_BY_DM]` markers from each file.
+1. **Scan**: Recursively locate all relevant `.md` files in the workspace, excluding technical directories (e.g. `.git`, `.agents`, `.github`, `.claude`, `.codex`, `.obsidian`, `node_modules`, `graphify-out`).
+2. **Parse Flags**: Extract `🛡️` badges, `Verified` and `Modified` dates, and `[TO_BE_DEFINED_BY_DM]` markers from each file. When optional YAML frontmatter (Obsidian Level 2) is enabled for the world, also verify consistency between YAML frontmatter dates and inline `🛡️` badges and report any mismatch.
 3. **Compute Statistics**: Calculate counts and percentages for each of the ten canonical tomes (reporting the `customs_festivals_and_events/` sub-series separately).
 4. **Write/Update**: Populate or update `REVIEW_STATUS.md` at the workspace root.
