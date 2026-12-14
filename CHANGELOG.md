@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-15
+
+### Added
+
+* Added Level 1 (*Obsidian-Ready*) and Level 2 (*Obsidian-Enhanced*) integration across all four locales (`it`, `en-gb`, `fr`, `de`): `references/obsidian-vault.md` templates and interactive Obsidian setup option (question 10) in `init-mondo` / `init-world` / `init-monde` / `welt-initialisieren`.
+* Added consumer-friendly, zero-Git Obsidian user guides ([`OBSIDIAN-GUIDE.md`](OBSIDIAN-GUIDE.md), [`GUIDA-OBSIDIAN.md`](locales/it/GUIDA-OBSIDIAN.md), [`OBSIDIAN-GUIDE.md`](locales/en-gb/OBSIDIAN-GUIDE.md), [`GUIDE-OBSIDIAN.md`](locales/fr/GUIDE-OBSIDIAN.md), [`OBSIDIAN-ANLEITUNG.md`](locales/de/OBSIDIAN-ANLEITUNG.md)) cross-linked from [`README.md`](README.md) and all usage guides.
+* Added universal Obsidian compatibility rules in `AGENTS.md` (synchronised across all 20 standalone agent files), plus `.obsidian/` exclusions and optional `[[wikilink]]`/YAML-badge consistency checks in structure-validation and review-status skills.
+
+### Changed
+
+* Updated [`scripts/build_packages.py`](scripts/build_packages.py) to package multiple root guide files (Usage Guide + Obsidian Guide) into `docs/DMs_Companion/` for all 28 release ZIPs.
+
 ## [v0.1.1] - 2026-12-01
 
 ### Added
@@ -37,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 * Removed unsupported `call_mcp_tool` references from standalone agent definitions across locales.
 * Fixed installation examples, multi-choice Codex prompts, version synchronisation, and minor typos across locales.
 
-[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...v0.2.0
 [v0.1.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/Jollyproxi/DMs_Companion/releases/tag/v0.1.0
