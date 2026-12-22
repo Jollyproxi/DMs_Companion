@@ -80,3 +80,9 @@ Il verbale viene compilato secondo le sezioni canoniche:
 ## Pettegolezzi e dicerie
 
 Registra chi ha sentito o diffuso quale versione solo se attestato dal verbale confermato. Conserva stato, attribuzione e link alla variante. Riporta il contenuto della voce solo come tale. Registra in cronologia un evento solo quando attestato indipendentemente.
+
+## Compatibilità Obsidian (Livello 2, Opzionale)
+
+Se nel `README.md` radice è registrato **Obsidian Livello 2**:
+- Genera/aggiorna il frontmatter YAML del verbale (`tipo: sessione`, `tomo: "09_cronache"`, `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata, `campagna`, `sessione` intero, `tags:` gerarchici senza `#` né prefissi numerici).
+- Per eventuali blocchi o ganci esplicitamente riservati al DM, usa `> [!warning]- Segreto DM` con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️` (intestazioni, badge e fatti `PG`/`Party` restano fuori).

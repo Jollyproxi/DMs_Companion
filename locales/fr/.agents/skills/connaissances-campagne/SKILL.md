@@ -35,3 +35,10 @@ Signalez le fichier et le fait pour toute étiquette mal formée, en double, san
 Appliquez les confirmations du MJ et les informations explicites du compte rendu confirmé. Pour une découverte, conservez les attributions existantes et remplacez MJ seul dès qu’un PJ apprend le fait. Modifiez la ligne de connaissance et le badge de modification selon les conventions du projet. Retirez la ligne lorsque le fait relève du savoir commun sans exception.
 
 Les sections **Groupe** et **PJ** peuvent apparaître seules. Lorsqu’un PJ apprend un fait dont il était exclu, retirez ce PJ des exceptions.
+
+## Compatibilité Obsidian (Niveau 2, Optionnel)
+
+Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
+- Pour les fiches de rumeur utilisez `type: rumeur`, `tome: "03_societe_et_politique"`, `statut` et le tag de famille partagé dans `tags:` (dates `verifie`/`modifie` entre guillemets).
+- Encapsulez `## Note du MJ` dans `> [!warning]- Secret MJ` en laissant titre et badge `> 🛡️` à l'extérieur (ligne vide obligatoire).
+- N'ajoutez jamais automatiquement `> **Connaissance :** MJ seul` à des sections contenant des soupçons de PJ, des faits observés ou des pistes incertaines ; gardez toujours les faits `PJ — ...` ou `Groupe — ...` **hors** des callouts MJ.

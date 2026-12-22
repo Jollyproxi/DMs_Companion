@@ -40,3 +40,9 @@ This skill governs the formal cataloguing of artefacts, relics, and arcane focus
 
 4. **Cross-Link with Bearer**:
    If the item belongs to a PC, update the `04_equipment_and_abilities.md` module of that PC's dossier by linking to the new item sheet.
+
+## Obsidian Compatibility (Level 2, Optional)
+
+When **Obsidian Level 2** is recorded in the root `README.md`:
+- Generate/update YAML frontmatter (`type: item`, `tome` set to Tome VIII folder, `verified`/`modified` as quoted strings synced with the header `> 🛡️` badge, `category`, `keeper`, hierarchical `tags:` without `#` or numeric prefixes).
+- In mixed sections (e.g. legal status + DM hooks), wrap only explicitly DM-reserved bullets in `> [!warning]- DM Secret` (with a blank line after any `> 🛡️` badge).

@@ -40,3 +40,9 @@ Questa skill governa la catalogazione formale di artefatti, reliquie e focus arc
 
 4. **Collegamento Incrociato con il Custode**:
    Se l'oggetto appartiene a un PG, aggiorna il modulo `04_equipaggiamento_e_capacita.md` del dossier PG collegandolo alla nuova scheda dell'oggetto.
+
+## Compatibilità Obsidian (Livello 2, Opzionale)
+
+Se nel `README.md` radice è registrato **Obsidian Livello 2**:
+- Genera/aggiorna il frontmatter YAML (`tipo: oggetto`, `tomo` del tomo VIII, `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata, `categoria`, `custode`, `tags:` gerarchici senza `#` né prefissi numerici).
+- Nelle sezioni miste (es. statuto giuridico e spunti DM), incapsula in `> [!warning]- Segreto DM` solo i punti esplicitamente riservati al DM (con riga vuota dopo eventuali badge `> 🛡️`).
