@@ -197,3 +197,18 @@ section Événements en Cours & Planifiés
 // Fenêtres temporelles, échéances et occurrences futures (#en_cours / #planifie)
 endSection
 ```
+
+---
+
+## Centrage dans le Plugin Obsidian Markwhen (`timeline.center` / `timeline.ranges`)
+
+Pour ouvrir les fichiers `.mw` directement dans Obsidian sans que les boutons de plage ne sautent à la date réelle du jour, définissez dans l'en-tête YAML :
+
+```yaml
+timeline:
+  center: 0514-06-12
+  ranges:
+    - label: "Année courante"
+      start: 0514-01-01
+      end: 0514-12-31
+```

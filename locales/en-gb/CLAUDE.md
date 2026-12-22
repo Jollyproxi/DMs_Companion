@@ -73,6 +73,7 @@ Every operational procedure is defined in the modular skills under `.agents/skil
 12. **`link-proper-names`**: Scanning, verification, and conversion of proper names into Markdown links to entities' canonical files (linked proper names rule).
 13. **`transcription-glossary`**: Extraction of a compact, spelling-only list of already-known proper names (zero spoilers or facts) for NotebookLM/LLM session transcripts.
 14. **`campaign-knowledge`** — Consult, validate and update who knows a campaign fact in-world.
+15. **`manage-tags`** — Manage hierarchical YAML `tags:`, the canonical `TAG_REGISTRY.md` registry, and Obsidian Graph View `colorGroups` in `.obsidian/graph.json`.
 
 ---
 
@@ -145,6 +146,18 @@ Dante retains `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` under its NPC root.
 ## Gossip and rumours
 
 Keep accounts in tome 03 separate from facts during lookup, session reporting and synchronisation of the Bible, JSON and timeline. `03_society_and_politics/gossip_and_rumours/` · `campaign-knowledge`.
+
+## Obsidian Compatibility (Optional)
+
+- Always preserve standard relative Markdown links (`[Name](relative/path/file.md)`); never introduce `[[wikilinks]]`.
+- Keep strict uppercase `README.md` casing for compatibility with *Folder Notes* and case-sensitive filesystems.
+- Exclude `.obsidian/`, `*.canvas`, and dedicated support/Excalidraw folders from canon scans and orphan-file checks.
+- To "obsidianise" an already-populated archive without re-scaffolding the ten tomes, use the dedicated sub-flow in `init-world` (`references/obsidian-vault.md`).
+- When optional YAML frontmatter (Level 2, recorded in the root `README.md`) is enabled, keep dates strictly as quoted YAML strings (`verified: "YYYY-MM-DD"` / `"UNVALIDATED"`, `modified: "YYYY-MM-DD"` / `""`), use the uniform schema (`type`, `tome`, `verified`, `modified`, `tags` plus attested entity fields only), align to the primary header `> 🛡️` badge, and **do not advance `Modified`** during structural-only migrations.
+- When Level 2 DM-secret callouts are enabled, use collapsible callouts (`> [!warning]- DM Secret`) with a **mandatory blank line** after any `> 🛡️` badge (headings and badges stay outside); never auto-label unconfirmed sections as `GM only` or collapse facts labelled `PC`/`Party` in `campaign-knowledge`.
+- For `10_timeline/`, link or embed generated HTML exports under `exports/` when requested (or open `.mw` files with the Obsidian **Markwhen** plugin).
+- Manage hierarchical tags exclusively in YAML frontmatter (`tags:`, without `#` or numeric folder prefixes), the canonical `TAG_REGISTRY.md` registry, and `.obsidian/graph.json` `colorGroups` via `manage-tags` (pillar tags only for GM-approved key entities/themes, always ordered above generic structural tags).
+- **AI-in-Obsidian TOS**: never recommend wiring consumer subscription OAuth tokens (e.g. Claude Pro/Max, Google Antigravity) into third-party Obsidian plugins; recommend official workspace tools, local models, or official API keys.
 
 ## Client-specific instructions
 

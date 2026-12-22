@@ -35,3 +35,10 @@ Melde Datei und Sachverhalt bei fehlerhaften oder doppelten Kennzeichnungen, feh
 Übernimm bestätigte Angaben der SL oder ausdrückliche Angaben aus dem bestätigten Protokoll. Behalte bei Entdeckungen vorhandene Zuordnungen bei und ersetze Nur SL, sobald ein SC davon erfährt. Aktualisiere die Wissenszeile und den Änderungsmarker gemäß den Projektregeln. Entferne die Zeile, wenn der Sachverhalt zum Allgemeinwissen ohne Ausnahmen gehört.
 
 Die Abschnitte **Gruppe** und **SC** können jeweils allein stehen. Erfährt ein ausgeschlossener SC den Sachverhalt, entferne ihn aus den Ausnahmen.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
+- Nutze für Gerüchtebögen `typ: geruecht`, `band: "03_gesellschaft_und_politik"`, `status` und das gemeinsame Familien-Tag in `tags:` (`geprueft`/`geaendert` als quotierte Strings).
+- Kapsle `## SL-Notiz` in `> [!warning]- SL-Geheimnis` ein; Überschrift und `> 🛡️`-Badge bleiben außerhalb (Pflicht-Leerzeile).
+- Füge niemals automatisch `> **Wissen:** Nur SL` zu Abschnitten mit SC-Vermutungen, beobachteten Ereignissen oder unsicheren Hinweisen hinzu; belasse `SC — ...` und `Gruppe — ...` stets **außerhalb** von SL-Callouts.

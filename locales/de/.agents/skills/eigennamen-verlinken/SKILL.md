@@ -19,7 +19,7 @@ Dieser Skill setzt die universelle Regel durch, dass jeder Eigenname einer Welte
 - Der Linktext ist der Eigenname der Entität in seiner kanonischen Form (die des H1-Titels bzw. des Dateinamens des Bogens).
 - **Ausnahmen** (Namen ohne Link zulässig):
   1. Überschriften und Dateinamen.
-  2. YAML-Frontmatter, Codeblöcke, Befehle und Pfade.
+  2. YAML-Frontmatter, Codeblöcke (einschließlich `dataview`, `dataviewjs`, `base` und `mw`), Befehle und Pfade.
   3. Beschriftungen von Mermaid-Diagrammen und Markwhen-`.mw`-Quellen (dort werden Markdown-Links nicht gerendert).
   4. Allgemeine Bezeichnungen ohne Bezug auf erfasste Entitäten.
 - **Entität ohne Bogen**: Erfinde niemals den Bogen. Setze den Platzhalter `[VOM_SL_ZU_DEFINIEREN: Bogen fehlt für <Name>]` und melde die Lücke, oder frage — im interaktiven Modus — den SL, ob die Entität mit der passenden Skill zu erfassen ist (`charakter-dossier`, `magischer-gegenstand`, `brauch-fest-ereignis` usw.).
@@ -40,7 +40,7 @@ Baue vor dem Scan die Zuordnung `Name → Pfad der kanonischen Datei` auf:
 ## 3. Operatives Verfahren
 
 1. **Umfang festlegen**: Einzeldatei, Ordner oder ganzes Archiv (unter Ausschluss technischer Verzeichnisse wie `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Text scannen**: Analysiere `.md`-Dateien Zeile für Zeile unter Ausschluss der Ausnahmen der §1 (Frontmatter, Codeblöcke, Mermaid-Beschriftungen, `.mw`-Quellen, Überschriften).
+2. **Text scannen**: Analysiere `.md`-Dateien Zeile für Zeile unter Ausschluss der Ausnahmen der §1 (Frontmatter, Codeblöcke inkl. `dataview`/`dataviewjs`/`base`/`mw`, Mermaid-Beschriftungen, `.mw`-Quellen, Überschriften).
 3. **Jedes Vorkommen klassifizieren**:
    - ✅ **Bereits verknüpft**: Der Name ist bereits ein gültiger Link (prüfe, ob das Ziel auf der Festplatte existiert).
    - 🔗 **Zu verknüpfen**: Bloßer Name mit vorhandenem Bogen → Umwandlung in einen Link.

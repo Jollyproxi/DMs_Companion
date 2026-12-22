@@ -73,6 +73,7 @@ Jedes operative Verfahren ist in den modularen Skills unter `.agents/skills/` fe
 12. **`eigennamen-verlinken`**: Analyse, Prüfung und Umwandlung von Eigennamen in Markdown-Links auf die kanonischen Dateien der Entitäten (Regel der verknüpften Eigennamen).
 13. **`transkriptions-glossar`**: Extraktion einer kompakten reinen Rechtschreibliste bereits bekannter Eigennamen (ohne Fakten oder Spoiler) für NotebookLM-/LLM-Transkriptionen.
 14. **`kampagnenwissen`** — Wissen über einzelne Sachverhalte in der Spielwelt abfragen, prüfen und aktualisieren.
+15. **`tags-verwalten`** — Hierarchische YAML-Tags (`tags:`), das kanonische `TAG_REGISTER.md` und die Graph-View-Farbgruppen (`colorGroups`) in `.obsidian/graph.json` pflegen.
 
 ---
 
@@ -145,6 +146,18 @@ Dante behält `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` unter seinem NSC-Sta
 ## Klatsch und Gerüchte
 
 Trenne Gerüchte in Band 03 bei Abfragen, Sitzungsprotokollen und der Synchronisation von Bibel, JSON und Zeitleiste von gesicherten Fakten. `03_gesellschaft_und_politik/klatsch_und_geruechte/` · `kampagnenwissen`.
+
+## Obsidian-Kompatibilität (Optional)
+
+- Verwende stets Standard-Markdown-Links mit relativem Pfad (`[Name](relativer/pfad/datei.md)`); führe niemals `[[Wikilinks]]` ein.
+- Halte die strikte Großschreibung `README.md` ein (für *Folder Notes* und Groß-/Kleinschreibung-sensitive Dateisysteme).
+- Schließe `.obsidian/`, `*.canvas` sowie dedizierte Hilfs-/Excalidraw-Ordner von Kanon-Scans und Prüfungen auf verwaiste Dateien aus.
+- Um ein bereits bestehendes Archiv zu „obsidianisieren“, ohne die zehn Bände neu anzulegen, nutze den Unterablauf in `welt-initialisieren` (`references/obsidian-vault.md`).
+- Wenn optionales YAML-Frontmatter (Stufe 2, in der Wurzel-`README.md` vermerkt) aktiviert ist, speichere Daten immer als quotierte YAML-Strings (`geprueft: "JJJJ-MM-TT"` / `"NICHT_VALIDIERT"`, `geaendert: "JJJJ-MM-TT"` / `""`), nutze das einheitliche Schema (`typ`, `band`, `geprueft`, `geaendert`, `tags` + nur belegte Entitätsfelder), richte nach dem primären Kopf-`> 🛡️`-Badge aus und setze **`Geändert` bei rein strukturellen Migrationen nicht hoch**.
+- Wenn SL-Callouts der Stufe 2 aktiviert sind, nutze einklappbare Callouts (`> [!warning]- SL-Geheimnis`) mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge (Überschriften und Badges bleiben außerhalb); kennzeichne unsichere Abschnitte niemals automatisch als `Nur SL` und klappe keine Fakten mit `SC`/`Gruppe` aus `kampagnenwissen` ein.
+- Verlinke oder bette für `10_zeitlinie/` auf Wunsch erzeugte HTML-Exporte unter `exporte/` ein (oder öffne `.mw`-Dateien direkt mit dem Obsidian-Plugin **Markwhen**).
+- Pflege hierarchische Tags ausschließlich im YAML-Frontmatter (`tags:`, ohne `#` oder numerische Ordnerpräfixe), das kanonische `TAG_REGISTER.md` und `colorGroups` in `.obsidian/graph.json` über `tags-verwalten` (Säulen-Tags nur für von der SL freigegebene Schlüssel-Entitäten/-Themen, stets über allgemeinen Struktur-Tags).
+- **KI-Nutzungsbedingungen in Obsidian**: Empfiehl niemals, OAuth-Tokens aus Consumer-Abos (z. B. Claude Pro/Max, Google Antigravity) in Drittanbieter-Plugins einzubinden; empfiehl offizielle Werkzeuge im Workspace, lokale Modelle oder offizielle API-Schlüssel.
 
 ## Clientspezifische Anweisungen
 

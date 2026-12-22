@@ -55,6 +55,7 @@ If the file is organised into thematic sections (`## Title`), place the badge im
 
 4. **Apply Flags**:
    - Once confirmed, apply the edits and place `> 🛡️ *Verified: [TODAY_DATE] | Modified: [TODAY_DATE]*` badges on each validated section.
+   - When **Obsidian Level 2** is enabled in the root `README.md`, update `verified` and `modified` (quoted YAML strings) in frontmatter alongside the primary header badge.
 
 5. **Update Dashboard**:
    - Invoke the `review-status` skill to update the general overview in `REVIEW_STATUS.md`.

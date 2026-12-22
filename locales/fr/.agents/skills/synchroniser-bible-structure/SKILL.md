@@ -168,3 +168,8 @@ Si la compétence est invoquée sans préciser clairement l'opération ou si des
 ## Ragots et rumeurs
 
 Conservez le statut, l’attribution et les liens vers la variante. Présentez le propos comme rapporté. Inscrivez un événement dans la chronologie seulement s’il est attesté indépendamment.
+
+## Compatibilité Obsidian (Niveau 2, Optionnel)
+
+- Dans **`generer-Bible`** et **`mettre-a-jour-bible`** : supprimez **toujours** le frontmatter YAML (`--- ... ---`) de chaque module avant fusion dans la Bible monolithique (en conservant uniquement le frontmatter éventuel de la Bible). Préservez intacts les callouts `> [!warning]- Secret MJ` (avec ligne vide après tout badge `> 🛡️`) et les étiquettes `connaissances-campagne`.
+- Dans **`generer-structure-json`** et **`mettre-a-jour-structure-json`** : ignorez toujours le frontmatter YAML lors de l'analyse des titres H1, concepts clés, tableaux et notes MJ.

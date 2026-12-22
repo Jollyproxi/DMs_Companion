@@ -19,7 +19,7 @@ Questa skill fa rispettare la regola universale secondo cui ogni nome proprio di
 - Il testo del link è il nome proprio dell'entità nella sua forma canonica (quella del titolo H1 o del nome del file della scheda).
 - **Eccezioni** (nomi ammessi senza link):
   1. Intestazioni (heading) e nomi di file.
-  2. Frontmatter YAML, blocchi di codice, comandi e percorsi.
+  2. Frontmatter YAML, blocchi di codice (inclusi `dataview`, `dataviewjs`, `base` e `mw`), comandi e percorsi.
   3. Etichette dei diagrammi Mermaid e dei sorgenti Markwhen `.mw` (dove i link Markdown non sono renderizzabili).
   4. Designazioni generiche non riferite a entità censite.
 - **Entità Priva di Scheda**: non inventare mai la scheda. Lascia il segnaposto `[DA_DEFINIRE_MASTER: scheda mancante per <Nome>]` e segnala la lacuna, oppure — in modalità interattiva — chiedi al Master se censire l'entità con la skill pertinente (`dossier-personaggio`, `oggetto-magico`, `usanza-festa-evento`, ecc.).
@@ -40,7 +40,7 @@ Prima di scansionare, costruisci la mappa `nome → percorso del file canonico`:
 ## 3. Procedura Operativa
 
 1. **Determina lo Scope**: singolo file, cartella o intero archivio (escludendo directory tecniche come `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Scansiona il Testo**: analizza i file `.md` riga per riga escludendo le eccezioni della §1 (frontmatter, blocchi di codice, etichette Mermaid, sorgenti `.mw`, intestazioni).
+2. **Scansiona il Testo**: analizza i file `.md` riga per riga escludendo le eccezioni della §1 (frontmatter, blocchi di codice inclusi `dataview`/`dataviewjs`/`base`/`mw`, etichette Mermaid, sorgenti `.mw`, intestazioni).
 3. **Classifica Ogni Occorrenza**:
    - ✅ **Già Collegato**: il nome è già un link valido (verifica che il target esista su disco).
    - 🔗 **Da Collegare**: nome nudo con scheda esistente → conversione in link.

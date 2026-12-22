@@ -40,3 +40,9 @@ Cette compétence régit le catalogage officiel des artefacts, reliques et focal
 
 4. **Lien Croisé avec le Détenteur** :
    Si l'objet appartient à un PJ, actualisez le module `04_equipement_et_capacites.md` du dossier de ce PJ en ajoutant le lien vers la nouvelle fiche.
+
+## Compatibilité Obsidian (Niveau 2, Optionnel)
+
+Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
+- Générez/mettez à jour le frontmatter YAML (`type: objet`, `tome` du tome VIII, `verifie`/`modifie` entre guillemets synchronisés avec le badge `> 🛡️` d'en-tête, `categorie`, `gardien`, `tags:` hiérarchiques sans `#` ni préfixes numériques).
+- Dans les sections mixtes (ex. statut juridique et accroches MJ), n'encapsulez dans `> [!warning]- Secret MJ` que les points explicitement réservés au MJ (avec ligne vide après tout badge `> 🛡️`).

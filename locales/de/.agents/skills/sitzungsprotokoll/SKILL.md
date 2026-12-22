@@ -80,3 +80,9 @@ Das Protokoll wird in den kanonischen Abschnitten erstellt:
 ## Klatsch und Gerüchte
 
 Halte nur anhand des bestätigten Protokolls fest, wer welche Version gehört oder verbreitet hat. Erhalte Status, Zuschreibung und Variantenlinks. Gib Aussagen als überliefert wieder. Trage ein Ereignis erst bei unabhängiger Bestätigung in die Chronik ein.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
+- Erzeuge/aktualisiere das YAML-Frontmatter (`typ: sitzung`, `band: "09_chroniken"`, `geprueft`/`geaendert` als quotierte Strings synchron zum Kopf-`> 🛡️`-Badge, `kampagne`, `sitzung` als Ganzzahl, hierarchische `tags:` ohne `#` oder Zahlenpräfixe).
+- Kapsle ausdrücklich reine SL-Blöcke/Aufhänger in `> [!warning]- SL-Geheimnis` mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge ein (Überschriften, Badges und `SC`/`Gruppe`-Fakten bleiben außerhalb).

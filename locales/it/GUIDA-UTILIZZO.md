@@ -1,8 +1,9 @@
 # Archivista di Campagna — Guida di Utilizzo
 
-Tutto ciò che serve per mettere a lavoro l'**Archivista di Campagna** al tuo tavolo: installazione, primi passi, riferimento completo delle **14 skill**, flussi di lavoro tipici, risoluzione dei problemi e FAQ.
+Tutto ciò che serve per mettere a lavoro l'**Archivista di Campagna** al tuo tavolo: installazione, primi passi, riferimento completo delle **15 skill**, flussi di lavoro tipici, risoluzione dei problemi e FAQ.
 
 * Copie localizzate di questa guida: [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) · [Deutsch](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/de/NUTZUNGSANLEITUNG.md) — vedi anche il [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) di progetto sul branch `main`.
+* Usi **Obsidian**? Consulta la guida dedicata [GUIDA-OBSIDIAN.md](GUIDA-OBSIDIAN.md) (setup senza Git, configurazione Vault Livello 1 e funzioni Livello 2 con YAML, callout e dashboard).
 
 ---
 
@@ -44,19 +45,21 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Punto di ingresso per Claude Code. |
 | `.github/agents/archivista-di-campagna.agent.md` | La persona *Archivista di Campagna* (voce nella selezione agenti di VS Code). |
 | `.agents/agents/archivista-di-campagna.md` | La stessa persona in formato Antigravity: agente primario e subagent, con domande strutturate native. |
-| `.agents/skills/<skill>/SKILL.md` | Le 14 skill modulari (più i template in `references/`). |
+| `.agents/skills/<skill>/SKILL.md` | Le 15 skill modulari (più i template in `references/`). |
 | `GUIDA-UTILIZZO.md` | Questa guida. |
+| `GUIDA-OBSIDIAN.md` | Guida per usare il Vault Obsidian insieme all'Archivista AI (Livelli 1 e 2). |
 
 ### Note per Harness
 
 | Harness | Cosa Succede |
 | :--- | :--- |
 | **VS Code / GitHub Copilot** | L'agente compare nella selezione agenti della chat; le skill sono disponibili come comandi `/slash`; le domande di approfondimento arrivano come prompt strutturati (`vscode_askQuestions`). |
-| **Antigravity (App, IDE, CLI)** | L'agente viene scoperto da `.agents/agents/` e le 14 skill da `.agents/skills/`, senza copie. Le domande di approfondimento usano il tool nativo `ask_question`, con lo stesso comportamento a pulsanti e caselle di VS Code. |
+| **Antigravity (App, IDE, CLI)** | L'agente viene scoperto da `.agents/agents/` e le 15 skill da `.agents/skills/`, senza copie. Le domande di approfondimento usano il tool nativo `ask_question`, con lo stesso comportamento a pulsanti e caselle di VS Code. |
 | **Claude Code** | `CLAUDE.md` viene caricato automaticamente. Se le skill non vengono rilevate, copia o crea un symlink di `.agents/skills/*` in `.claude/skills/`. |
 | **OpenAI Codex** | Apri la cartella della campagna. Per una skill scrivi «Usa `$verbale-sessione` per intervistarmi». Per delegare un compito scrivi «Usa il subagente `archivista-di-campagna` per controllare il verbale». |
 | **Cursor / OpenCode / Gemini CLI** | `AGENTS.md` e `.agents/skills/` vengono scoperti automaticamente; basta chiedere in linguaggio naturale. |
 | **Estensioni opzionali** | Graphify MCP (grafia dei cross-link) e la CLI/estensione Markwhen (`@markwhen/mw`) per il rendering delle timeline. Tutto funziona anche senza. |
+| **Obsidian Vault** | Apri la **stessa cartella** in Obsidian e nel tuo assistente AI ([GUIDA-OBSIDIAN.md](GUIDA-OBSIDIAN.md)). `init-mondo` supporta il Livello 1 (`.obsidian/app.json` con link relativi e filtri di esclusione) e il Livello 2 (frontmatter YAML sincronizzato, callout collassabili per segreti DM, dashboard iniziale). |
 
 ---
 
@@ -132,6 +135,7 @@ Invoca le skill con il relativo comando slash dove disponibile (VS Code, Claude 
 | 12 | `collega-nomi-propri` | Nomi propri sempre collegati alle schede canoniche. |
 | 13 | `glossario-trascrizione` | Glossario compatto (sola grafia) dei nomi propri per trascrizioni NotebookLM/LLM. |
 | 14 | `conoscenze-campagna` | Verificare, consultare e aggiornare chi conosce un fatto nella fiction. |
+| 15 | `gestisci-tag` | Tag gerarchici YAML, `REGISTRO_TAG.md` e `colorGroups` del Graph View Obsidian. |
 
 ### 4.1 `init-mondo` — Scaffolding del Mondo
 
@@ -231,6 +235,12 @@ Per la sintassi completa, vedi [`conoscenze-campagna`](.agents/skills/conoscenze
 
 [Pettegolezzi e dicerie](.agents/skills/conoscenze-campagna/references/pettegolezzi_e_dicerie.md) — Gestisci le voci del tomo 03 separatamente dai fatti, anche durante consultazione, verbalizzazione e sincronizzazione di Bibbia, JSON e timeline.
 
+### 4.15 `gestisci-tag` — Tag Obsidian e Gruppi del Grafo
+
+* **Quando**: vuoi raggruppare e colorare nel Graph View di Obsidian sia per tipologia (`tipo/`, `stato/`) sia attorno a PNG, PG, fazioni, luoghi o trame chiave (`png/<slug>`, `pg/<slug>`, `trama/<slug>`, ecc.), mantenere un registro canonico dei tag o allineare `.obsidian/graph.json`.
+* **Come**: `/gestisci-tag` — indica un'operazione (`inizializza-tag`, `assegna-tag`, `registra-tag`, `rinomina-tag`, `sincronizza-grafo`, `verifica-tag`) e un file, una cartella o l'intero Vault.
+* **Risultato**: aggiornamenti solo su `tags:` nel frontmatter YAML (sempre su conferma del Master), il file radice `REGISTRO_TAG.md` e `colorGroups` uniti in sicurezza in `.obsidian/graph.json` con i tag pilastro ordinati sopra i tag strutturali generici.
+
 ---
 
 ## 5. Flussi di Lavoro Tipici
@@ -274,7 +284,7 @@ PG/PNG → `dossier-personaggio` · Manufatto → `oggetto-magico` · Usanza/fes
 
 ## 7. FAQ
 
-* **Mi servono tutte e 14 le skill?** No. Installale tutte (sono autosufficienti) e usa solo ciò che ti serve.
+* **Mi servono tutte e 15 le skill?** No. Installale tutte (sono autosufficienti) e usa solo ciò che ti serve.
 * **Posso gestire più campagne in un mondo?** Sì — `09_cronache/campagne/<nome>/` mantiene separati i verbali di ogni campagna; la lore condivisa vive negli altri tomi.
 * **Posso usarlo per campagne a pagamento, stream o actual play?** Sì. La clausola non commerciale riguarda la vendita del toolkit stesso, mai i giochi che conduci con esso.
 * **Posso ripacchettizzare o vendere le skill?** No — CC BY-NC-SA 4.0 (vedi `LICENSE` sul branch `main`).

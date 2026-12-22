@@ -205,3 +205,9 @@ Einträge in historischer Chronologie und Vorkommnisregister verwenden dieselbe 
 ## Klatsch und Gerüchte
 
 Führe am Ende der zugehörigen Blätter relative Links zu den Varianten auf und ergänze Rückverweise.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
+- Erzeuge/aktualisiere YAML-Frontmatter (`typ`: `brauch`, `fest` oder `ereignis`; `band: "03_gesellschaft_und_politik"`; `geprueft`/`geaendert` als quotierte Strings synchron zum Kopf-`> 🛡️`-Badge; hierarchische `tags:` ohne `#` oder Zahlenpräfixe).
+- Kapsle unter `## Verknüpfungen und SL-Aufhänger` nur ausdrücklich für die SL bestimmte Punkte in `> [!warning]- SL-Geheimnis` ein (Leerzeile nach jedem `> 🛡️`-Badge); öffentliche Links und `[VOM_SL_ZU_DEFINIEREN]` bleiben außerhalb.

@@ -43,7 +43,7 @@ Vérifie que chaque dossier principal et sous-dossier contient un fichier `READM
 Analyse les liens relatifs dans les fichiers `.md` (ex. `[Nom](../../05_personnages/...)`) afin de vérifier que les fichiers cibles existent sur le disque, en signalant les chemins invalides ou renommages non synchronisés.
 
 ### D. Fichiers Orphelins ou Mal Placés
-Repère les fichiers `.md` enregistrés à la racine du projet ou dans des emplacements non canoniques qui devraient se trouver dans l'un des dix tomes (à l'exception des fichiers maîtres canoniques de la racine tels que `README.md`, `AGENTS.md`, `CLAUDE.md`, `BIBLE_DE_L_UNIVERS.md`, `STATUT_REVISION.md`). Pour la validation syntaxique et croisée des sources `.mw` dans `10_chronologie/markwhen/`, s'intègre avec la compétence `timeline-markwhen` (`valider-mw`).
+Repère les fichiers `.md` enregistrés à la racine du projet ou dans des emplacements non canoniques qui devraient se trouver dans l'un des dix tomes (à l'exception des fichiers maîtres canoniques de la racine tels que `README.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDE-UTILISATION.md`, `GUIDE-OBSIDIAN.md`, `BIBLE_DE_L_UNIVERS.md`, `STATUT_REVISION.md`, `TABLEAU_DE_BORD_OBSIDIAN.md`, `REGISTRE_TAGS.md`). Pour la validation syntaxique et croisée des sources `.mw` dans `10_chronologie/markwhen/`, s'intègre avec la compétence `timeline-markwhen` (`valider-mw`).
 
 ### E. Couverture des Noms Propres Liés
 Vérifie que tout nom propre d'entité recensée (PJ, PNJ, factions, maisons, cités, lieux, objets magiques, coutumes, fêtes, événements…) apparaît dans le texte sous forme de **lien Markdown** vers le fichier `.md` canonique de l'entité et non comme simple texte brut (règle des noms propres liés, sous réserve des exceptions prévues). L'analyse approfondie et la conversion sont déléguées à la compétence `lier-noms-propres`, dont ce pilier constitue le contrôle diagnostique de surface.
@@ -53,13 +53,14 @@ Vérifie que tout nom propre d'entité recensée (PJ, PNJ, factions, maisons, ci
 ## 2. Procédure Opératoire
 
 1. **Analyse du Système de Fichiers** :
-   - Inspectez les dossiers et les fichiers `.md` présents dans l'espace de travail en excluant les répertoires techniques (`.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
+   - Inspectez les dossiers et les fichiers `.md` présents dans l'espace de travail en excluant les répertoires techniques (`.git`, `.agents`, `.github`, `.claude`, `.codex`, `.obsidian`, `node_modules`, `graphify-out`).
 2. **Exécution des Tests A–E** :
    - Validez les dossiers des 10 tomes et leurs sous-dossiers canoniques, optionnels ou personnalisés (`<plans>/`, `<pantheon>/`, `<regions>/`, `peuples/`, `coutumes_fetes_et_evenements/`, `04_droit_et_lois/`, `05_personnages/`, `<groupes_lieux>/`, `<groupes_factions>/`, `<categories>/`, `<campagnes>/<sessions>/` et `10_chronologie/`).
    - Repérez les `README.md` manquants.
    - Analysez les liens `[Texte](chemin)` et vérifiez l'existence du fichier cible via le chemin relatif.
    - Inspectez la racine pour détecter d'éventuels fichiers orphelins.
    - Vérifiez que les noms propres des entités recensées apparaissent comme liens et non comme texte brut (déléguer l'analyse approfondie à `lier-noms-propres`).
+   - *(Si `.obsidian/` est présent)* Contrôle optionnel du Vault : vérifiez la casse stricte `README.md` (signalez `Readme.md`/`readme.md`), la validité syntaxique du frontmatter YAML, la ligne vide obligatoire entre badge `> 🛡️` et callout `> [!warning]-`, l'absence de `[[wikiliens]]` résiduels, l'exclusion de `.obsidian/`, `*.canvas` et des dossiers Excalidraw dédiés des fichiers orphelins, tout décalage de date entre le frontmatter YAML et le badge `🛡️` d'en-tête (si Niveau 2 est activé) et, si `REGISTRE_TAGS.md` est présent, tout écart tags/registre (en déléguant l'analyse complète à `gerer-tags` → `verifier-tags`).
 3. **Production du Rapport Diagnostique** :
    - Présentez au MJ un récapitulatif synthétique :
      - 🟢 **Conformité de l'Arborescence** : [OK / Alertes sur tomes manquants]

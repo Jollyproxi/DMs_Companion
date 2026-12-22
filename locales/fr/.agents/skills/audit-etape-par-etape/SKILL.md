@@ -78,5 +78,6 @@ Avant de commencer (ou selon la consigne du MJ), fixez la granularité du pas-à
 
 4. **Persistance & Clôture** :
    - Appliquez les modifications directement sur le fichier via les outils d'édition.
+   - Lorsque **Obsidian Niveau 2** est activé dans le `README.md` racine, mettez simultanément à jour `verifie` et `modifie` (chaînes YAML entre guillemets) dans le frontmatter dès que le badge `> 🛡️` principal d'en-tête change.
    - Passez à l'étape suivante jusqu'à achèvement du fichier.
    - En fin de fichier, appelez la compétence `statut-revision` pour mettre à jour le tableau de bord `STATUT_REVISION.md`.

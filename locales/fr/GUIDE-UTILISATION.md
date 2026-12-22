@@ -1,8 +1,9 @@
 # Archiviste de Campagne — Guide d'utilisation
 
-Tout ce qu'il faut pour mettre l'**Archiviste de Campagne** au travail à votre table : installation, premiers pas, référence complète des **14 compétences**, flux de travail typiques, dépannage et FAQ.
+Tout ce qu'il faut pour mettre l'**Archiviste de Campagne** au travail à votre table : installation, premiers pas, référence complète des **15 compétences**, flux de travail typiques, dépannage et FAQ.
 
 * Copies localisées de ce guide : [Italiano](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/it/GUIDA-UTILIZZO.md) · [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Deutsch](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/de/NUTZUNGSANLEITUNG.md) — voir aussi le [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) du projet sur la branche `main`.
+* Vous utilisez **Obsidian** ? Consultez [GUIDE-OBSIDIAN.md](GUIDE-OBSIDIAN.md) (installation sans Git, configuration Vault Niveau 1 et fonctionnalités Niveau 2 avec YAML, callouts et tableau de bord).
 
 ---
 
@@ -43,18 +44,20 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Point d'entrée pour Claude Code. |
 | `.github/agents/archiviste-de-campagne.agent.md` | La persona *Archiviste de Campagne* (entrée dans le sélecteur d'agents de VS Code). |
 | `.agents/agents/archiviste-de-campagne.md` | La même persona au format Antigravity : agent principal et sous-agent, avec questions structurées natives. |
-| `.agents/skills/<competence>/SKILL.md` | Les 14 compétences modulaires (plus les modèles dans `references/`). |
+| `.agents/skills/<competence>/SKILL.md` | Les 15 compétences modulaires (plus les modèles dans `references/`). |
 | `GUIDE-UTILISATION.md` | Ce guide. |
+| `GUIDE-OBSIDIAN.md` | Utiliser un Vault Obsidian avec l'Archiviste IA (Niveaux 1 et 2). |
 
 ### Notes par environnement
 
 | Environnement | Ce qui se passe |
 | :--- | :--- |
 | **VS Code / GitHub Copilot** | L'agent apparaît dans le sélecteur d'agents du chat ; les compétences sont disponibles en commandes `/slash` ; les questions de suivi arrivent sous forme de prompts structurés (`vscode_askQuestions`). |
-| **Antigravity (App, IDE, CLI)** | L'agent est découvert dans `.agents/agents/` et les 14 compétences dans `.agents/skills/`, sans aucune copie. Les questions de suivi utilisent l'outil natif `ask_question`, avec le même comportement à boutons et cases à cocher que VS Code. |
+| **Antigravity (App, IDE, CLI)** | L'agent est découvert dans `.agents/agents/` et les 15 compétences dans `.agents/skills/`, sans aucune copie. Les questions de suivi utilisent l'outil natif `ask_question`, avec le même comportement à boutons et cases à cocher que VS Code. |
 | **Claude Code** | `CLAUDE.md` est chargé automatiquement. Si les compétences ne sont pas détectées, copiez ou créez un lien symbolique de `.agents/skills/*` vers `.claude/skills/`. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` et `.agents/skills/` sont découverts automatiquement ; il suffit de poser vos questions en langage naturel. |
 | **Extensions optionnelles** | Graphify MCP (graphe des liens croisés) et la CLI/extension Markwhen (`@markwhen/mw`) pour le rendu des chronologies. Tout fonctionne sans elles. |
+| **Obsidian Vault** | Ouvrez **le même dossier** dans Obsidian et dans votre assistant IA ([GUIDE-OBSIDIAN.md](GUIDE-OBSIDIAN.md)). `init-monde` gère le Niveau 1 (`.obsidian/app.json` avec liens Markdown relatifs et filtres d'exclusion) et le Niveau 2 (frontmatter YAML synchronisé, callouts repliables pour secrets MJ, tableau de bord de départ). |
 
 ---
 
@@ -130,6 +133,7 @@ Invoquez les compétences avec leur commande slash quand elle est disponible (VS
 | 12 | `lier-noms-propres` | Noms propres toujours liés aux fiches canoniques. |
 | 13 | `glossaire-transcription` | Glossaire compact (orthographe seule) des noms propres pour transcriptions NotebookLM/LLM. |
 | 14 | `connaissances-campagne` | Consulter, vérifier et actualiser qui connaît un fait dans la fiction. |
+| 15 | `gerer-tags` | Tags hiérarchiques YAML, `REGISTRE_TAGS.md` et `colorGroups` du Graph View Obsidian. |
 
 ### 4.1 `init-monde` — Arborescence de l'univers
 
@@ -229,6 +233,12 @@ Pour le format complet, consultez [`connaissances-campagne`](.agents/skills/conn
 
 [Ragots et rumeurs](.agents/skills/connaissances-campagne/references/ragots_et_rumeurs.md) — Distinguez les rumeurs du tome 03 des faits lors des consultations, des comptes rendus et des mises à jour de la Bible, du JSON et de la chronologie.
 
+### 4.15 `gerer-tags` — Tags Obsidian et Groupes du Graphe
+
+* **Quand** : vous souhaitez regrouper et colorer dans le Graph View d'Obsidian par type (`type/`, `statut/`) ou autour de PNJ, PJ, factions, lieux ou intrigues clés (`pnj/<slug>`, `pj/<slug>`, `intrigue/<slug>`, etc.), tenir un registre canonique des tags ou aligner `.obsidian/graph.json`.
+* **Comment** : `/gerer-tags` — indiquez une opération (`init-tags`, `attribuer-tags`, `enregistrer-tag`, `renommer-tag`, `synchroniser-graphe`, `verifier-tags`) et un fichier, dossier ou tout le Vault.
+* **Résultat** : mises à jour uniquement sur `tags:` dans le frontmatter YAML (avec confirmation du MJ), le fichier racine `REGISTRE_TAGS.md` et des `colorGroups` fusionnés proprement dans `.obsidian/graph.json` avec les tags piliers placés au-dessus des types génériques.
+
 ---
 
 ## 5. Flux de travail typiques
@@ -272,7 +282,7 @@ PJ/PNJ → `dossier-personnage` · Artefact → `objet-magique` · Coutume/fête
 
 ## 7. FAQ
 
-* **Faut-il les 14 compétences ?** Non. Installez-les toutes (elles sont autonomes) et n'utilisez que ce dont vous avez besoin.
+* **Faut-il les 15 compétences ?** Non. Installez-les toutes (elles sont autonomes) et n'utilisez que ce dont vous avez besoin.
 * **Puis-je gérer plusieurs campagnes dans un univers ?** Oui — `09_chroniques/campagnes/<nom>/` garde les comptes rendus de chaque campagne séparés ; la lore partagée vit dans les autres tomes.
 * **Puis-je l'utiliser pour des campagnes payantes, des streams ou des actual plays ?** Oui. La clause non commerciale porte sur la vente de la boîte à outils elle-même, jamais sur les jeux que vous menez avec.
 * **Puis-je reconditionner ou vendre les compétences ?** Non — CC BY-NC-SA 4.0 (voir `LICENSE` sur la branche `main`).

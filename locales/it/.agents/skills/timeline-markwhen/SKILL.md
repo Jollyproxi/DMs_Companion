@@ -138,3 +138,7 @@ Se la skill viene invocata senza argomenti specifici o con parametri parziali, c
 - `aggiorna-mw` — Aggiunge nuovi eventi/occorrenze o aggiorna stati e tag nei file `.mw` esistenti
 - `valida-mw` — Controlla sintassi `.mw`, tag, link relativi e sincronizzazione col Tomo 10 e JSON
 - `esporta-mw` — Esporta i sorgenti `.mw` in render derivati dentro `10_timeline/esportazioni/`
+
+## Apertura Diretta in Obsidian (Plugin Markwhen)
+
+Oltre a `esporta-mw`, i file `.mw` in `10_timeline/markwhen/` si possono aprire direttamente in Obsidian tramite il community plugin **Markwhen**. Compila sempre nell'header YAML `timeline.center` e `timeline.ranges` con la data corrente del mondo (es. `timeline:\n  center: 0514-06-12\n  ranges:\n    - ...`): in questo modo i pulsanti di range del plugin centrano la vista sulla data del mondo anziché sulla data reale odierna.
