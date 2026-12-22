@@ -122,3 +122,8 @@ Campagne / Périmètre : <Nom de campagne ou périmètre>
 - **`lier-noms-propres`** : partage la logique d'inventaire des entités canoniques dans les Dix Tomes et l'index JSON ; le glossaire produit est dispensé des liens Markdown car il constitue un texte de référence externe pour NotebookLM/LLM.
 - **`synchroniser-bible-structure`** : lorsqu'il existe, `structure_univers.json` sert d'index rapide pour collecter les intitulés canoniques sans charger toute la prose de `BIBLE_DE_L_UNIVERS.md`.
 - **`valider-structure`** : l'export optionnel utilise l'extension `.txt` dans le dossier de campagne afin de rester neutre vis-à-vis des contrôles de liens cassés, de badges `🛡️` et de fichiers `.md` orphelins.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.

@@ -86,3 +86,9 @@ Registra chi ha sentito o diffuso quale versione solo se attestato dal verbale c
 Se nel `README.md` radice è registrato **Obsidian Livello 2**:
 - Genera/aggiorna il frontmatter YAML del verbale (`tipo: sessione`, `tomo: "09_cronache"`, `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata, `campagna`, `sessione` intero, `tags:` gerarchici senza `#` né prefissi numerici).
 - Per eventuali blocchi o ganci esplicitamente riservati al DM, usa `> [!warning]- Segreto DM` con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️` (intestazioni, badge e fatti `PG`/`Party` restano fuori).
+
+
+## Richiamo *Index-First* & Extended Graph
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `neighbors` e `search` per verificare la propagazione incrociata (e spostamenti PNG) prima di modificare i file; al termine rilancia `build` (o `build --sync-islands` se Extended Graph è attivo).
+- Sui `README.md` di entità canoniche in modalità Obsidian + Extended Graph ricorda la proprietà YAML opzionale `titolo:`.

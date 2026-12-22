@@ -84,3 +84,9 @@ Questo registro monitora l'avanzamento dell'audit formale della lore, tracciando
 2. **Parsing dei Flag**: Estrai da ciascun file la presenza dei badge `🛡️`, le date `Verificato` e `Modificato`, e la presenza di `[DA_DEFINIRE_MASTER]`. Se nel mondo è attivo il frontmatter YAML opzionale (Livello 2 Obsidian), verifica anche la coerenza tra il frontmatter YAML (date come stringhe quotate) e il badge `🛡️` primario di testata: per file privi di badge accetta `verificato: "NON_CONVALIDATO"` e `modificato: ""`, per file multi-badge confronta con il badge di testata e segnala eventuali discrepanze.
 3. **Calcolo Statistiche**: Calcola i conteggi e le percentuali per ciascuno dei dieci tomi canonici (con rilievo separato per la sottoserie `usi_costumi_ed_eventi/`).
 4. **Scrittura/Aggiornamento**: Compila o aggiorna `STATO_REVISIONE.md` nella radice del workspace.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.
+- Se `strumenti_indice/indice_vault.py` è presente, puoi usarlo come pre-filtro rapido (`filter --modificati-post-audit`, `--non-convalidati`, `--lacune`), verificando sempre i badge multipli nei file `.md`.

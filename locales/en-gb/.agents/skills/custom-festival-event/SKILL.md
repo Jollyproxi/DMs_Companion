@@ -211,3 +211,9 @@ At the end of related sheets list relative links to relevant versions and add th
 When **Obsidian Level 2** is recorded in the root `README.md`:
 - Generate/update YAML frontmatter (`type`: `custom`, `festival`, or `event`; `tome: "03_society_and_politics"`; `verified`/`modified` as quoted strings synced with the header `> 🛡️` badge; hierarchical `tags:` without `#` or numeric prefixes).
 - In `## Links and DM Hooks`, wrap only explicitly DM-reserved bullets in `> [!warning]- DM Secret` (blank line after any `> 🛡️` badge); leave public cross-links and `[TO_BE_DEFINED_BY_DM]` placeholders outside.
+
+
+## *Index-First* & Extended Graph Hook
+
+- If `index_tools/vault_index.py` is present, use `neighbors`/`search` for cross-propagation (and NPC moves), and run `build` (or `build --sync-islands` if Extended Graph is active) after edits.
+- On entity `README.md` files under Obsidian + Extended Graph, remember the optional YAML `title:` property.

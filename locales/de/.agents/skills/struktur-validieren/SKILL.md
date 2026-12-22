@@ -76,3 +76,9 @@ Prüft, ob jeder Eigenname einer erfassten Entität (SCs, NSCs, Fraktionen, Häu
 ## Klatsch und Gerüchte
 
 Prüfe Index, Eindeutigkeit der Blätter, Rückverweise und eigene Dateien je Fassung und das gemeinsame Tag verwandter Fassungen. Prüfe die SC-Module 05 und 06 und die Ziele ihrer Links.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.
+- Falls `index_werkzeuge/` existiert, prüfe `vault_index.db` in `.gitignore` sowie `"index_werkzeuge/"` in `userIgnoreFilters` (falls `.obsidian/` aktiv ist).

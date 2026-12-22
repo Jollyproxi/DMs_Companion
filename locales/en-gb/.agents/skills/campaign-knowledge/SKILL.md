@@ -42,3 +42,8 @@ When **Obsidian Level 2** is recorded in the root `README.md`:
 - For rumour sheets use `type: rumour`, `tome: "03_society_and_politics"`, `status`, and the shared family tag in `tags:` (dates `verified`/`modified` as quoted strings).
 - Wrap `## GM Note` in `> [!warning]- DM Secret`, keeping heading and `> 🛡️` badge outside (mandatory blank line).
 - Never auto-add `> **Knowledge:** GM only` to sections containing PC suspicions, observed events, or unconfirmed hooks; always keep facts labelled `PC — ...` or `Party — ...` **outside** DM callouts.
+
+
+## *Index-First* Hook (`vault-index`)
+
+- During consultation, if `index_tools/vault_index.py` is present, use `search ... --gm-only` / `--no-secrets` and the `Knowledge:` column to locate relevant sections before reading canonical `.md` files.

@@ -122,3 +122,8 @@ Campagna / Ambito: <Nome campagna o ambito>
 - **`collega-nomi-propri`**: condivide la logica di ricognizione delle entità canoniche nei Dieci Tomi; il glossario generato è esente da link Markdown perché è testo di riferimento esterno per NotebookLM/LLM.
 - **`sincronizza-bibbia-struttura`**: se presente, `struttura_ambientazione.json` funge da indice veloce per raccogliere i titoli canonici senza dover aprire documenti lunghi come `BIBBIA DELL'AMBIENTAZIONE.md`.
 - **`valida-struttura`**: il salvataggio opzionale usa l'estensione `.txt` dentro la cartella di campagna per restare innocuo rispetto a controlli di link rotti, badge `🛡️` e file `.md` orfani.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.

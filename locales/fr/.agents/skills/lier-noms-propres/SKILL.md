@@ -59,3 +59,8 @@ Avant l'analyse, construisez la table `nom → chemin du fichier canonique` :
 - **Compétences de création de fiches (`dossier-personnage`, `objet-magique`, `coutume-fete-evenement`)** : chaque nouvelle fiche rend son nom liable ; à la création, signalez dans quels fichiers existants le nouveau nom devra être lié et proposez la mise à jour des références.
 - **`synchroniser-bible-structure`** : dans la Bible de l'Univers, les noms propres suivent la même convention et restent des liens vers leurs modules d'origine.
 - **`statut-revision`** : les lacunes ouvertes (noms sans fiche) peuvent être suivies dans le tableau de bord `STATUT_REVISION.md` comme entrées en attente de recensement.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.

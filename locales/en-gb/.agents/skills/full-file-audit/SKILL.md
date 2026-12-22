@@ -59,3 +59,8 @@ If the file is organised into thematic sections (`## Title`), place the badge im
 
 5. **Update Dashboard**:
    - Invoke the `review-status` skill to update the general overview in `REVIEW_STATUS.md`.
+
+
+## *Index-First* Hook
+
+- If `index_tools/vault_index.py` is present, use `search`/`neighbors` for cross-consistency checks and run `python index_tools/vault_index.py build` at the end of the audit.

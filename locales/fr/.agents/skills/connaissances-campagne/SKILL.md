@@ -42,3 +42,8 @@ Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
 - Pour les fiches de rumeur utilisez `type: rumeur`, `tome: "03_societe_et_politique"`, `statut` et le tag de famille partagé dans `tags:` (dates `verifie`/`modifie` entre guillemets).
 - Encapsulez `## Note du MJ` dans `> [!warning]- Secret MJ` en laissant titre et badge `> 🛡️` à l'extérieur (ligne vide obligatoire).
 - N'ajoutez jamais automatiquement `> **Connaissance :** MJ seul` à des sections contenant des soupçons de PJ, des faits observés ou des pistes incertaines ; gardez toujours les faits `PJ — ...` ou `Groupe — ...` **hors** des callouts MJ.
+
+
+## Relais *Index-First* (`index-coffre`)
+
+- En consultation, si `outils_index/index_coffre.py` existe, utilisez `search ... --mj-seul` / `--sans-secrets` et la colonne `Connaissance :` avant de lire les fichiers `.md`.

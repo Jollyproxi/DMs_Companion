@@ -42,3 +42,8 @@ Se nel `README.md` radice è registrato **Obsidian Livello 2**:
 - Per le schede di diceria usa `tipo: diceria`, `tomo: "03_societa_e_politica"`, `stato` e il tag di famiglia condiviso in `tags:` (date `verificato`/`modificato` come stringhe quotate).
 - Incapsula `## Nota del Master` in `> [!warning]- Segreto DM` lasciando titolo e badge `> 🛡️` fuori (con riga vuota obbligatoria).
 - Non aggiungere mai `> **Conoscenza:** Solo Master` in automatico a sezioni con sospetti dei PG, eventi osservati o spunti incerti; mantieni sempre **fuori** dal callout DM i fatti con etichetta `PG — ...` o `Party — ...`.
+
+
+## Richiamo *Index-First* (`indice-vault`)
+
+- In **Consultazione**, se `strumenti_indice/indice_vault.py` è presente, usa `search ... --solo-master` / `--no-segreti` e la colonna `Conoscenza:` per individuare subito le sezioni rilevanti prima di leggere i file `.md` canonici.

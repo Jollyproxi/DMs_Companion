@@ -59,3 +59,8 @@ Se il file è strutturato in sezioni tematiche (`## Titolo`), il badge viene pos
 
 5. **Aggiornamento Dashboard**:
    - Invoca la skill `stato-revisione` per aggiornare il riepilogo generale in `STATO_REVISIONE.md`.
+
+
+## Richiamo *Index-First*
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `search` e `neighbors` per verificare la coerenza trasversale e rilancia `python strumenti_indice/indice_vault.py build` a fine audit.

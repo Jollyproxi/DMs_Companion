@@ -86,3 +86,8 @@ Consignez qui a entendu ou propagé chaque version si le compte rendu confirmé 
 Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
 - Générez/mettez à jour le frontmatter YAML (`type: session`, `tome: "09_chroniques"`, `verifie`/`modifie` entre guillemets synchronisés avec le badge `> 🛡️` d'en-tête, `campagne`, `session` entier, `tags:` hiérarchiques sans `#` ni préfixes numériques).
 - Encapsulez les blocs explicitement réservés au MJ dans `> [!warning]- Secret MJ` avec une **ligne vide obligatoire** après tout badge `> 🛡️` (titres, badges et faits `PJ`/`Groupe` restent à l'extérieur).
+
+
+## Relais *Index-First* & Extended Graph
+
+- Si `outils_index/index_coffre.py` est présent, utilisez `neighbors`/`search` pour la propagation croisée et relancez `build` (ou `build --sync-islands`) après modifications ; pensez à `titre:` sur les `README.md` d'entités.

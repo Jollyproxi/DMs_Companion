@@ -84,3 +84,9 @@ Ce registre suit l'avancement de l'audit officiel du lore, en recensant les sect
 2. **Extraction des Balises** : Relevez dans chaque fichier la présence des badges `🛡️`, les dates `Vérifié` et `Modifié`, ainsi que les marqueurs `[A_DEFINIR_MJ]`. Lorsque le frontmatter YAML optionnel (Obsidian Niveau 2) est activé pour l'univers, vérifiez également la cohérence entre le frontmatter YAML (dates entre guillemets) et le badge `🛡️` principal d'en-tête : pour les fichiers sans badge acceptez `verifie: "NON_VALIDE"` et `modifie: ""`, pour les fichiers multi-badges comparez au badge d'en-tête et signalez tout décalage.
 3. **Calcul des Statistiques** : Calculez les décomptes et pourcentages pour chacun des dix tomes canoniques (en distinguant séparément la sous-série `coutumes_fetes_et_evenements/`).
 4. **Écriture / Mise à Jour** : Rédigez ou mettez à jour `STATUT_REVISION.md` à la racine de l'espace de travail.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.
+- Si `outils_index/index_coffre.py` est présent, utilisez `filter --modifies-post-audit`, `--non-valides`, `--lacunes` comme pré-filtre rapide.

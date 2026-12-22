@@ -84,3 +84,8 @@ Al termine della validazione di ciascun blocco o elemento, viene apposto il badg
    - Se nel `README.md` radice è attivo **Obsidian Livello 2**, aggiorna contestualmente `verificato` e `modificato` (stringhe YAML quotate) nel frontmatter quando cambia il badge `> 🛡️` primario di testata.
    - Prosegui con il passo successivo finché il file non è completato.
    - Al termine del file, invoca la skill `stato-revisione` per aggiornare la dashboard riassuntiva `STATO_REVISIONE.md`.
+
+
+## Richiamo *Index-First*
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `search` e `neighbors` per verificare la coerenza trasversale e rilancia `python strumenti_indice/indice_vault.py build` a fine audit.

@@ -59,3 +59,8 @@ Before scanning, build the `name → canonical file path` map:
 - **Sheet-creation skills (`character-dossier`, `magic-item`, `custom-festival-event`)**: every new sheet makes its name linkable; upon creation, flag in which existing files the new name should be linked and propose updating the references.
 - **`sync-bible-structure`**: in the Setting Bible proper names follow the same convention, remaining links to their source modules.
 - **`review-status`**: outstanding gaps (names without sheets) can be tracked in the `REVIEW_STATUS.md` dashboard as entries awaiting registration.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.

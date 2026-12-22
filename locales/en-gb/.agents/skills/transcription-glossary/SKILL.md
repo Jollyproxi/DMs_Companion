@@ -122,3 +122,8 @@ Campaign / Scope: <Campaign name or scope>
 - **`link-proper-names`**: shares entity discovery logic across the Ten Tomes and JSON index; explains why the external NotebookLM text block / `.txt` export is exempt from Markdown linking.
 - **`sync-bible-structure`**: reads `setting_structure.json` when available as a fast index of canonical names without loading full narrative prose from `SETTING_BIBLE.md`.
 - **`validate-structure`**: optional `.txt` export stays cleanly outside `.md` broken-link, `🛡️` badge, and orphan-file checks.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.

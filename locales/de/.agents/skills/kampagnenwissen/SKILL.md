@@ -42,3 +42,8 @@ Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
 - Nutze für Gerüchtebögen `typ: geruecht`, `band: "03_gesellschaft_und_politik"`, `status` und das gemeinsame Familien-Tag in `tags:` (`geprueft`/`geaendert` als quotierte Strings).
 - Kapsle `## SL-Notiz` in `> [!warning]- SL-Geheimnis` ein; Überschrift und `> 🛡️`-Badge bleiben außerhalb (Pflicht-Leerzeile).
 - Füge niemals automatisch `> **Wissen:** Nur SL` zu Abschnitten mit SC-Vermutungen, beobachteten Ereignissen oder unsicheren Hinweisen hinzu; belasse `SC — ...` und `Gruppe — ...` stets **außerhalb** von SL-Callouts.
+
+
+## *Index-First*-Hinweis (`vault-index`)
+
+- Bei Abfragen mit vorhandenem `index_werkzeuge/vault_index.py` zuerst `search ... --nur-sl` / `--keine-geheimnisse` und die Spalte `Wissen:` nutzen.

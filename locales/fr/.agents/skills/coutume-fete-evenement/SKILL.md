@@ -211,3 +211,8 @@ En fin de fiche, listez les liens relatifs vers les variantes pertinentes et ajo
 Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
 - Générez/mettez à jour le frontmatter YAML (`type` : `coutume`, `festival` ou `evenement` ; `tome: "03_societe_et_politique"` ; `verifie`/`modifie` entre guillemets synchronisés avec le badge `> 🛡️` d'en-tête ; `tags:` hiérarchiques sans `#` ni préfixes numériques).
 - Dans `## Liens et accroches MJ`, n'encapsulez dans `> [!warning]- Secret MJ` que les points explicitement réservés au MJ (ligne vide après tout badge `> 🛡️`) ; laissez les liens publics et `[A_DEFINIR_MJ]` à l'extérieur.
+
+
+## Relais *Index-First* & Extended Graph
+
+- Si `outils_index/index_coffre.py` est présent, utilisez `neighbors`/`search` pour la propagation croisée et relancez `build` (ou `build --sync-islands`) après modifications ; pensez à `titre:` sur les `README.md` d'entités.

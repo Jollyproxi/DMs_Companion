@@ -77,6 +77,7 @@ Ogni procedura operativa è definita nelle skill modulari dentro `.agents/skills
 13. **`glossario-trascrizione`**: Estrazione dal repository di un elenco compatto di sola grafia dei nomi propri già noti (senza spoiler né fatti) per trascrizioni NotebookLM/LLM.
 14. **`conoscenze-campagna`** — Verificare, consultare e aggiornare chi conosce un fatto nella fiction.
 15. **`gestisci-tag`** — Gestire i tag gerarchici YAML (`tags:`), il registro canonico `REGISTRO_TAG.md` e i gruppi colore (`colorGroups`) del Graph View in `.obsidian/graph.json`.
+16. **`indice-vault`** — Inizializzare, ricostruire e interrogare l'indice locale SQLite FTS5 + Grafo (`strumenti_indice/indice_vault.py`, zero dipendenze Python 3) per ricerche BM25 `#Lstart-Lend`, filtri strutturali, navigazione del grafo e sincronizzazione degli stati ad isole di Extended Graph.
 
 ---
 
@@ -150,11 +151,23 @@ Per Dante resta in uso `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` sotto la ra
 
 Gestisci le voci del tomo 03 separatamente dai fatti, anche durante consultazione, verbalizzazione e sincronizzazione di Bibbia, JSON e timeline. `03_societa_e_politica/pettegolezzi_e_dicerie/` · `conoscenze-campagna`.
 
+## Indice Locale & Ricerca (*Index-First* se Presente)
+
+Prima di eseguire grep sparsi, leggere molti file o aprire `BIBBIA DELL'AMBIENTAZIONE.md`, verifica se nel workspace esiste `strumenti_indice/indice_vault.py`:
+
+- **Se esiste**:
+  1. Usalo come **strumento primario** di ricognizione (`search` con `#Lstart-Lend` e `--solo-master`/`--no-segreti`; `filter` per YAML/tag/`--lacune`/`--non-convalidati`/`--modificati-post-audit`; `neighbors` per propagazione incrociata; `path` e `hubs` per legami strutturali).
+  2. **Apri sempre i file `.md` canonici** agli intervalli restituiti prima di citare o modificare lore (l'indice non sostituisce la lettura del canone).
+  3. **Aggiorna l'indice dopo modifiche sostanziali**: esegui `python strumenti_indice/indice_vault.py build` (oppure `build --sync-islands` se `.obsidian/plugins/extended-graph/data.json` è presente).
+  4. **Precedenza**: sui mondi dotati di `strumenti_indice/`, ha precedenza rispetto a strumenti di grafo esterni generici (es. `graphify`).
+- **Se NON esiste**: prosegui normalmente con `struttura_ambientazione.json`, i `README.md` e la ricerca file standard (senza errori). Per attivarlo su un mondo esistente, invoca `indice-vault` → `inizializza-indice`.
+
 ## Compatibilità Obsidian (Opzionale)
 
 - Mantieni sempre i link Markdown relativi standard (`[Nome](percorso/relativo/file.md)`); non introdurre `[[wikilink]]`.
 - Usa il casing rigoroso `README.md` (tutto maiuscolo) per compatibilità con *Folder Notes* e filesystem case-sensitive.
-- Escludi `.obsidian/`, `*.canvas` e cartelle dedicate di supporto/Excalidraw dalle scansioni del canone e dai controlli sui file orfani.
+- Escludi `.obsidian/`, `strumenti_indice/`, `.venv/`, `*.canvas` e cartelle dedicate di supporto/Excalidraw dalle scansioni del canone e dai controlli sui file orfani.
+- Se il mondo usa **Extended Graph**, aggiungi `titolo:` nei `README.md` di entità canoniche (abbinato a `usePropertiesForName: [\"titolo\", \"pg\"]`), preserva i segnalibri sottografici di `.obsidian/bookmarks.json` e rilancia `sync-islands` dopo cambi a `colorGroups`.
 - Per «obsidianizzare» un archivio già esistente senza ricreare i dieci tomi, usa il sotto-flusso dedicato in `init-mondo` (`references/obsidian-vault.md`).
 - Se il mondo adotta il frontmatter YAML opzionale (Livello 2, registrato nel `README.md` radice), usa date sempre come stringhe YAML quotate (`verificato: \"AAAA-MM-GG\"` / `\"NON_CONVALIDATO\"`, `modificato: \"AAAA-MM-GG\"` / `\"\"`), schema uniforme (`tipo`, `tomo`, `verificato`, `modificato`, `tags` più i soli campi entità attestati), allineamento al badge primario di testata e **nessun avanzamento di `Modificato`** nelle migrazioni puramente strutturali.
 - Se il mondo usa callout per i segreti DM (Livello 2), usa blocchi collassabili (`> [!warning]- Segreto DM`) con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️` (titoli e badge restano esterni), senza aggiungere in automatico `Solo Master` a sezioni incerte né collassare fatti con etichetta `PG`/`Party` di `conoscenze-campagna`.
