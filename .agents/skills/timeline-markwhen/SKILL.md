@@ -138,3 +138,7 @@ Si la compétence est appelée sans argument précis ou avec des paramètres par
 - `mettre-a-jour-mw` — Ajoute de nouveaux événements/occurrences ou met à jour statuts et tags dans les fichiers `.mw` existants
 - `valider-mw` — Contrôle la syntaxe `.mw`, les tags, les liens relatifs et la synchronisation avec le Tome 10 et le JSON
 - `exporter-mw` — Exporte les sources `.mw` en rendus dérivés dans `10_chronologie/exportations/`
+
+## Ouverture Directe dans Obsidian (Plugin Markwhen)
+
+En plus d'`exporter-mw`, les fichiers `.mw` de `10_chronologie/markwhen/` peuvent s'ouvrir directement dans Obsidian via le plugin communautaire **Markwhen**. Renseignez toujours `timeline.center` et `timeline.ranges` dans l'en-tête YAML avec la date courante de l'univers afin que les boutons de plage du plugin centrent la vue sur la date du monde plutôt que sur la date réelle du jour.

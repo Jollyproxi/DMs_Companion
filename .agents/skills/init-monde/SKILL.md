@@ -75,6 +75,17 @@ Une fois les réponses du MJ reçues, générez la structure modulaire à l'aide
 5. **Validation Finale** :
    Une fois la création terminée, appelez la compétence `valider-structure` afin de certifier que l'arborescence est complète et dépourvue de liens brisés.
 
+---
+
+## 3. Sous-flux : Obsidianiser un Univers Existant
+
+Appelable sur un dépôt **déjà peuplé** sans régénérer les dix tomes. Suivez intégralement [obsidian-vault](./references/obsidian-vault.md) :
+
+1. **Entretien préalable** : Niveau (Niveau 1 seul vs Niveau 1 + 2), stratégie rétroactive (complète, frontmatter seul, progressive seule), dossiers de support/générés à exclure dans `userIgnoreFilters` (visibles ou masqués avec *Hide Folders*), moteur pour `TABLEAU_DE_BORD_OBSIDIAN.md` (**Bases**, **Dataview** ou les deux), mise à jour de `.gitignore` et vérification des parseurs Markdown/WebApp locaux.
+2. **Configuration sûre** : gérez `.obsidian/app.json` (création, remplissage si `{}`, ou fusion non destructive s'il est personnalisé) et proposez le modèle `.gitignore` (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
+3. **Migration non destructive** (si rétroactive) : appliquez le standard YAML (dates entre guillemets, champs de base + champs attestés, `tags:` hiérarchiques sans `#` ni préfixes numériques) et les callouts `> [!warning]- Secret MJ` (ligne vide après tout badge `> 🛡️`), **sans avancer `Modifié`** si le lore ne change pas.
+4. **Vérification finale automatique** : validez le YAML, la synchro 1:1 avec les badges `🛡️` d'en-tête, `0` `[[wikiliens]]`, `0` nouveau lien rompu, l'intégrité des étiquettes `connaissances-campagne` et la séparation badge/callout.
+
 ## Ragots et rumeurs
 
 Créez le recueil et son README, reliez-le depuis l’index du tome 03 et ajoutez les sous-dossiers selon les besoins. `ragots_et_rumeurs/`

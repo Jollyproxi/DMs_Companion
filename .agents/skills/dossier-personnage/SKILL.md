@@ -80,3 +80,11 @@ Dans un dossier existant, préservez les accroches, renommez l’ancien module 0
 ## Ragots et rumeurs
 
 Pour chaque rôle attesté, résumez la version en une puce avec un lien relatif. Précisez la position du sujet si elle est documentée.
+
+## Compatibilité Obsidian (Niveau 2, Optionnel)
+
+Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
+- Générez/mettez à jour le frontmatter YAML avec dates entre guillemets synchronisées avec le badge `> 🛡️` d'en-tête (`tags:` hiérarchiques sans `#` ni préfixes numériques) :
+  - **PJ** : `type: pj` / `pj_module` / `pj_original`, `tome: "05_personnages"`, `pj`, `campagne`.
+  - **PNJ** : `type: pnj`, `tome: "05_personnages"`, `statut`, `zone`, `lieu`, `faction`, `campagne` (données attestées uniquement, `""` si inconnu).
+- Encapsulez les blocs réservés au MJ (`06_accroches_et_secrets_mj.md`, `## Secrets & Accroches MJ`) dans `> [!warning]- Secret MJ` avec une **ligne vide obligatoire** après tout badge `> 🛡️`. Ne repliez jamais les faits `PJ`/`Groupe`.

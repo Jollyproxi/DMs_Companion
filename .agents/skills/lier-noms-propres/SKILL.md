@@ -19,7 +19,7 @@ Cette compétence fait respecter la règle universelle selon laquelle tout nom p
 - Le texte du lien est le nom propre de l'entité dans sa forme canonique (celle du titre H1 ou du nom de fichier de la fiche).
 - **Exceptions** (noms admis sans lien) :
   1. Titres et noms de fichiers.
-  2. Frontmatter YAML, blocs de code, commandes et chemins.
+  2. Frontmatter YAML, blocs de code (y compris `dataview`, `dataviewjs`, `base` et `mw`), commandes et chemins.
   3. Étiquettes des diagrammes Mermaid et des sources Markwhen `.mw` (les liens Markdown n'y sont pas rendus).
   4. Désignations génériques ne renvoyant à aucune entité recensée.
 - **Entité Sans Fiche** : n'inventez jamais la fiche. Insérez le marqueur `[A_DEFINIR_MJ: fiche manquante pour <Nom>]` et signalez la lacune, ou — en mode interactif — demandez au MJ s'il faut recenser l'entité avec la compétence pertinente (`dossier-personnage`, `objet-magique`, `coutume-fete-evenement`, etc.).
@@ -40,7 +40,7 @@ Avant l'analyse, construisez la table `nom → chemin du fichier canonique` :
 ## 3. Procédure Opératoire
 
 1. **Déterminez le Périmètre** : fichier unique, dossier ou dépôt entier (en excluant les répertoires techniques comme `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Analysez le Texte** : examinez les fichiers `.md` ligne par ligne en excluant les exceptions de la §1 (frontmatter, blocs de code, étiquettes Mermaid, sources `.mw`, titres).
+2. **Analysez le Texte** : examinez les fichiers `.md` ligne par ligne en excluant les exceptions de la §1 (frontmatter, blocs de code dont `dataview`/`dataviewjs`/`base`/`mw`, étiquettes Mermaid, sources `.mw`, titres).
 3. **Classez Chaque Occurrence** :
    - ✅ **Déjà Lié** : le nom est déjà un lien valide (vérifiez que la cible existe sur le disque).
    - 🔗 **À Lier** : nom brut avec fiche existante → conversion en lien.
