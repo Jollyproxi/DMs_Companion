@@ -76,13 +76,13 @@ Every language package ships with harness-agnostic entrypoints and graceful fall
 | **Cursor / OpenCode / Gemini CLI** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Reads `AGENTS.md` instructions and standard Agent Skills automatically; prompts fall back to chat. |
 | **Claude Code** | `CLAUDE.md`, `.claude/agents/*.md`, `.agents/skills/*/SKILL.md` | Copy or symlink `.agents/skills/*` into `.claude/skills/` if not auto-detected; uses `AskUserQuestion` or chat. |
 | **Optional Extensions & MCPs** | `graphify/*`, `@markwhen/mw` / Markwhen extension | Enhanced cross-link graphing and timeline HTML/SVG rendering when installed; all skills work without them. |
-| **Obsidian Vault (Companion App)** | `.obsidian/app.json` (via `init-world`), [Obsidian Guide](OBSIDIAN-GUIDE.md) | Dual-app Vault workflow (read/browse in Obsidian while running AI skills on the same folder), Level 1 relative Markdown links & ignore filters, and Level 2 opt-in YAML frontmatter, collapsible DM-secret callouts, and starter dashboard. |
+| **Obsidian Vault (Companion App)** | `.obsidian/app.json` (via `init-world`), `.obsidian/graph.json` (via `manage-tags`), [Obsidian Guide](OBSIDIAN-GUIDE.md) | Dual-app Vault workflow (read/browse in Obsidian while running AI skills on the same folder), Level 1 relative Markdown links & ignore filters, and Level 2 opt-in YAML frontmatter, hierarchical tags & Graph View colour groups, collapsible DM-secret callouts, and starter dashboard. |
 
 ---
 
 ## What's Inside Each Language Package
 
-Each locale provides **1 Archivist agent** and **14 modular skills** designed around a standard **Ten-Tome World Architecture**:
+Each locale provides **1 Archivist agent** and **15 modular skills** designed around a standard **Ten-Tome World Architecture**:
 
 1. **World Scaffolding & Validation** (`init-world`, `validate-structure`, `link-proper-names`): Interactive world setup, tree/link diagnostics, and mandatory proper-name linking.
 2. **Chronicles & Session Minutes** (`session-minutes`, `transcription-glossary`): Pre-transcription spelling-only proper-name glossary export, post-session DM interview, rough-note structuring, or import from the included **NotebookLM/LLM structured session-transcription prompt**, Mermaid PC-hook diagrams, and campaign index updates.
@@ -92,6 +92,7 @@ Each locale provides **1 Archivist agent** and **14 modular skills** designed ar
 6. **Customs, Festivals, Events & Markwhen Timelines** (`custom-festival-event`, `timeline-markwhen`): Structured cultural/historical sheets synced with `.mw` graphical timelines.
 
 7. **Campaign Knowledge** (`campaign-knowledge`): Consult and update who knows individual facts in-world. Collect gossip and rumours separately, with local variants and links to the people and events involved.
+8. **Obsidian Tagging & Graph Grouping** (`manage-tags`): Manage YAML-only hierarchical tags (structural + GM-approved pillar tags for key NPCs, PCs, plots, factions, and locations), the canonical `TAG_REGISTRY.md` registry, and safe `.obsidian/graph.json` `colorGroups` syncing.
 
 ---
 

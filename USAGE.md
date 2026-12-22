@@ -1,6 +1,6 @@
 # DMs_Companion — Usage Guide
 
-Everything you need to install **DMs_Companion** and put the **Campaign Archivist** to work at your table: installation, first steps, a complete reference of all **14 skills**, typical workflows, troubleshooting, and FAQ.
+Everything you need to install **DMs_Companion** and put the **Campaign Archivist** to work at your table: installation, first steps, a complete reference of all **15 skills**, typical workflows, troubleshooting, and FAQ.
 
 * Project overview and licensing: [README.md](README.md)
 * Using with Obsidian (zero-Git dual-app workflow, Vault config, YAML & callouts): [OBSIDIAN-GUIDE.md](OBSIDIAN-GUIDE.md)
@@ -72,7 +72,7 @@ To download a full language branch, switch the branch selector on GitHub from `m
 | `CLAUDE.md` | Claude Code entry point. |
 | `.github/agents/*.agent.md` | The Archivist persona (agent picker entry in VS Code). |
 | `.agents/agents/*.md` | The same persona in Antigravity format (primary agent + subagent, native structured questions). |
-| `.agents/skills/<skill>/SKILL.md` | The 14 modular skills (plus `references/` templates). |
+| `.agents/skills/<skill>/SKILL.md` | The 15 modular skills (plus `references/` templates). |
 | `USAGE.md` | This guide. |
 | `OBSIDIAN-GUIDE.md` | Using the toolkit alongside an Obsidian Vault (Levels 1 & 2). |
 
@@ -81,7 +81,7 @@ To download a full language branch, switch the branch selector on GitHub from `m
 | Harness | What Happens |
 | :--- | :--- |
 | **VS Code / GitHub Copilot** | The agent appears in the chat agent picker; skills are available as `/slash` commands; follow-up questions come as structured prompts (`vscode_askQuestions`). |
-| **Antigravity (App, IDE, CLI)** | The agent is discovered from `.agents/agents/` and the 14 skills from `.agents/skills/`. Follow-up questions use the native `ask_question` tool, giving the same button and checkbox behaviour as VS Code. |
+| **Antigravity (App, IDE, CLI)** | The agent is discovered from `.agents/agents/` and the 15 skills from `.agents/skills/`. Follow-up questions use the native `ask_question` tool, giving the same button and checkbox behaviour as VS Code. |
 | **Claude Code** | `CLAUDE.md` is auto-loaded. If skills are not detected, copy or symlink `.agents/skills/*` into `.claude/skills/`. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` and `.agents/skills/` are auto-discovered; just ask in natural language. |
 | **Optional extras** | Graphify MCP (cross-link graphing) and the Markwhen CLI/extension (`@markwhen/mw`) for timeline rendering. Everything works without them. |
@@ -161,6 +161,7 @@ Invoke skills with their slash command where available (VS Code, Claude Code), o
 | 12 | `link-proper-names` | Proper names always linked to canonical sheets. |
 | 13 | `transcription-glossary` | Spelling-only proper-name glossary for NotebookLM/LLM session transcription. |
 | 14 | `campaign-knowledge` | Consult, validate and update who knows a campaign fact in-world. |
+| 15 | `manage-tags` | Hierarchical YAML tags, `TAG_REGISTRY.md`, and Obsidian Graph View `colorGroups`. |
 
 ### 5.1 `init-world` — World Scaffolding
 
@@ -260,6 +261,12 @@ For the complete format, see [`campaign-knowledge`](locales/en-gb/.agents/skills
 
 [Gossip and rumours](locales/en-gb/.agents/skills/campaign-knowledge/references/gossip_and_rumours.md) — Keep accounts in tome 03 separate from facts during lookup, session reporting and synchronisation of the Bible, JSON and timeline.
 
+### 5.15 `manage-tags` — Obsidian Tags & Graph View Groups
+
+* **When**: you want to cluster Obsidian Graph View nodes by type (`type/`, `status/`) or around key NPCs, PCs, factions, locations, plots, or arcs (`npc/<slug>`, `pc/<slug>`, `plot/<slug>`, etc.), maintain a canonical tag registry, or keep `.obsidian/graph.json` colour groups tidy.
+* **How**: `/manage-tags` — specify an operation (`init-tags`, `assign-tags`, `register-tag`, `rename-tag`, `sync-graph`, `audit-tags`) and a target file, folder, or the whole Vault.
+* **Output**: YAML-only `tags:` updates (always confirmed by the GM), the root `TAG_REGISTRY.md` taxonomy, and safely merged `colorGroups` in `.obsidian/graph.json` with pillar tags ordered above generic structural tags.
+
 ---
 
 ## 6. Typical Workflows
@@ -303,7 +310,7 @@ PC/NPC → `character-dossier` · Artefact → `magic-item` · Custom/festival/e
 
 ## 8. FAQ
 
-* **Do I need all 14 skills?** No. Install them all (they are self-contained) and use only what you need.
+* **Do I need all 15 skills?** No. Install them all (they are self-contained) and use only what you need.
 * **Can I run several campaigns in one world?** Yes — `09_chronicles/campaigns/<name>/` keeps each campaign's minutes separate; shared lore lives in the other tomes.
 * **Can I use it for paid campaigns, streams, or actual plays?** Yes. The non-commercial clause applies to selling the toolkit itself, never to the games you run with it.
 * **Can I repackage or sell the skills?** No — CC BY-NC-SA 4.0 (see [LICENSE](LICENSE)).
