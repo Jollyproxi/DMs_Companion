@@ -106,6 +106,57 @@ COMPACT_QUERY = (
 )
 
 
+VALID_ENGINE_OPTION_KEYS = (
+    "colorGroups",
+    "search",
+    "hideUnresolved",
+    "showAttachments",
+    "showOrphans",
+    "showTags",
+    "localBacklinks",
+    "localForelinks",
+    "localInterlinks",
+    "localJumps",
+    "lineSizeMultiplier",
+    "nodeSizeMultiplier",
+    "showArrow",
+    "textFadeMultiplier",
+    "centerStrength",
+    "linkDistance",
+    "linkStrength",
+    "repelStrength",
+)
+
+
+def slugify_simple(value: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
+    return s or "default"
+
+
+def detect_default_collapsed_legend_rows(
+    config: dict[str, Any], eg_data: dict[str, Any]
+) -> list[str]:
+    cfg_rows = config.get("collapsedLegendRows")
+    if isinstance(cfg_rows, list):
+        return [str(x) for x in cfg_rows]
+    states = eg_data.get("states", [])
+    if isinstance(states, list):
+        for st in states:
+            if isinstance(st, dict) and isinstance(st.get("collapsedLegendRows"), list):
+                return [str(x) for x in st["collapsedLegendRows"]]
+    add_props = eg_data.get("additionalProperties", {})
+    if isinstance(add_props, dict) and add_props:
+        active = [
+            str(k)
+            for k, v in add_props.items()
+            if isinstance(v, dict) and v.get("graph")
+        ]
+        if active:
+            return active
+        return [str(k) for k in add_props.keys()]
+    return []
+
+
 def hex_to_rgb(hex_color: str) -> int:
     s = hex_color.strip().lstrip("#")
     if len(s) != 6:
@@ -772,16 +823,19 @@ def resolve_node(conn: sqlite3.Connection, query: str) -> str | None:
     if row:
         return row["path"]
     q_low = q.lower()
-    rows = conn.execute("SELECT path, title FROM files").fetchall()
-    # Match esatto su basename o titolo
-    for r in rows:
-        base = Path(r["path"]).stem.lower()
-        if base == q_low or r["title"].lower() == q_low:
-            return r["path"]
-    # Match parziale su titolo o path
-    for r in rows:
-        if q_low in r["title"].lower() or q_low in r["path"].lower():
-            return r["path"]
+    rows = conn.execute("SELECT path, title, tipo FROM files").fetchall()
+    non_meta_rows = [r for r in rows if r["tipo"] not in META_TYPES]
+    meta_rows = [r for r in rows if r["tipo"] in META_TYPES]
+    for group in (non_meta_rows, meta_rows):
+        for r in group:
+            if Path(r["path"]).stem.lower() == q_low:
+                return r["path"]
+        for r in group:
+            if r["title"].lower() == q_low:
+                return r["path"]
+        for r in group:
+            if q_low in r["title"].lower() or q_low in r["path"].lower():
+                return r["path"]
     return None
 
 
@@ -840,10 +894,11 @@ def cmd_search(args: argparse.Namespace) -> int:
             where_clauses.append("LOWER(f.stato) = LOWER(?)")
             params.append(args.stato)
         if args.tag:
+            t_norm = normalize_tag(args.tag)
             where_clauses.append(
-                "EXISTS (SELECT 1 FROM file_tags ft WHERE ft.path = f.path AND ft.tag = ?)"
+                "EXISTS (SELECT 1 FROM file_tags ft WHERE ft.path = f.path AND (ft.tag = ? OR ft.tag LIKE ?))"
             )
-            params.append(normalize_tag(args.tag))
+            params.extend([t_norm, f"{t_norm}/%"])
         if args.solo_master:
             where_clauses.append("s.is_segreto_dm = 1")
         if args.no_segreti:
@@ -918,10 +973,11 @@ def cmd_filter(args: argparse.Namespace) -> int:
             params.append(args.stato)
         if args.tag:
             for tag in args.tag:
+                t_norm = normalize_tag(tag)
                 clauses.append(
-                    "EXISTS (SELECT 1 FROM file_tags ft WHERE ft.path = f.path AND ft.tag = ?)"
+                    "EXISTS (SELECT 1 FROM file_tags ft WHERE ft.path = f.path AND (ft.tag = ? OR ft.tag LIKE ?))"
                 )
-                params.append(normalize_tag(tag))
+                params.extend([t_norm, f"{t_norm}/%"])
         if args.lacune:
             clauses.append("f.lacune_count > 0")
         if args.non_convalidati:
@@ -1111,15 +1167,31 @@ def cmd_hubs(args: argparse.Namespace) -> int:
         conn.close()
 
 
+def compute_ring_radius(
+    islands: dict[str, list[str]], ring_ids: list[str], node_spacing: float
+) -> float:
+    if not ring_ids:
+        return 0.0
+    max_size = max((len(islands.get(k, ())) for k in ring_ids), default=1)
+    n_islands = max(1, len(ring_ids))
+    return round(
+        max(
+            1600.0,
+            node_spacing * 1.25 * math.sqrt(max_size) * max(1.5, n_islands / 2.0),
+        ),
+        1,
+    )
+
+
 def layout_islands(
     islands: dict[str, list[str]],
     centers: dict[str, tuple[float, float]],
     adj: dict[str, set[str]],
     global_deg: dict[str, int],
-    node_spacing: float = 78.0,
+    node_spacing: float = 260.0,
     island_spacings: dict[str, float] | None = None,
 ) -> dict[str, dict[str, float]]:
-    """Algoritmo deterministico anti-sovrapposizione a spirale aurea + hub clearance."""
+    """Algoritmo deterministico anti-sovrapposizione a spirale aurea con hub ancorato."""
     pin_nodes: dict[str, dict[str, float]] = {}
     golden_angle = math.pi * (3.0 - math.sqrt(5.0))
 
@@ -1130,7 +1202,6 @@ def layout_islands(
         node_set = set(nodes)
         cx, cy = centers.get(island_id, (0.0, 0.0))
 
-        # Ordina per centralità interna + globale
         ordered = sorted(
             nodes,
             key=lambda n: (
@@ -1139,24 +1210,28 @@ def layout_islands(
             ),
         )
 
-        # Disposizione iniziale a spirale aurea
+        # Hub centrale (i == 0) ancorato a (cx, cy); gli altri su spirale aurea
         pos: dict[str, list[float]] = {}
         for i, n in enumerate(ordered):
-            r = spacing * 0.65 * math.sqrt(i + 0.5)
-            theta = i * golden_angle
-            pos[n] = [cx + r * math.cos(theta), cy + r * math.sin(theta)]
+            if i == 0:
+                pos[n] = [cx, cy]
+            else:
+                r = spacing * 0.9 * math.sqrt(i)
+                theta = i * golden_angle
+                pos[n] = [cx + r * math.cos(theta), cy + r * math.sin(theta)]
 
-        max_radius = max(140.0, spacing * math.sqrt(len(ordered)) * 1.15)
+        max_radius = max(spacing * 1.4, spacing * math.sqrt(len(ordered)) * 1.35)
 
-        # 20 iterazioni di lieve attrazione verso adiacenti della stessa isola
+        # 20 iterazioni di lieve attrazione verso adiacenti (hub fisso)
         for _ in range(20):
-            for n in ordered:
+            for i in range(1, len(ordered)):
+                n = ordered[i]
                 internal = adj.get(n, set()) & node_set
                 if internal:
                     ax = sum(pos[m][0] for m in internal) / len(internal)
                     ay = sum(pos[m][1] for m in internal) / len(internal)
-                    pos[n][0] += (ax - pos[n][0]) * 0.06
-                    pos[n][1] += (ay - pos[n][1]) * 0.06
+                    pos[n][0] += (ax - pos[n][0]) * 0.05
+                    pos[n][1] += (ay - pos[n][1]) * 0.05
                 dx = pos[n][0] - cx
                 dy = pos[n][1] - cy
                 dist = math.hypot(dx, dy)
@@ -1165,12 +1240,13 @@ def layout_islands(
                     pos[n][0] = cx + dx * scale
                     pos[n][1] = cy + dy * scale
 
-        # 60 iterazioni di repulsione anti-sovrapposizione con hub clearance
+        # 80 iterazioni di repulsione anti-sovrapposizione con hub clearance (hub fisso)
         radii = {
             n: spacing * 0.48 + min(85.0, 2.4 * global_deg.get(n, 0))
             for n in ordered
         }
-        for _ in range(60):
+        for _ in range(80):
+            moved = False
             for i in range(len(ordered)):
                 a = ordered[i]
                 pa = pos[a]
@@ -1182,28 +1258,31 @@ def layout_islands(
                     dy = pb[1] - pa[1]
                     dist = math.hypot(dx, dy)
                     min_dist = ra + radii[b]
-                    if dist < min_dist:
+                    if dist < min_dist - 1e-6:
+                        moved = True
                         if dist < 1e-6:
                             angle = (i + j + 1) * golden_angle
                             ux, uy = math.cos(angle), math.sin(angle)
-                            push = min_dist * 0.5
+                            overlap = min_dist
                         else:
                             ux, uy = dx / dist, dy / dist
-                            push = (min_dist - dist) * 0.5
-                        pa[0] -= ux * push
-                        pa[1] -= uy * push
-                        pb[0] += ux * push
-                        pb[1] += uy * push
+                            overlap = min_dist - dist
+                        if i == 0:
+                            pb[0] += ux * overlap
+                            pb[1] += uy * overlap
+                        else:
+                            push = overlap * 0.5
+                            pa[0] -= ux * push
+                            pa[1] -= uy * push
+                            pb[0] += ux * push
+                            pb[1] += uy * push
+            if not moved:
+                break
 
-        # Ricentraggio sul baricentro dell'isola
-        mean_x = sum(pos[n][0] for n in ordered) / len(ordered)
-        mean_y = sum(pos[n][1] for n in ordered) / len(ordered)
-        shift_x = cx - mean_x
-        shift_y = cy - mean_y
         for n in ordered:
             pin_nodes[n] = {
-                "x": round(pos[n][0] + shift_x, 1),
-                "y": round(pos[n][1] + shift_y, 1),
+                "x": round(pos[n][0], 1),
+                "y": round(pos[n][1], 1),
             }
 
     return pin_nodes
@@ -1212,19 +1291,40 @@ def layout_islands(
 def density_graph_options(
     base_opts: dict[str, Any], density: str, search: str
 ) -> dict[str, Any]:
-    opts = dict(base_opts)
-    opts["search"] = search
-    opts["showTags"] = False
-    opts["showAttachments"] = False
-    opts["showArrow"] = False
+    """Costruisce engineOptions con whitelist esatta delle sole 18 chiavi Extended Graph."""
+    base_colors = base_opts.get("colorGroups", [])
+    opts: dict[str, Any] = {
+        "colorGroups": list(base_colors) if isinstance(base_colors, list) else [],
+        "search": search,
+        "hideUnresolved": False,
+        "showAttachments": False,
+        "showOrphans": False,
+        "showTags": False,
+        "localBacklinks": True,
+        "localForelinks": True,
+        "localInterlinks": False,
+        "localJumps": 1,
+        "lineSizeMultiplier": 0.7,
+        "nodeSizeMultiplier": 1.7,
+        "showArrow": False,
+        "textFadeMultiplier": 0,
+        "centerStrength": 0.08,
+        "linkDistance": 140,
+        "linkStrength": 0.35,
+        "repelStrength": 18,
+    }
     if density == "free":
-        opts.setdefault("nodeSizeMultiplier", 1.7)
-        opts.setdefault("lineSizeMultiplier", 0.7)
-        opts.setdefault("textFadeMultiplier", 0)
-        opts.setdefault("centerStrength", 0.08)
-        opts.setdefault("repelStrength", 18)
-        opts.setdefault("linkStrength", 0.35)
-        opts.setdefault("linkDistance", 140)
+        for k in (
+            "nodeSizeMultiplier",
+            "lineSizeMultiplier",
+            "textFadeMultiplier",
+            "centerStrength",
+            "repelStrength",
+            "linkStrength",
+            "linkDistance",
+        ):
+            if k in base_opts:
+                opts[k] = base_opts[k]
         opts["showOrphans"] = False
     elif density == "dense":
         opts["nodeSizeMultiplier"] = 1.6
@@ -1253,7 +1353,7 @@ def density_graph_options(
         opts["linkStrength"] = 0.05
         opts["linkDistance"] = 250
         opts["showOrphans"] = True
-    return opts
+    return {k: opts[k] for k in VALID_ENGINE_OPTION_KEYS}
 
 
 def ring_centers(ids: list[str], radius: float) -> dict[str, tuple[float, float]]:
@@ -1283,16 +1383,21 @@ def build_state_obj(
     if color_groups is not None:
         g_opts["colorGroups"] = color_groups
     if engine_overrides:
-        g_opts.update(engine_overrides)
-    state: dict[str, Any] = {
+        for k, v in engine_overrides.items():
+            if k in VALID_ENGINE_OPTION_KEYS:
+                g_opts[k] = v
+    g_opts = {k: g_opts[k] for k in VALID_ENGINE_OPTION_KEYS}
+    return {
         "id": state_id,
         "name": name,
         "pinNodes": pin_nodes,
+        "toggleTypes": {},
+        "logicTypes": {},
+        "collapsedLegendRows": list(collapsed_legend_rows or []),
+        "enableLayers": False,
+        "currentLayerLevel": 0,
         "engineOptions": g_opts,
     }
-    if collapsed_legend_rows is not None:
-        state["collapsedLegendRows"] = list(collapsed_legend_rows)
-    return state
 
 
 def sync_islands(
@@ -1304,8 +1409,7 @@ def sync_islands(
     graph_path = vault_root / ".obsidian" / "graph.json"
     if not eg_path.is_file() or not graph_path.is_file():
         print(
-            "[INFO] Extended Graph o .obsidian/graph.json non presenti: "
-            "sincronizzazione isole saltata."
+            "[INFO] Extended Graph / .obsidian/graph.json not present: sync-islands skipped."
         )
         return 0
 
@@ -1329,7 +1433,8 @@ def sync_islands(
 
     graph_json = json.loads(graph_path.read_text(encoding="utf-8"))
     eg_data = json.loads(eg_path.read_text(encoding="utf-8"))
-    default_collapsed = eg_data.get("collapsedLegendRows") if isinstance(eg_data.get("collapsedLegendRows"), list) else None
+    default_collapsed = detect_default_collapsed_legend_rows(config, eg_data)
+
     base_colors = graph_json.get("colorGroups", [])
     color_by_tag: dict[str, dict[str, Any]] = {}
     for cg in base_colors:
@@ -1340,20 +1445,21 @@ def sync_islands(
 
     non_meta = [p for p, info in files.items() if info["tipo"] not in META_TYPES]
     states_with_order: list[tuple[int, dict[str, Any]]] = []
+    lore_types = {"cosmologie", "geographie", "region", "societe", "rumeur", "coutume", "festival", "evenement", "loi", "mandat", "faction", "calendrier", "chronologie"}
 
     # 1. Zone Bipartite — Per Tipologia
     if non_meta:
         type_groups: dict[str, list[str]] = defaultdict(list)
         for p in non_meta:
             t = files[p]["tipo"]
-            if t in {"evento", "festival", "usanza", "diceria", "legge"}:
-                type_groups["eventi-dicerie-leggi"].append(p)
-            elif t in {"regione", "geografia", "cosmologia"}:
-                type_groups["regioni-e-piani"].append(p)
+            if t in lore_types and t not in {"faction", "region"}:
+                type_groups["lore"].append(p)
             else:
                 type_groups[t].append(p)
-        centers = ring_centers(sorted(type_groups.keys()), 680.0)
-        pins = layout_islands(type_groups, centers, adj, global_deg, node_spacing=72.0)
+        ring_ids = sorted(type_groups.keys())
+        rad = compute_ring_radius(type_groups, ring_ids, 250.0)
+        centers = ring_centers(ring_ids, rad)
+        pins = layout_islands(type_groups, centers, adj, global_deg, node_spacing=250.0)
         states_with_order.append(
             (
                 10,
@@ -1364,6 +1470,7 @@ def sync_islands(
                     graph_json,
                     "dense",
                     COMPACT_QUERY,
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
@@ -1380,10 +1487,11 @@ def sync_islands(
             area_groups["trasversali"].append(p)
     if len(area_groups) >= 2:
         ring_ids = [k for k in sorted(area_groups.keys()) if k not in {"party", "trasversali"}]
-        centers = ring_centers(ring_ids, 780.0)
-        centers["party"] = (0.0, -160.0)
-        centers["trasversali"] = (0.0, 160.0)
-        pins = layout_islands(area_groups, centers, adj, global_deg, node_spacing=74.0)
+        rad = compute_ring_radius(area_groups, ring_ids, 260.0)
+        centers = ring_centers(ring_ids, rad)
+        centers["party"] = (0.0, -420.0)
+        centers["trasversali"] = (0.0, 420.0)
+        pins = layout_islands(area_groups, centers, adj, global_deg, node_spacing=260.0)
         states_with_order.append(
             (
                 20,
@@ -1394,6 +1502,7 @@ def sync_islands(
                     graph_json,
                     "dense",
                     COMPACT_QUERY,
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
@@ -1403,8 +1512,8 @@ def sync_islands(
     regions = [p for p in non_meta if files[p]["tipo"] in {"region", "geographie"}]
     if factions and regions:
         geo_islands = {"fazioni": factions, "macro-aree": regions}
-        geo_centers = {"fazioni": (-320.0, 0.0), "macro-aree": (320.0, 0.0)}
-        pins = layout_islands(geo_islands, geo_centers, adj, global_deg, node_spacing=86.0)
+        geo_centers = {"fazioni": (-1100.0, 0.0), "macro-aree": (1100.0, 0.0)}
+        pins = layout_islands(geo_islands, geo_centers, adj, global_deg, node_spacing=300.0)
         states_with_order.append(
             (
                 30,
@@ -1415,13 +1524,14 @@ def sync_islands(
                     graph_json,
                     "focus",
                     "tag:#type/faction OR tag:#type/region OR tag:#type/geographie",
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
 
     # 4. Rete — Solo Fazioni
     if factions:
-        pins = layout_islands({"fazioni": factions}, {"fazioni": (0.0, 0.0)}, adj, global_deg, node_spacing=92.0)
+        pins = layout_islands({"fazioni": factions}, {"fazioni": (0.0, 0.0)}, adj, global_deg, node_spacing=320.0)
         states_with_order.append(
             (
                 40,
@@ -1432,6 +1542,7 @@ def sync_islands(
                     graph_json,
                     "focus",
                     "tag:#type/faction",
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
@@ -1452,9 +1563,10 @@ def sync_islands(
                 plot_islands[ptags[0]].append(p)
             all_plot_tags.update(ptags)
         ring_plots = sorted(k for k in plot_islands.keys() if k != "ponte")
-        centers = ring_centers(ring_plots, 600.0)
+        rad = compute_ring_radius(plot_islands, ring_plots, 280.0)
+        centers = ring_centers(ring_plots, rad)
         centers["ponte"] = (0.0, 0.0)
-        pins = layout_islands(plot_islands, centers, adj, global_deg, node_spacing=78.0)
+        pins = layout_islands(plot_islands, centers, adj, global_deg, node_spacing=280.0)
         plot_colors = [
             {
                 "query": f"tag:#{t}",
@@ -1474,28 +1586,42 @@ def sync_islands(
                     "medium",
                     plot_search,
                     color_groups=plot_colors,
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
 
-    # 6. Focus — PG & Costellazioni
-    pgs = sorted(p for p in non_meta if files[p]["tipo"] == "pj")
-    sessions = sorted(p for p in non_meta if files[p]["tipo"] == "session")
-    if pgs:
-        pg_islands: dict[str, list[str]] = {"sessioni": list(sessions)} if sessions else {}
-        assigned: set[str] = set(sessions)
-        for pg_path in pgs:
-            key = files[pg_path]["title"] or Path(pg_path).stem
-            pg_islands[key] = [pg_path]
-            assigned.add(pg_path)
-            for nb in sorted(adj.get(pg_path, set())):
-                if nb not in assigned and nb in files and files[nb]["tipo"] not in META_TYPES:
-                    pg_islands[key].append(nb)
-                    assigned.add(nb)
-        centers = ring_centers([k for k in sorted(pg_islands.keys()) if k != "sessioni"], 620.0)
+    # 6. Focus — PG & Costellazioni (search allineata a pinNodes)
+    pg_tags = sorted({t for p in non_meta for t in tags_by_file[p] if t.startswith("pj/")})
+    pg_pool = [
+        p
+        for p in non_meta
+        if files[p]["tipo"] in {"pj", "session"}
+        or any(t.startswith("pj/") for t in tags_by_file[p])
+    ]
+    if pg_pool:
+        pg_islands: dict[str, list[str]] = defaultdict(list)
+        for p in pg_pool:
+            if files[p]["tipo"] == "session":
+                pg_islands["sessioni"].append(p)
+            elif files[p]["tipo"] == "pj":
+                pg_islands[files[p]["title"] or Path(p).stem].append(p)
+            else:
+                pt = sorted(t for t in tags_by_file[p] if t.startswith("pj/"))
+                if len(pt) == 1:
+                    pg_islands[pt[0]].append(p)
+                else:
+                    pg_islands["condivisi"].append(p)
+        ring_ids = sorted(k for k in pg_islands.keys() if k not in {"sessioni", "condivisi"})
+        rad = compute_ring_radius(pg_islands, ring_ids, 280.0)
+        centers = ring_centers(ring_ids, rad)
         if "sessioni" in pg_islands:
-            centers["sessioni"] = (0.0, 0.0)
-        pins = layout_islands(pg_islands, centers, adj, global_deg, node_spacing=76.0)
+            centers["sessioni"] = (0.0, -320.0)
+        if "condivisi" in pg_islands:
+            centers["condivisi"] = (0.0, 320.0)
+        pins = layout_islands(pg_islands, centers, adj, global_deg, node_spacing=280.0)
+        pg_search_terms = ["tag:#type/pj", "tag:#type/session"]
+        pg_search_terms.extend(f"tag:#{t}" for t in pg_tags)
         states_with_order.append(
             (
                 60,
@@ -1505,45 +1631,66 @@ def sync_islands(
                     pins,
                     graph_json,
                     "medium",
-                    COMPACT_QUERY,
+                    " OR ".join(pg_search_terms),
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
 
-    # 7. Focus — Campagna Attiva
-    campaigns = Counter(files[p]["campagna"] for p in non_meta if files[p]["campagna"])
-    if campaigns:
-        main_camp = campaigns.most_common(1)[0][0]
-        camp_nodes = [p for p in non_meta if files[p]["campagna"] == main_camp]
-        camp_islands: dict[str, list[str]] = defaultdict(list)
-        for p in camp_nodes:
-            camp_islands[files[p]["tipo"]].append(p)
-        centers = ring_centers(sorted(camp_islands.keys()), 480.0)
-        pins = layout_islands(camp_islands, centers, adj, global_deg, node_spacing=80.0)
-        states_with_order.append(
-            (
-                70,
-                build_state_obj(
-                    "focus-campagna-attiva",
-                    f"Focus — Campagna ({main_camp})",
-                    pins,
-                    graph_json,
-                    "medium",
-                    COMPACT_QUERY,
-                ),
-            )
-        )
-
-    # 8. Arcipelago — Lore, Diritto & Istituzioni
-    lore_tomi = {"01_", "02_", "03_", "04_", "07_", "10_"}
-    lore_islands: dict[str, list[str]] = defaultdict(list)
+    # 7. Focus — Campagna Attiva (search allineata a pinNodes)
+    camp_counts: Counter[str] = Counter()
     for p in non_meta:
-        tomo = files[p]["tomo"]
-        if any(tomo.startswith(pref) for pref in lore_tomi):
-            lore_islands[tomo].append(p)
+        if files[p]["campagna"]:
+            camp_counts[slugify_simple(files[p]["campagna"])] += 1
+        for t in tags_by_file[p]:
+            if t.startswith("campagne/"):
+                camp_counts[t.split("/", 1)[1]] += 1
+    if camp_counts:
+        main_camp = camp_counts.most_common(1)[0][0]
+        camp_tag = f"campagne/{main_camp}"
+        camp_nodes = [
+            p
+            for p in non_meta
+            if camp_tag in tags_by_file[p]
+            or (files[p]["campagna"] and slugify_simple(files[p]["campagna"]) == main_camp)
+        ]
+        if camp_nodes:
+            camp_islands: dict[str, list[str]] = defaultdict(list)
+            for p in camp_nodes:
+                camp_islands[files[p]["tipo"]].append(p)
+            ring_ids = sorted(camp_islands.keys())
+            rad = compute_ring_radius(camp_islands, ring_ids, 270.0)
+            centers = ring_centers(ring_ids, rad)
+            pins = layout_islands(camp_islands, centers, adj, global_deg, node_spacing=270.0)
+            states_with_order.append(
+                (
+                    70,
+                    build_state_obj(
+                        "focus-campagna-attiva",
+                        f"Focus — Campagna ({main_camp})",
+                        pins,
+                        graph_json,
+                        "medium",
+                        f"tag:#{camp_tag}",
+                        collapsed_legend_rows=default_collapsed,
+                    ),
+                )
+            )
+
+    # 8. Arcipelago — Lore, Diritto & Istituzioni (search allineata a pinNodes)
+    lore_islands: dict[str, list[str]] = defaultdict(list)
+    present_lore_types: set[str] = set()
+    for p in non_meta:
+        t = files[p]["tipo"]
+        if t in lore_types:
+            lore_islands[t].append(p)
+            present_lore_types.add(t)
     if lore_islands:
-        centers = ring_centers(sorted(lore_islands.keys()), 640.0)
-        pins = layout_islands(lore_islands, centers, adj, global_deg, node_spacing=74.0)
+        ring_ids = sorted(lore_islands.keys())
+        rad = compute_ring_radius(lore_islands, ring_ids, 250.0)
+        centers = ring_centers(ring_ids, rad)
+        pins = layout_islands(lore_islands, centers, adj, global_deg, node_spacing=250.0)
+        lore_search = " OR ".join(f"tag:#type/{t}" for t in sorted(present_lore_types))
         states_with_order.append(
             (
                 80,
@@ -1553,19 +1700,16 @@ def sync_islands(
                     pins,
                     graph_json,
                     "dense",
-                    COMPACT_QUERY,
+                    lore_search,
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
 
-    # 9. Focus — Solo Segreti DM
-    secrets = [
-        p
-        for p in non_meta
-        if ("connaissance/mj-seul" in tags_by_file[p] or "connaissance/mj-uniquement" in tags_by_file[p]) or files[p]["is_segreto_dm"] == 1
-    ]
+    # 9. Focus — Solo Segreti DM (search allineata a pinNodes)
+    secrets = [p for p in non_meta if ("connaissance/mj-seul" in tags_by_file[p] or "connaissance/mj-uniquement" in tags_by_file[p])]
     if secrets:
-        pins = layout_islands({"segreti": secrets}, {"segreti": (0.0, 0.0)}, adj, global_deg, node_spacing=88.0)
+        pins = layout_islands({"segreti": secrets}, {"segreti": (0.0, 0.0)}, adj, global_deg, node_spacing=300.0)
         states_with_order.append(
             (
                 90,
@@ -1576,26 +1720,24 @@ def sync_islands(
                     graph_json,
                     "focus",
                     "tag:#connaissance/mj-seul OR tag:#connaissance/mj-uniquement",
+                    collapsed_legend_rows=default_collapsed,
                 ),
             )
         )
 
-    # 10. Globale Compatto — Fisica Libera
-    states_with_order.append(
-        (
-            100,
-            build_state_obj(
-                "globale-compatto",
-                "Globale Compatto — Fisica Libera",
-                {},
-                graph_json,
-                "free",
-                COMPACT_QUERY,
-            ),
-        )
+    # 10. Stato di sistema protetto: default-vault (fisica libera)
+    default_vault_state = build_state_obj(
+        "default-vault",
+        "Default Vault — Fisica Libera",
+        {},
+        graph_json,
+        "free",
+        COMPACT_QUERY,
+        collapsed_legend_rows=default_collapsed,
     )
+    states_with_order.append((100, default_vault_state))
 
-    # Applica override/aggiunte custom da isole_custom.json
+    # Override / aggiunte custom
     custom_states = config.get("states", [])
     if isinstance(custom_states, list):
         replace_defaults = bool(config.get("replace_default_states", False))
@@ -1607,18 +1749,31 @@ def sync_islands(
             cname = str(cst.get("name", cid))
             csearch = str(cst.get("search", COMPACT_QUERY))
             cdensity = str(cst.get("density", "medium"))
-            cspacing = float(cst.get("node_spacing", 78.0))
+            cspacing = float(cst.get("node_spacing", 260.0))
             corder = int(cst.get("order", 5 + idx))
             c_engine_overrides = cst.get("engineOptions") if isinstance(cst.get("engineOptions"), dict) else None
             c_collapsed = cst.get("collapsedLegendRows") if isinstance(cst.get("collapsedLegendRows"), list) else default_collapsed
+
+            include_types = {str(x).lower() for x in cst.get("include_types", [])} if isinstance(cst.get("include_types"), list) else set()
+            exclude_types = {str(x).lower() for x in cst.get("exclude_types", [])} if isinstance(cst.get("exclude_types"), list) else set()
+            state_pool = [
+                p
+                for p in non_meta
+                if (not include_types or files[p]["tipo"] in include_types)
+                and (files[p]["tipo"] not in exclude_types)
+            ]
+
+            raw_islands = [isl for isl in cst.get("islands", []) if isinstance(isl, dict) and isl.get("id")]
+            normal_islands = [isl for isl in raw_islands if not isl.get("fallback")]
+            fallback_islands = [isl for isl in raw_islands if isl.get("fallback")]
+
             islands_map: dict[str, list[str]] = defaultdict(list)
             centers_map: dict[str, tuple[float, float]] = {}
             spacings_map: dict[str, float] = {}
             c_colors: list[dict[str, Any]] = []
             assigned_custom: set[str] = set()
-            for isl in cst.get("islands", []):
-                if not isinstance(isl, dict) or not isl.get("id"):
-                    continue
+
+            for isl in [*normal_islands, *fallback_islands]:
                 iid = str(isl["id"])
                 ctr = isl.get("center", [0, 0])
                 if isinstance(ctr, list) and len(ctr) == 2:
@@ -1631,24 +1786,32 @@ def sync_islands(
                 r_tags = {normalize_tag(x) for x in rules.get("tag", [])}
                 r_paths = [str(x) for x in rules.get("path_contains", [])]
                 r_tomi = {str(x) for x in rules.get("tomo", [])}
-                for p in non_meta:
-                    if p in assigned_custom:
-                        continue
-                    info = files[p]
-                    match = False
-                    if r_tipi and info["tipo"] in r_tipi:
-                        match = True
-                    if r_areas and info["area"].lower() in r_areas:
-                        match = True
-                    if r_tags and (tags_by_file[p] & r_tags):
-                        match = True
-                    if r_paths and any(sub in p for sub in r_paths):
-                        match = True
-                    if r_tomi and info["tomo"] in r_tomi:
-                        match = True
-                    if match:
-                        islands_map[iid].append(p)
-                        assigned_custom.add(p)
+
+                if isl.get("fallback"):
+                    for p in state_pool:
+                        if p not in assigned_custom:
+                            islands_map[iid].append(p)
+                            assigned_custom.add(p)
+                else:
+                    for p in state_pool:
+                        if p in assigned_custom:
+                            continue
+                        info = files[p]
+                        match = False
+                        if r_tipi and info["tipo"] in r_tipi:
+                            match = True
+                        if r_areas and info["area"].lower() in r_areas:
+                            match = True
+                        if r_tags and (tags_by_file[p] & r_tags):
+                            match = True
+                        if r_paths and any(sub in p for sub in r_paths):
+                            match = True
+                        if r_tomi and info["tomo"] in r_tomi:
+                            match = True
+                        if match:
+                            islands_map[iid].append(p)
+                            assigned_custom.add(p)
+
                 if isl.get("color"):
                     color_obj = {"a": 1, "rgb": hex_to_rgb(str(isl["color"]))}
                     if isl.get("color_query"):
@@ -1665,6 +1828,10 @@ def sync_islands(
                     elif r_areas:
                         q = " OR ".join(f'[zone:"{ra}"]' for ra in sorted(r_areas))
                         c_colors.append({"query": q, "color": color_obj})
+                    elif islands_map[iid]:
+                        q = " OR ".join(f'path:"{np}"' for np in sorted(islands_map[iid]))
+                        c_colors.append({"query": q, "color": color_obj})
+
             pins = layout_islands(
                 islands_map,
                 centers_map,
@@ -1687,12 +1854,14 @@ def sync_islands(
                     collapsed_legend_rows=c_collapsed,
                 ),
             )
+
+        if "default-vault" not in by_id:
+            by_id["default-vault"] = (1000, default_vault_state)
         states_with_order = list(by_id.values())
 
     states_with_order.sort(key=lambda pair: (pair[0], pair[1]["id"]))
     final_states = [st for _, st in states_with_order]
 
-    # Merge non distruttivo in extended-graph/data.json
     eg_data["states"] = final_states
     eg_data["backupGraphOptions"] = graph_json
     eg_data["maxNodes"] = max(500, len(files) * 2)
@@ -1711,7 +1880,7 @@ def sync_islands(
         eg_data["startingStateID"] = final_states[0]["id"]
 
     eg_path.write_text(json.dumps(eg_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Extended Graph sincronizzato: {len(final_states)} stati scritti in {eg_path}")
+    print(f"Extended Graph synced: {len(final_states)} states -> {eg_path}")
     return 0
 
 
@@ -1793,6 +1962,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     parser = build_parser()
     args = parser.parse_args(argv)
     return int(args.func(args))
