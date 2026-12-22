@@ -75,6 +75,17 @@ Once the DM's answers are received, generate the modular structure using file-wr
 5. **Final Validation**:
    Once creation is complete, invoke the `validate-structure` skill to certify that the directory tree is complete and free of broken links.
 
+---
+
+## 3. Sub-flow: Obsidianising an Existing World
+
+Invocable on an **already-populated** repository without re-scaffolding the ten tomes. Follow [obsidian-vault](./references/obsidian-vault.md) in full:
+
+1. **Preliminary interview**: Level (Level 1 only vs Level 1 + 2), retroactive strategy (full, frontmatter only, progressive only), support/generated folders to exclude in `userIgnoreFilters` (visible or hidden with *Hide Folders*), engine for `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview**, or both), `.gitignore` update, and local Markdown/WebApp parser check.
+2. **Safe configuration**: handle `.obsidian/app.json` (create, populate if `{}`, or non-destructively merge if customised) and propose the `.gitignore` pattern (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
+3. **Non-destructive migration** (if retroactive): apply the YAML standard (quoted dates, base + attested entity fields, hierarchical `tags:` without `#` or numeric prefixes) and `> [!warning]- DM Secret` callouts (blank line after any `> 🛡️` badge), **without advancing `Modified`** when lore does not change.
+4. **Automatic final verification**: validate YAML, 1:1 sync with primary header `🛡️` badges, `0` `[[wikilinks]]`, `0` newly broken links, intact `campaign-knowledge` labels, and clean badge/callout separation.
+
 ## Gossip and rumours
 
 Create the collection and its README, link it from the tome 03 index and add subfolders as needed. `gossip_and_rumours/`

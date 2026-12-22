@@ -75,6 +75,17 @@ Una volta ricevute le risposte del Master, genera la struttura modulare utilizza
 5. **Validazione Finale**:
    Al termine della creazione, invoca la skill `valida-struttura` per certificare che l'alberatura sia completa e priva di collegamenti rotti.
 
+---
+
+## 3. Sotto-flusso: Obsidianizzare un Mondo Esistente
+
+Richiamabile su un archivio **già popolato** senza rigenerare i dieci tomi. Segui integralmente [obsidian-vault](./references/obsidian-vault.md):
+
+1. **Intervista preliminare**: Livello (solo Livello 1 vs Livello 1 + 2), strategia retroattiva (completa, solo frontmatter, solo progressiva), cartelle di supporto/generate da escludere in `userIgnoreFilters` (visibili o nascoste con *Hide Folders*), motore di `DASHBOARD_OBSIDIAN.md` (**Bases**, **Dataview** o entrambi), aggiornamento `.gitignore` e controllo parser Markdown/WebApp locali.
+2. **Configurazione sicura**: gestisci `.obsidian/app.json` (creazione, popolamento se `{}`, oppure merge non distruttivo se già personalizzato) e proponi il pattern `.gitignore` (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
+3. **Migrazione non distruttiva** (se retroattiva): applica lo standard YAML (date quotate, campi base e specifici attestati, `tags:` gerarchici senza `#` né prefissi numerici) e i callout `> [!warning]- Segreto DM` (con riga vuota dopo eventuali badge `> 🛡️`), **senza avanzare `Modificato`** quando la lore non cambia.
+4. **Verifica finale automatica**: valida YAML, sincronizzazione 1:1 con i badge `🛡️` di testata, `0` `[[wikilink]]`, `0` link rotti introdotti, integrità delle etichette `conoscenze-campagna` e separazione tra badge e callout.
+
 ## Pettegolezzi e dicerie
 
 Crea la raccolta con il suo README e collegala dall’indice del tomo 03. Crea le sottocartelle quando servono. `pettegolezzi_e_dicerie/`
