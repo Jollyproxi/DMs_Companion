@@ -35,3 +35,10 @@ Segnala file e fatto per etichette malformate, duplicate, senza un destinatario 
 Applica solo quanto confermato dal Master o esplicitato nel verbale confermato. Per nuove scoperte conserva le assegnazioni esistenti e sostituisci Solo Master quando un PG apprende il fatto. Aggiorna la sola riga e il badge di modifica secondo le convenzioni del progetto. Rimuovi la riga quando il fatto torna a ricadere nel sapere comune senza eccezioni.
 
 Le sezioni **Party** e **PG** possono comparire ciascuna da sola. Se un PG apprende un fatto da cui era escluso, rimuovi quel PG dalle eccezioni.
+
+## Compatibilità Obsidian (Livello 2, Opzionale)
+
+Se nel `README.md` radice è registrato **Obsidian Livello 2**:
+- Per le schede di diceria usa `tipo: diceria`, `tomo: "03_societa_e_politica"`, `stato` e il tag di famiglia condiviso in `tags:` (date `verificato`/`modificato` come stringhe quotate).
+- Incapsula `## Nota del Master` in `> [!warning]- Segreto DM` lasciando titolo e badge `> 🛡️` fuori (con riga vuota obbligatoria).
+- Non aggiungere mai `> **Conoscenza:** Solo Master` in automatico a sezioni con sospetti dei PG, eventi osservati o spunti incerti; mantieni sempre **fuori** dal callout DM i fatti con etichetta `PG — ...` o `Party — ...`.

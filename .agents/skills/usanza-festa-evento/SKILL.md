@@ -205,3 +205,9 @@ Le voci interne a cronologia storica e registro occorrenze usano gli stessi tag 
 ## Pettegolezzi e dicerie
 
 In fondo alle schede pertinenti raccogli le dicerie in punti con link relativi alla variante e aggiungi il rimando di ritorno.
+
+## Compatibilità Obsidian (Livello 2, Opzionale)
+
+Se nel `README.md` radice è registrato **Obsidian Livello 2**:
+- Genera/aggiorna il frontmatter YAML della scheda (`tipo`: `usanza`, `festival` o `evento`; `tomo: "03_societa_e_politica"`; `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata; `tags:` gerarchici senza `#` né prefissi numerici).
+- Nella sezione `## Legami e ganci DM`, incapsula in `> [!warning]- Segreto DM` solo i punti esplicitamente riservati al DM (con riga vuota dopo eventuali badge `> 🛡️`); lascia fuori i collegamenti pubblici e i `[DA_DEFINIRE_MASTER]`.

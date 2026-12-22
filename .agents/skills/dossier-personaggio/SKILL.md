@@ -80,3 +80,11 @@ Nel dossier esistente conserva il contenuto dei ganci, rinomina il vecchio modul
 ## Pettegolezzi e dicerie
 
 Per ogni ruolo attestato inserisci un punto con una riga sulla versione e il link relativo alla variante. Annota la posizione del soggetto se documentata.
+
+## Compatibilità Obsidian (Livello 2, Opzionale)
+
+Se nel `README.md` radice è registrato **Obsidian Livello 2**:
+- Genera/aggiorna il frontmatter YAML con date come stringhe quotate sincronizzate col badge `> 🛡️` di testata (`tags:` gerarchici senza `#` né prefissi numerici):
+  - **PG**: `tipo: pg` / `pg_modulo` / `pg_originale`, `tomo: "05_personaggi"`, `pg`, `campagna`.
+  - **PNG**: `tipo: png`, `tomo: "05_personaggi"`, `stato`, `area`, `luogo`, `fazione`, `campagna` (solo dati canonici attestati, `""` se ignoto).
+- Incapsula i blocchi riservati al Master (`06_ganci_e_segreti_dm.md`, `## Segreti & Ganci DM`) in `> [!warning]- Segreto DM` con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️`. Non collassare fatti con etichetta `PG`/`Party`.

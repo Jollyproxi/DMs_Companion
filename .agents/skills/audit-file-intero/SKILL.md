@@ -55,6 +55,7 @@ Se il file è strutturato in sezioni tematiche (`## Titolo`), il badge viene pos
 
 4. **Applicazione dei Flag**:
    - Una volta ricevuta la conferma, applica le modifiche e apponi i badge `> 🛡️ *Verificato: [DATA_ODIERNA] | Modificato: [DATA_ODIERNA]*` su ciascuna sezione convalidata.
+   - Se nel `README.md` radice è attivo **Obsidian Livello 2**, aggiorna contestualmente `verificato` e `modificato` (stringhe YAML quotate) nel frontmatter quando cambia il badge primario di testata.
 
 5. **Aggiornamento Dashboard**:
    - Invoca la skill `stato-revisione` per aggiornare il riepilogo generale in `STATO_REVISIONE.md`.
