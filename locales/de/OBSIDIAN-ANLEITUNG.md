@@ -4,7 +4,7 @@
 
 Beide Werkzeuge arbeiten auf **demselben lokalen Ordner** aus `.md`-Dateien — kein Lock-in, kein proprietärer Export und **kein Git erforderlich**.
 
-* Allgemeine Installationsanleitung und Übersicht aller 15 Skills: [NUTZUNGSANLEITUNG.md](NUTZUNGSANLEITUNG.md)
+* Allgemeine Installationsanleitung und Übersicht aller 16 Skills: [NUTZUNGSANLEITUNG.md](NUTZUNGSANLEITUNG.md)
 
 ---
 
@@ -71,7 +71,7 @@ Wenn du **Stufe 1 + 2** aktivierst, nutzt der Archivar zusätzliche Obsidian-Fun
 
 ## 5. FAQ für Obsidian-Nutzende
 
-* **Kann ich die 15 Skills *innerhalb* von Obsidian über ein Chat-/RAG-Plugin ausführen?**
+* **Kann ich die 16 Skills *innerhalb* von Obsidian über ein Chat-/RAG-Plugin ausführen?**
   Normale Obsidian-Chat-/RAG-Plugins eignen sich gut für Fragen an Notizen, erkennen und orchestrieren aber **weder** `.agents/skills/*/SKILL.md` **noch** `AGENTS.md`. Für geführte Interviews und notarielle Audits in der Obsidian-Seitenleiste bräuchte man ein Agent-Wrapper-/Terminal-Plugin auf Basis von Claude Code, OpenCode o. Ä. — der **Zwei-Apps-Workflow** oben bietet sofort 100 % des Toolkits.
 * **Kann ich ein Consumer-KI-Abo (z. B. Claude Pro/Max, Google Antigravity) in ein Drittanbieter-Plugin in Obsidian einbinden?**
   **Nein — vermeide es, OAuth-Tokens aus Consumer-Abos in Drittanbieter-Plugins zu nutzen**, da dies gegen Nutzungsbedingungen verstoßen kann. Nutze stattdessen offizielle Werkzeuge im Workspace (Zwei-Apps-Workflow), lokale Modelle oder offizielle API-Schlüssel.

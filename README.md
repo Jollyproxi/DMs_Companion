@@ -82,7 +82,7 @@ Every language package ships with harness-agnostic entrypoints and graceful fall
 
 ## What's Inside Each Language Package
 
-Each locale provides **1 Archivist agent** and **15 modular skills** designed around a standard **Ten-Tome World Architecture**:
+Each locale provides **1 Archivist agent** and **16 modular skills** designed around a standard **Ten-Tome World Architecture**:
 
 1. **World Scaffolding & Validation** (`init-world`, `validate-structure`, `link-proper-names`): Interactive world setup, tree/link diagnostics, and mandatory proper-name linking.
 2. **Chronicles & Session Minutes** (`session-minutes`, `transcription-glossary`): Pre-transcription spelling-only proper-name glossary export, post-session DM interview, rough-note structuring, or import from the included **NotebookLM/LLM structured session-transcription prompt**, Mermaid PC-hook diagrams, and campaign index updates.
@@ -93,6 +93,7 @@ Each locale provides **1 Archivist agent** and **15 modular skills** designed ar
 
 7. **Campaign Knowledge** (`campaign-knowledge`): Consult and update who knows individual facts in-world. Collect gossip and rumours separately, with local variants and links to the people and events involved.
 8. **Obsidian Tagging & Graph Grouping** (`manage-tags`): Manage YAML-only hierarchical tags (structural + GM-approved pillar tags for key NPCs, PCs, plots, factions, and locations), the canonical `TAG_REGISTRY.md` registry, and safe `.obsidian/graph.json` `colorGroups` syncing.
+9. **Local SQLite FTS5 + Graph Index** (`vault-index`): Zero-dependency Python 3 indexer (`index_tools/vault_index.py`) for instant BM25 `#Lstart-Lend` search, structural filters, graph navigation (`neighbors`, `path`, `hubs`), and **Extended Graph** island-state syncing (opt-in, works with or without Obsidian).
 
 ---
 
