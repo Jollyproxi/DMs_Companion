@@ -59,3 +59,8 @@ Ist die Datei in Themenabschnitte (`## Titel`) gegliedert, wird das Badge unmitt
 
 5. **Dashboard aktualisieren**:
    - Rufe den Skill `pruefungsstatus` auf, um die Gesamtübersicht in `PRUEFUNGSSTATUS.md` zu aktualisieren.
+
+
+## *Index-First*-Hinweis
+
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, `search`/`neighbors` nutzen und am Audit-Ende `build` ausführen.

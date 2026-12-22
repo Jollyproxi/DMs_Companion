@@ -59,3 +59,8 @@ Baue vor dem Scan die Zuordnung `Name → Pfad der kanonischen Datei` auf:
 - **Bogen-Erstellungsskills (`charakter-dossier`, `magischer-gegenstand`, `brauch-fest-ereignis`)**: Jeder neue Bogen macht seinen Namen verknüpfbar; weise bei der Erstellung darauf hin, in welchen bestehenden Dateien der neue Name verknüpft werden soll, und schlage die Aktualisierung der Verweise vor.
 - **`bibel-struktur-synchronisieren`**: In der Weltenbibel folgen Eigennamen derselben Konvention und bleiben Links auf ihre Ursprungsmodule.
 - **`pruefungsstatus`**: Offene Lücken (Namen ohne Bogen) können im Dashboard `PRUEFUNGSSTATUS.md` als Einträge zur Erfassung nachverfolgt werden.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.

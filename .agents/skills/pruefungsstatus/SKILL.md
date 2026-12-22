@@ -84,3 +84,9 @@ Dieses Register dokumentiert den Fortschritt der formellen Lore-Prüfung und erf
 2. **Auslesen der Flags**: Ermittle in jeder Datei `🛡️`-Badges, `Geprüft`- und `Geändert`-Daten sowie `[VOM_SL_ZU_DEFINIEREN]`-Markierungen. Wenn optionales YAML-Frontmatter (Obsidian Stufe 2) für die Welt aktiviert ist, prüfe außerdem die Konsistenz zwischen YAML-Frontmatter (quotierte String-Daten) und dem primären Kopf-`🛡️`-Badge: bei Dateien ohne Badge akzeptiere `geprueft: "NICHT_VALIDIERT"` und `geaendert: ""`, bei Multi-Badge-Dateien vergleiche mit dem Kopf-Badge und melde Abweichungen.
 3. **Statistikberechnung**: Berechne Zählwerte und Quoten für jeden der zehn kanonischen Bände (mit gesonderter Ausweisung für die Unterserie `braeuche_feste_und_ereignisse/`).
 4. **Schreiben / Aktualisieren**: Erstelle oder aktualisiere `PRUEFUNGSSTATUS.md` im Wurzelverzeichnis des Workspace.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, nutze `filter --geaendert-nach-audit`, `--nicht-validiert`, `--luecken` als schnellen Vorfilter.

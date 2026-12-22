@@ -46,3 +46,8 @@ Dieser Skill regelt die formelle Katalogisierung von Artefakten, Relikten und ar
 Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
 - Erzeuge/aktualisiere das YAML-Frontmatter (`typ: gegenstand`, `band` = Band-VIII-Ordner, `geprueft`/`geaendert` als quotierte Strings synchron zum Kopf-`> 🛡️`-Badge, `kategorie`, `hueter`, hierarchische `tags:` ohne `#` oder Zahlenpräfixe).
 - In gemischten Abschnitten (z. B. Rechtsstatus + SL-Aufhänger) nur ausdrücklich für die SL bestimmte Punkte in `> [!warning]- SL-Geheimnis` einkapseln (mit Leerzeile nach jedem `> 🛡️`-Badge).
+
+
+## *Index-First*- & Extended-Graph-Hinweis
+
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, `neighbors`/`search` zur Querverbreitung nutzen und nach Änderungen `build` (bzw. `build --sync-islands`) ausführen; `titel:` in Entitäts-`README.md`-Dateien berücksichtigen.

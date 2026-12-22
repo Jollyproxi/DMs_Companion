@@ -121,3 +121,9 @@ Gezielte Korrekturen vorschlagen und nichts ohne Bestätigung ändern.
 - **`kampagnenwissen`**: `wissen/...`-Tags sind nur ein visueller Filter; die kanonischen Zeilen `> **Wissen:** ...` unter jedem Fakt bleiben die maßgebliche Quelle.
 - **`eigennamen-verlinken`**: YAML-Tags **ersetzen niemals** relative Markdown-Links `[Name](pfad/datei.md)` im Fließtext; im YAML-Frontmatter stehen keine Markdown-Links.
 - **`pruefungsstatus`**: `🛡️`-Badges bei Tag-Updates unverändert lassen und abweichende Daten melden.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.
+- Sind **Extended Graph** und `index_werkzeuge/vault_index.py` vorhanden, nach `colorGroups`-Änderungen `python index_werkzeuge/vault_index.py sync-islands` vorschlagen.
