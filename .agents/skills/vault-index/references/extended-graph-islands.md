@@ -21,7 +21,9 @@ Generated automatically only when matching nodes/tags exist in `vault_index.db`,
 | `focus-active-campaign` | Focus — Active Campaign | Nodes belonging to the main campaign | Pinned (medium) |
 | `lore-institutions-archipelago` | Archipelago — Lore, Law & Institutions | Cosmology, geography, society, law, factions, calendar/chronology | Pinned (dense) |
 | `focus-gm-secrets` | Focus — GM Secrets Only | Nodes tagged `knowledge/gm-only` or with secret sections | Pinned (focus) |
-| `compact-global` | Compact Global — Free Physics | `pinNodes: {}`, compact query & free physics from `.obsidian/graph.json` | Free |
+| `default-vault` | Default Vault — Free Physics | Protected plugin system state (`pinNodes: {}`, compact query & free physics from `.obsidian/graph.json`) | Free |
+
+> **Schema note**: every state emits `toggleTypes: {}`, `logicTypes: {}`, `collapsedLegendRows`, `enableLayers: false`, `currentLayerLevel: 0`, and a flat 18-key whitelisted `engineOptions`. Custom states also support `include_types`, `exclude_types`, `replace_default_states`, `islands[].node_spacing`, `islands[].fallback: true`, and `islands[].color_query` (auto-falling back to `path:"..."`).
 
 ## 2. Optional Override: `index_tools/custom_islands.json`
 
