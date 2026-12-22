@@ -7,7 +7,9 @@ python index_werkzeuge/vault_index.py sync-islands
 ## 1. Universelle datengesteuerte Zustände
 
 Werden nur erzeugt, sofern passende Knoten/Tags in `vault_index.db` vorliegen:
-`typ-zonen`, `geografischer-archipel`, `geopolitik-fraktionen-gebiete`, `fraktionen-netz`, `fokus-handlungsstraenge`, `fokus-sc-konstellationen`, `fokus-aktive-kampagne`, `archipel-lore-institutionen`, `fokus-sl-geheimnisse`, `global-kompakt`.
+`typ-zonen`, `geografischer-archipel`, `geopolitik-fraktionen-gebiete`, `fraktionen-netz`, `fokus-handlungsstraenge`, `fokus-sc-konstellationen`, `fokus-aktive-kampagne`, `archipel-lore-institutionen`, `fokus-sl-geheimnisse`, `default-vault`.
+
+> **Schema**: Jeder Zustand enthält `toggleTypes: {}`, `logicTypes: {}`, `collapsedLegendRows`, `enableLayers: false`, `currentLayerLevel: 0` sowie ein flaches `engineOptions` mit exakt den 18 erlaubten Schlüsseln. Benutzerdefinierte Zustände unterstützen zudem `include_types`, `exclude_types`, `replace_default_states`, `islands[].node_spacing`, `islands[].fallback: true` und `islands[].color_query`.
 
 ## 2. Optionaler Override: `index_werkzeuge/benutzerdefinierte_inseln.json`
 
