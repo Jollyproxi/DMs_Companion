@@ -71,7 +71,7 @@ If you opt into **Level 1 + 2**, the Archivist enables Obsidian-focused conventi
 
 ## 5. FAQ for Obsidian Users
 
-* **Can I run the 15 skills *inside* Obsidian with a chat/RAG plugin?**
+* **Can I run the 16 skills *inside* Obsidian with a chat/RAG plugin?**
   Standard Obsidian chat/RAG plugins are useful for Q&A over notes, but they do **not** auto-discover or orchestrate `.agents/skills/*/SKILL.md` or `AGENTS.md`. Running guided interviews and notarial audits inside Obsidian's sidebar requires an agent-wrapper/terminal plugin backed by Claude Code, OpenCode, or a similar agent engine; the **Dual-App workflow** above gives you 100% of the toolkit right away.
 * **Can I connect a consumer AI subscription (e.g. Claude Pro/Max, Google Antigravity) inside a third-party Obsidian plugin?**
   **No — avoid wiring consumer OAuth tokens into third-party plugins**, as that may violate provider Terms of Service. Use official tools on the workspace folder (Dual-App workflow), local models, or official API keys instead.

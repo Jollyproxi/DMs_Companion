@@ -173,3 +173,8 @@ Conserva stato, attribuzione e link alla variante. Riporta il contenuto della vo
 
 - In **`genera-Bibbia`** e **`aggiorna-bibbia`**: rimuovi **sempre** il blocco frontmatter YAML (`--- ... ---`) dei singoli moduli prima di fonderli nella Bibbia monolitica (mantenendo soltanto l'eventuale frontmatter di testata della Bibbia). Preserva intatti i callout `> [!warning]- Segreto DM` (con riga vuota dopo eventuali badge `> 🛡️`) e le etichette `conoscenze-campagna`.
 - In **`genera-struttura-json`** e **`aggiorna-struttura-json`**: ignora sempre il blocco frontmatter YAML durante il parsing di titoli H1, concetti chiave, tabelle e note DM.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.

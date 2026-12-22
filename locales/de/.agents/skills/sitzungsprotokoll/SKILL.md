@@ -86,3 +86,8 @@ Halte nur anhand des bestätigten Protokolls fest, wer welche Version gehört od
 Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
 - Erzeuge/aktualisiere das YAML-Frontmatter (`typ: sitzung`, `band: "09_chroniken"`, `geprueft`/`geaendert` als quotierte Strings synchron zum Kopf-`> 🛡️`-Badge, `kampagne`, `sitzung` als Ganzzahl, hierarchische `tags:` ohne `#` oder Zahlenpräfixe).
 - Kapsle ausdrücklich reine SL-Blöcke/Aufhänger in `> [!warning]- SL-Geheimnis` mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge ein (Überschriften, Badges und `SC`/`Gruppe`-Fakten bleiben außerhalb).
+
+
+## *Index-First*- & Extended-Graph-Hinweis
+
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, `neighbors`/`search` zur Querverbreitung nutzen und nach Änderungen `build` (bzw. `build --sync-islands`) ausführen; `titel:` in Entitäts-`README.md`-Dateien berücksichtigen.

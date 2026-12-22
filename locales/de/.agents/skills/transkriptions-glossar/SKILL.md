@@ -122,3 +122,8 @@ Kampagne / Bereich: <Kampagnenname oder Bereich>
 - **`eigennamen-verlinken`**: teilt die Erfassungslogik kanonischer Entitäten über die Zehn Bände und den JSON-Index; das erzeugte Glossar ist von Markdown-Links befreit, da es als reiner Text für NotebookLM/LLM dient.
 - **`bibel-struktur-synchronisieren`**: nutzt, sofern vorhanden, `weltstruktur.json` als schnellen Namensindex, ohne die Langprosa der `WELTENBIBEL.md` vollständig einlesen zu müssen.
 - **`struktur-validieren`**: der optionale Export nutzt `.txt` im Kampagnenordner, um Prüfungen auf defekte Links, `🛡️`-Badges und verwaiste `.md`-Dateien nicht zu stören.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.

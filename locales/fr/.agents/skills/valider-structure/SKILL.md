@@ -76,3 +76,9 @@ Vérifie que tout nom propre d'entité recensée (PJ, PNJ, factions, maisons, ci
 ## Ragots et rumeurs
 
 Vérifiez l’index, l’unicité des fiches, les liens réciproques et les fichiers distincts par version et leur tag commun. Vérifiez les modules 05 et 06 des PJ et la destination de leurs liens.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.
+- Si `outils_index/` existe, vérifiez que `vault_index.db` est dans `.gitignore` et que `"outils_index/"` est dans `userIgnoreFilters` si `.obsidian/` est actif.

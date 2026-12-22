@@ -46,3 +46,8 @@ Cette compétence régit le catalogage officiel des artefacts, reliques et focal
 Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
 - Générez/mettez à jour le frontmatter YAML (`type: objet`, `tome` du tome VIII, `verifie`/`modifie` entre guillemets synchronisés avec le badge `> 🛡️` d'en-tête, `categorie`, `gardien`, `tags:` hiérarchiques sans `#` ni préfixes numériques).
 - Dans les sections mixtes (ex. statut juridique et accroches MJ), n'encapsulez dans `> [!warning]- Secret MJ` que les points explicitement réservés au MJ (avec ligne vide après tout badge `> 🛡️`).
+
+
+## Relais *Index-First* & Extended Graph
+
+- Si `outils_index/index_coffre.py` est présent, utilisez `neighbors`/`search` pour la propagation croisée et relancez `build` (ou `build --sync-islands`) après modifications ; pensez à `titre:` sur les `README.md` d'entités.

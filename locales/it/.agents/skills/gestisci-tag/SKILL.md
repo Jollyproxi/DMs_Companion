@@ -121,3 +121,9 @@ Proponi azioni correttive puntuali (registra, rinomina/unifica, rimuovi inline, 
 - **`conoscenze-campagna`**: il tag `conoscenza/...` è solo un filtro visivo di sintesi; le etichette canoniche `> **Conoscenza:** ...` sotto ogni singolo fatto restano la fonte di verità.
 - **`collega-nomi-propri`**: ricorda che i tag YAML **non sostituiscono** i collegamenti Markdown relativi `[Nome](percorso/file.md)` nel corpo del testo; nel frontmatter YAML non vanno inseriti link Markdown.
 - **`stato-revisione`**: durante gli aggiornamenti di tag, conserva intatti i badge `🛡️` e segnala eventuali schede prive di `verificato`/`modificato` allineati.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.
+- In `sincronizza-grafo`, se nel workspace sono attivi sia **Extended Graph** sia `strumenti_indice/indice_vault.py`, dopo aver aggiornato `colorGroups` in `.obsidian/graph.json` proponi di rilanciare `python strumenti_indice/indice_vault.py sync-islands`.

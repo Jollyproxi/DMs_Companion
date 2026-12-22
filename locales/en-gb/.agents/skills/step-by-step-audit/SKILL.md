@@ -81,3 +81,8 @@ Upon validating each block or element, the official Markdown badge is applied:
    - When **Obsidian Level 2** is enabled in the root `README.md`, update `verified` and `modified` (quoted YAML strings) in frontmatter at the same time as the primary header `> 🛡️` badge.
    - Continue to the next step until the file is complete.
    - At the end of the file, invoke the `review-status` skill to update the summary dashboard `REVIEW_STATUS.md`.
+
+
+## *Index-First* Hook
+
+- If `index_tools/vault_index.py` is present, use `search`/`neighbors` for cross-consistency checks and run `python index_tools/vault_index.py build` at the end of the audit.

@@ -173,3 +173,8 @@ Erhalte Status, Zuschreibung und Variantenlinks. Gib Aussagen als überliefert w
 
 - In **`Bibel-generieren`** und **`Bibel-aktualisieren`**: entferne **immer** das YAML-Frontmatter (`--- ... ---`) jedes einzelnen Moduls vor dem Zusammenführen in die monolithische Bibel (behalte nur das optionale Kopf-Frontmatter der Bibel). Erhalte `> [!warning]- SL-Geheimnis`-Callouts (mit Leerzeile nach jedem `> 🛡️`-Badge) und `kampagnenwissen`-Markierungen unverändert.
 - In **`Struktur-JSON-generieren`** und **`Struktur-JSON-aktualisieren`**: ignoriere YAML-Frontmatter beim Parsen von H1-Überschriften, Schlüsselkonzepten, Tabellen und SL-Notizen.
+
+
+## Ausschluss Lokaler Index & *Index-First*-Hinweis
+
+- Schließe `index_werkzeuge/` und `.venv/` stets von Kanon-Scans und Waisen-Prüfungen aus.

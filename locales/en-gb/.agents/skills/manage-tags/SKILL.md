@@ -121,3 +121,9 @@ Propose targeted fixes (register, rename/merge, strip inline, sync graph) withou
 - **`campaign-knowledge`**: `knowledge/...` tags are only a visual filter summary; per-fact `> **Knowledge:** ...` labels remain the source of truth.
 - **`link-proper-names`**: YAML tags **never replace** relative Markdown links `[Name](path/to/file.md)` in body prose; Markdown links must not be placed inside YAML frontmatter.
 - **`review-status`**: preserve `🛡️` badges untouched during tag updates and flag any sheets with drifted `verified`/`modified` dates.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.
+- In `sync-graph`, if both **Extended Graph** and `index_tools/vault_index.py` are present, propose running `python index_tools/vault_index.py sync-islands` after updating `colorGroups`.

@@ -48,6 +48,12 @@ Before creating or editing files in an already-populated repository, run a short
 .obsidian/*
 !.obsidian/app.json
 !.obsidian/graph.json
+
+# Optional local SQLite FTS5 index (rebuildable cache) and optional Python venv
+index_tools/*.db
+index_tools/*.db.tmp
+index_tools/__pycache__/
+.venv/
 ```
 
 ### Automatic Final Verification Checklist
@@ -79,6 +85,8 @@ When the GM enables **Level 1 + 2**, record that choice in the world's root `REA
 - **Mandatory base fields on all canonical files**: `type`, `tome` (`"root"` or the tome folder name, e.g. `"05_characters"`), `verified`, `modified`, `tags`.
 - **Controlled `type` vocabulary** (strictly the ten standard tomes):
   `index`, `bible`, `dashboard`, `cosmology`, `geography`, `region`, `society`, `rumour`, `custom`, `festival`, `event`, `law`, `pc`, `pc_module`, `pc_original`, `npc`, `location`, `faction`, `item`, `campaign`, `session`, `calendar`, `chronology`.
+- **Optional recommended fields**:
+  - `title: "<Entity Name>"` on `README.md` files representing canonical entities (cities, district folders, geographic nodes in `06_locations/`, etc.), alongside `pc:` in PC dossier `README.md` files. Paired with `usePropertiesForName: ["title", "pc"]` in **Extended Graph**, this prevents nodes from displaying generically as `"README"`.
 - **Entity-specific fields** (populated **only** from attested canon text; `""` if unknown or `[TO_BE_DEFINED_BY_DM]`):
   - `npc`: `status`, `area`, `location`, `faction`, `campaign`
   - `pc` / `pc_module` / `pc_original`: `pc`, `campaign`
@@ -305,14 +313,29 @@ views:
 | :--- | :--- | :--- |
 | **Obsidian Bases** | Core (native) | Zero-plugin alternative to Dataview; supports inline property editing. |
 | **Dataview** | Community | Great for read/consult dashboards; enable *Enable JavaScript Queries* only for the `dataviewjs` count block. |
-| **Hide Folders** | Community | Hides folders in the File Explorer (distinct from `userIgnoreFilters` in `app.json`, which excludes only from Search/Graph). |
+| **Extended Graph** | Community | Geometric shapes by `type`, readable names (`title`/`pc`), legend property filters, and pinned island states (`pinNodes`) synced via `vault_index.py sync-islands`. |
+| **Hide Folders** | Community | Hides folders in the File Explorer (distinct from `userIgnoreFilters` in `app.json`). Include `index_tools` if you also want it hidden from the sidebar. |
 | **Folder Notes** | Community | *Inside folder*, template `README` (strict uppercase `README.md`), *Sync folder name: OFF*, *Auto-create: OFF*, *Hide folder note: ON*. Note: *Use wikilinks* only affects `folder-overview` blocks. |
-| **Omnisearch** | Community | Instant full-Vault search. |
+| **Omnisearch** | Community | Instant full-Vault search; recommended `ignoreDiacritics: true` and `excerptSkipFrontmatter: true`. |
 | **Hover Editor** | Community | Quick preview/edit on hover without leaving the current sheet. |
 | **Markwhen** | Community | Direct view of `.mw` sources in `10_timeline/markwhen/`. |
-| **Iconize** | Community | Native Lucide icons (`Li...`) to distinguish the ten tomes. |
+| **Iconize** | Community | Native Lucide icons (`Li...`) uniformly across the ten tomes and root master files. |
 | **Style Settings** (+ *ITS Theme*) | Community | Tabletop-friendly TTRPG theme without touching `.md` content. |
 | **Excalidraw** | Community | Maps and sketches inside a dedicated folder outside the root (excluded from orphan-file checks). |
 | **Obsidian Git** | Community | Set **auto-commit and auto-push OFF** when running AI agents on the same workspace to avoid conflicts. |
+
+### 6.1 Native Graph View (`.obsidian/graph.json`) & Bookmarks (`.obsidian/bookmarks.json`)
+- **Compact default query**: `-tag:#type/index -tag:#type/dashboard -tag:#type/bible -tag:#type/pc-original -tag:#type/pc-module -tag:#type/campaign`
+- **Cleanup flags**: `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`.
+- **Tested free-physics weights & forces**: `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`.
+- **Subgraph bookmarks**: save ready-made queries (see `TAG_REGISTRY.md`) into `.obsidian/bookmarks.json` via non-destructive merge.
+
+### 6.2 Recommended **Extended Graph** (`extended-graph`) Configuration
+- **Clean feature flags ("zero rainbow edges")**: `enableFeatures.graph`: `auto-enabled`, `shapes`, `focus`, `names`, `properties`, `folders: true`; **`tags`, `links`, `linksSameColorAsNode`, `arrows`, `imagesFromProperty`, `imagesFromEmbeds: false`**. `localgraph`: same with `folders: false`.
+- **Clean legend property filters**: `additionalProperties`: `type`, `<area>`, `tome`, `status` (`showOnGraph: false`, `enableByDefault: true`, `collapsedLegendRows`).
+- **Geometric shapes (`shapeQueries` on `type`)**: `star5` (`pc`), `diamond` (`npc`), `square` (`location|region|<area>`), `hexagon` (`faction`), `triangle` (`item`), `pentagon` (`session`), `octagon` (`law|mandate`), `circle` (default fallback).
+- **Readable names & focus**: `usePropertiesForName: ["title", "pc"]`, `showOnlyFileName: true`, `noExtension: true`, `addBackgroundToName: true`, `showNamesWhenNeighborHighlighted: true`, `focusScaleFactor: 1.8`, `zoomFactor: 2`, `highlightOpenNodes: true`, `showPinIcon: false`, `maxNodes: max(500, N*2)`.
+- **Pinned island-state physics (`pinNodes`)**: `centerStrength: 0.0`, `repelStrength: 2`, `linkStrength: 0.05`, `linkDistance: 250`; density scales (`dense`: `1.6 / 0.62 / -0.3`, `medium`: `1.75 / 0.78 / -0.7`, `focus`: `1.95 / 0.85 / -1.7` + `showOrphans: true`).
+- **Deterministic layout**: `index_tools/vault_index.py sync-islands` (skill `vault-index`) + optional override `index_tools/custom_islands.json`.
 
 > **Local WebApp / Markdown parser note**: if the repository feeds a static site or local parser, strip the YAML frontmatter block (`--- ... ---`) before Markdown → HTML rendering.

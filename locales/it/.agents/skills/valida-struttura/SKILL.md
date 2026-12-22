@@ -76,3 +76,9 @@ Verifica che ogni nome proprio di entità censita (PG, PNG, fazioni, casate, cit
 ## Pettegolezzi e dicerie
 
 Verifica indice, unicità della scheda, rimandi reciproci e file distinti per versione e tag condiviso tra versioni correlate. Controlla che i dossier PG abbiano entrambi i moduli 05 e 06 e che i link puntino al contenuto giusto.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.
+- Se `strumenti_indice/` esiste, verifica che `strumenti_indice/*.db` (o `vault_index.db`) sia ignorato in `.gitignore` e — se `.obsidian/` è attivo — che `"strumenti_indice/"` sia in `userIgnoreFilters` di `.obsidian/app.json`.

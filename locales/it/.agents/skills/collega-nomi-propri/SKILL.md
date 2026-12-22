@@ -59,3 +59,8 @@ Prima di scansionare, costruisci la mappa `nome → percorso del file canonico`:
 - **Skill di creazione schede (`dossier-personaggio`, `oggetto-magico`, `usanza-festa-evento`)**: ogni nuova scheda rende il relativo nome collegabile; alla creazione segnala in quali file esistenti il nuovo nome andrà collegato e proponi l'aggiornamento dei riferimenti.
 - **`sincronizza-bibbia-struttura`**: nella Bibbia dell'Ambientazione i nomi propri mantengono la stessa convenzione, restando collegamenti ai moduli di provenienza.
 - **`stato-revisione`**: le lacune aperte (nomi senza scheda) possono essere tracciate nella dashboard `STATO_REVISIONE.md` come voci da censire.
+
+
+## Esclusione Indice Locale & Richiamo *Index-First*
+
+- Escludi sempre `strumenti_indice/` e `.venv/` dalle scansioni del canone e dai controlli sui file orfani.

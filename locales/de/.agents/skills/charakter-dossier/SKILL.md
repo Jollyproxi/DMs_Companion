@@ -88,3 +88,8 @@ Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
   - **SC**: `typ: sc` / `sc_modul` / `sc_original`, `band: "05_charaktere"`, `sc`, `kampagne`.
   - **NSC**: `typ: nsc`, `band: "05_charaktere"`, `status`, `gebiet`, `ort`, `fraktion`, `kampagne` (nur belegte Angaben, `""` falls unbekannt).
 - Kapsle reine SL-Blöcke (`06_aufhaenger_und_sl_geheimnisse.md`, `## Geheimnisse & SL-Aufhänger`) in `> [!warning]- SL-Geheimnis` mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge ein. Klappe keine `SC`/`Gruppe`-Fakten ein.
+
+
+## *Index-First*- & Extended-Graph-Hinweis
+
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, `neighbors`/`search` zur Querverbreitung nutzen und nach Änderungen `build` (bzw. `build --sync-islands`) ausführen; `titel:` in Entitäts-`README.md`-Dateien berücksichtigen.

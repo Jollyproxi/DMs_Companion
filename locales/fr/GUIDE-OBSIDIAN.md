@@ -4,7 +4,7 @@
 
 Les deux outils travaillent sur **le même dossier local** de fichiers `.md` — aucun verrouillage, aucun export propriétaire et **aucune obligation d'utiliser Git**.
 
-* Guide général et référence des 15 compétences : [GUIDE-UTILISATION.md](GUIDE-UTILISATION.md)
+* Guide général et référence des 16 compétences : [GUIDE-UTILISATION.md](GUIDE-UTILISATION.md)
 
 ---
 
@@ -13,7 +13,7 @@ Les deux outils travaillent sur **le même dossier local** de fichiers `.md` —
 Obsidian est une application locale de prise de notes en Markdown : il ne contient **pas** d'agent IA intégré et ne lit pas nativement `AGENTS.md` ni `.agents/skills/`. Le flux le plus simple et compatible à 100 % consiste à utiliser **deux applications pointant vers le même dossier Vault** :
 
 1. **Obsidian** — ouvrez votre dossier de campagne comme Vault pour consulter vos fiches, naviguer dans le graphe, garder les secrets du MJ repliés en partie et consulter vos tableaux de bord.
-2. **Une application IA compatible Agent Skills** — ouvrez **ce même dossier** dans **Antigravity**, **Cursor**, **VS Code + GitHub Copilot**, **Claude Code**, **OpenAI Codex**, **OpenCode** ou **Gemini CLI** pour exécuter les 15 compétences de l'Archiviste (`init-monde`, `compte-rendu-session`, `dossier-personnage`, `audit-etape-par-etape`, `gerer-tags`, etc.).
+2. **Une application IA compatible Agent Skills** — ouvrez **ce même dossier** dans **Antigravity**, **Cursor**, **VS Code + GitHub Copilot**, **Claude Code**, **OpenAI Codex**, **OpenCode** ou **Gemini CLI** pour exécuter les 16 compétences de l'Archiviste (`init-monde`, `compte-rendu-session`, `dossier-personnage`, `audit-etape-par-etape`, `gerer-tags`, etc.).
 
 Chaque modification enregistrée par l'Archiviste sur le disque apparaît immédiatement dans Obsidian.
 
@@ -71,7 +71,7 @@ Si vous activez **Niveau 1 + 2**, l'Archiviste applique des conventions pensées
 
 ## 5. FAQ pour Utilisateurs d'Obsidian
 
-* **Puis-je exécuter les 15 compétences *dans* Obsidian avec un plugin chat/RAG ?**
+* **Puis-je exécuter les 16 compétences *dans* Obsidian avec un plugin chat/RAG ?**
   Les plugins chat/RAG classiques d'Obsidian sont pratiques pour interroger des notes, mais ils **ne découvrent ni n'orchestrent** `.agents/skills/*/SKILL.md` ou `AGENTS.md`. Pour exécuter les entretiens guidés et audits notariaux dans la barre latérale d'Obsidian, il faudrait un plugin wrapper/terminal adossé à Claude Code, OpenCode ou un moteur équivalent ; le flux **Deux Applications sur un même dossier** vous donne déjà 100 % des fonctionnalités.
 * **Puis-je connecter un abonnement IA grand public (ex. Claude Pro/Max, Google Antigravity) dans un plugin Obsidian tiers ?**
   **Non — évitez d'injecter des jetons OAuth d'abonnements grand public dans des plugins tiers**, ce qui peut violer les CGU des fournisseurs. Utilisez plutôt les outils officiels sur l'espace de travail (flux Deux Applications), des modèles locaux ou des clés API officielles.

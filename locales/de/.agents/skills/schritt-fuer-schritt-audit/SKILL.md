@@ -81,3 +81,8 @@ Nach der Validierung jedes Blocks oder Elements wird das offizielle Markdown-Bad
    - Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` aktiv ist, aktualisiere `geprueft` und `geaendert` (quotierte YAML-Strings) im Frontmatter gleichzeitig mit dem primären Kopf-`> 🛡️`-Badge.
    - Fahre mit dem nächsten Schritt fort, bis die Datei abgeschlossen ist.
    - Rufe am Dateiende den Skill `pruefungsstatus` auf, um das Übersichts-Dashboard `PRUEFUNGSSTATUS.md` zu aktualisieren.
+
+
+## *Index-First*-Hinweis
+
+- Falls `index_werkzeuge/vault_index.py` vorhanden ist, `search`/`neighbors` nutzen und am Audit-Ende `build` ausführen.

@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v0.2.1] - 2026-12-22
+
+### Added
+
+* Added the 16th modular skill across all four locales (`indice-vault` / `vault-index` / `index-coffre` / `vault-index`) with a zero-dependency Python 3 + SQLite FTS5 + Graph indexer (`scripts/indice_vault.py`, `scripts/vault_index.py`, `scripts/index_coffre.py`), automatic freshness checks (`open_db`), accent-insensitive BM25 section search (`#Lstart-Lend`), structural filters (`gaps`, `unvalidated`, `modified-post-audit`, `solo-master`/`gm-only`), graph navigation (`neighbors`, `path`, `hubs`), and optional `uv`/`venv` tooling guidance.
+* Added **Extended Graph** (`extended-graph`) integration across all four locales: clean "zero rainbow edges" feature flags, legend property filters, geometric shapes by `type`, optional YAML `title:`/`titolo:`/`titre:`/`titel:` property for readable entity `README.md` nodes, pinned island-state physics (`pinNodes`) with deterministic golden-angle spiral + hub-clearance layout, 10 universal data-driven states, and optional custom-islands JSON override (`isole_custom.json` / `custom_islands.json` / `iles_custom.json` / `benutzerdefinierte_inseln.json`).
+* Added tested native Graph View (`.obsidian/graph.json`) free-physics presets, ready-made subgraph queries and `.obsidian/bookmarks.json` guidance, plus **Omnisearch**, **Iconize**, and **Hide Folders** refinements.
+* Added independent **Question 11** (`local_index` / `indice_locale` / `index_local` / `lokaler_index`) and **Level 1 + 2 + Extended Graph** option in Question 10 of `init-world` / `init-mondo` / `init-monde` / `welt-initialisieren`, plus updates to the "Obsidianising an Existing World" sub-flow.
+
+### Changed
+
+* Added mandatory **Index-First** rules to `AGENTS.md` across all four locales (synchronised across all 20 standalone agent files), excluded local index folders and `.venv/` from canon scans, and added concise *Index-First* and Extended Graph hooks to validation, review-status, knowledge, authoring, linking, tagging, bible/JSON-sync, glossary, and audit skills.
+* Updated [`README.md`](README.md), [`USAGE.md`](USAGE.md), [`OBSIDIAN-GUIDE.md`](OBSIDIAN-GUIDE.md), and all localised usage and Obsidian guides to reflect **16 modular skills**, the local SQLite FTS5 + Graph index, and Extended Graph.
+
 ## [v0.2.0] - 2026-12-22
 
 ### Added
@@ -53,7 +67,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 * Removed unsupported `call_mcp_tool` references from standalone agent definitions across locales.
 * Fixed installation examples, multi-choice Codex prompts, version synchronisation, and minor typos across locales.
 
-[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.1...HEAD
+[v0.2.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...v0.2.0
 [v0.1.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/Jollyproxi/DMs_Companion/releases/tag/v0.1.0

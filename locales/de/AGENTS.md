@@ -74,6 +74,7 @@ Jedes operative Verfahren ist in den modularen Skills unter `.agents/skills/` fe
 13. **`transkriptions-glossar`**: Extraktion einer kompakten reinen Rechtschreibliste bereits bekannter Eigennamen (ohne Fakten oder Spoiler) für NotebookLM-/LLM-Transkriptionen.
 14. **`kampagnenwissen`** — Wissen über einzelne Sachverhalte in der Spielwelt abfragen, prüfen und aktualisieren.
 15. **`tags-verwalten`** — Hierarchische YAML-Tags (`tags:`), das kanonische `TAG_REGISTER.md` und die Graph-View-Farbgruppen (`colorGroups`) in `.obsidian/graph.json` pflegen.
+16. **`vault-index`** — Den lokalen SQLite-FTS5- + Graph-Index (`index_werkzeuge/vault_index.py`, Python 3 ohne Abhängigkeiten) initialisieren, neu aufbauen und für BM25-Suche (`#Lstart-Lend`), Filter, Graph-Navigation und Extended-Graph-Inselzustände nutzen.
 
 ---
 
@@ -147,11 +148,19 @@ Dante behält `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` unter seinem NSC-Sta
 
 Trenne Gerüchte in Band 03 bei Abfragen, Sitzungsprotokollen und der Synchronisation von Bibel, JSON und Zeitleiste von gesicherten Fakten. `03_gesellschaft_und_politik/klatsch_und_geruechte/` · `kampagnenwissen`.
 
+## Lokaler Index & Suche (*Index-First*, falls vorhanden)
+
+Prüfe vor breiten Greps oder dem Öffnen von `WELTENBIBEL.md`, ob `index_werkzeuge/vault_index.py` im Workspace vorhanden ist:
+
+- **Falls vorhanden**: nutze es vorrangig (`search`, `filter`, `neighbors`, `path`, `hubs`), lies vor Zitaten oder Änderungen immer die kanonischen `.md`-Dateien an den gemeldeten Zeilenbereichen und führe nach größeren Änderungen `python index_werkzeuge/vault_index.py build` (bzw. `build --sync-islands` bei vorhandenem Extended Graph) aus. Hat Vorrang vor generischen externen Graph-Tools (z. B. `graphify`).
+- **Falls nicht vorhanden**: arbeite normal mit `weltstruktur.json`, `README.md`-Indizes und Standardsuchen. Aktivierung in einer bestehenden Welt: `vault-index` → `index-initialisieren`.
+
 ## Obsidian-Kompatibilität (Optional)
 
 - Verwende stets Standard-Markdown-Links mit relativem Pfad (`[Name](relativer/pfad/datei.md)`); führe niemals `[[Wikilinks]]` ein.
 - Halte die strikte Großschreibung `README.md` ein (für *Folder Notes* und Groß-/Kleinschreibung-sensitive Dateisysteme).
-- Schließe `.obsidian/`, `*.canvas` sowie dedizierte Hilfs-/Excalidraw-Ordner von Kanon-Scans und Prüfungen auf verwaiste Dateien aus.
+- Schließe `.obsidian/`, `index_werkzeuge/`, `.venv/`, `*.canvas` sowie dedizierte Hilfs-/Excalidraw-Ordner von Kanon-Scans und Prüfungen auf verwaiste Dateien aus.
+- Bei aktivem **Extended Graph**: `titel:` in Entitäts-`README.md`-Dateien nutzen (`usePropertiesForName: ["titel", "sc"]`), `.obsidian/bookmarks.json` erhalten und `sync-islands` nach Änderungen an `colorGroups` erneut ausführen.
 - Um ein bereits bestehendes Archiv zu „obsidianisieren“, ohne die zehn Bände neu anzulegen, nutze den Unterablauf in `welt-initialisieren` (`references/obsidian-vault.md`).
 - Wenn optionales YAML-Frontmatter (Stufe 2, in der Wurzel-`README.md` vermerkt) aktiviert ist, speichere Daten immer als quotierte YAML-Strings (`geprueft: "JJJJ-MM-TT"` / `"NICHT_VALIDIERT"`, `geaendert: "JJJJ-MM-TT"` / `""`), nutze das einheitliche Schema (`typ`, `band`, `geprueft`, `geaendert`, `tags` + nur belegte Entitätsfelder), richte nach dem primären Kopf-`> 🛡️`-Badge aus und setze **`Geändert` bei rein strukturellen Migrationen nicht hoch**.
 - Wenn SL-Callouts der Stufe 2 aktiviert sind, nutze einklappbare Callouts (`> [!warning]- SL-Geheimnis`) mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge (Überschriften und Badges bleiben außerhalb); kennzeichne unsichere Abschnitte niemals automatisch als `Nur SL` und klappe keine Fakten mit `SC`/`Gruppe` aus `kampagnenwissen` ein.

@@ -211,3 +211,9 @@ In fondo alle schede pertinenti raccogli le dicerie in punti con link relativi a
 Se nel `README.md` radice è registrato **Obsidian Livello 2**:
 - Genera/aggiorna il frontmatter YAML della scheda (`tipo`: `usanza`, `festival` o `evento`; `tomo: "03_societa_e_politica"`; `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata; `tags:` gerarchici senza `#` né prefissi numerici).
 - Nella sezione `## Legami e ganci DM`, incapsula in `> [!warning]- Segreto DM` solo i punti esplicitamente riservati al DM (con riga vuota dopo eventuali badge `> 🛡️`); lascia fuori i collegamenti pubblici e i `[DA_DEFINIRE_MASTER]`.
+
+
+## Richiamo *Index-First* & Extended Graph
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `neighbors` e `search` per verificare la propagazione incrociata (e spostamenti PNG) prima di modificare i file; al termine rilancia `build` (o `build --sync-islands` se Extended Graph è attivo).
+- Sui `README.md` di entità canoniche in modalità Obsidian + Extended Graph ricorda la proprietà YAML opzionale `titolo:`.

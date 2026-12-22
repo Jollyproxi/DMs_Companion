@@ -37,7 +37,10 @@ Avant de créer des fichiers ou des dossiers, posez au MJ les questions suivante
 
 9. Pour les nouveaux projets, utilisez par défaut `<Zone_de_reference>/<Lieu_de_reference>/<Nom_PNJ>.md` sous la racine des PNJ, avec un index à la racine et à chaque niveau utilisé. La zone peut être une région ou un autre regroupement stable défini par le projet. Le classement suit le lien géographique ou narratif documenté. Présentez cette base et recueillez les éventuelles adaptations des noms, niveaux, catégories et du traitement des données incertaines. Passez à une archive à plat à la demande explicite du MJ. Dans ce cas, placez les fiches directement à la racine des PNJ avec un seul index pour l’archive. Consignez la convention dans le README du tome des personnages.
 10. **`support_obsidian`**: *Souhaitez-vous également configurer ce dossier comme un Vault Obsidian ?*
-   - Options : *Non (Markdown standard uniquement)*, *Oui — Niveau 1 (Obsidian-Ready : `.obsidian/app.json` avec liens Markdown relatifs et filtres d'exclusion des dossiers IA)*, *Oui — Niveau 1 + 2 (Obsidian-Enhanced : ajoute le frontmatter YAML synchronisé avec les badges `🛡️`, les callouts repliables pour les secrets du MJ et un tableau de bord Obsidian optionnel)*.
+    - Options : *Non (Markdown standard uniquement)*, *Oui — Niveau 1 (Obsidian-Ready)*, *Oui — Niveau 1 + 2 (Obsidian-Enhanced)*, *Oui — Niveau 1 + 2 + Extended Graph (formes géométriques par `type`, propriété `titre:`, préréglages Graph View, favoris de sous-graphes et états en îles)*.
+11. **`index_local`** : *Souhaitez-vous activer l'index local SQLite FTS5 + Graphe (`outils_index/index_coffre.py`) pour des recherches et navigations instantanées par les agents IA ?*
+    - Options : *Oui (Recommandé — zéro dépendance, Python 3 standard, avec ou sans Obsidian)* / *Non*.
+    - **Combinaisons** : *Index seul* (`index-coffre` → `initialiser-index`) ; *Obsidian seul* ; *Les deux* (ajoute `"outils_index/"` à `userIgnoreFilters` et `.gitignore`, puis `build --sync-islands`).
 
 ---
 
@@ -81,7 +84,7 @@ Une fois les réponses du MJ reçues, générez la structure modulaire à l'aide
 
 Appelable sur un dépôt **déjà peuplé** sans régénérer les dix tomes. Suivez intégralement [obsidian-vault](./references/obsidian-vault.md) :
 
-1. **Entretien préalable** : Niveau (Niveau 1 seul vs Niveau 1 + 2), stratégie rétroactive (complète, frontmatter seul, progressive seule), dossiers de support/générés à exclure dans `userIgnoreFilters` (visibles ou masqués avec *Hide Folders*), moteur pour `TABLEAU_DE_BORD_OBSIDIAN.md` (**Bases**, **Dataview** ou les deux), mise à jour de `.gitignore` et vérification des parseurs Markdown/WebApp locaux.
+1. **Entretien préalable** : Niveau (Niveau 1 vs Niveau 1 + 2 vs Niveau 1 + 2 + **Extended Graph**), **favoris de sous-graphes** (`.obsidian/bookmarks.json`), **co-activation optionnelle d'`index-coffre`**, stratégie rétroactive (complète, frontmatter seul, progressive seule), dossiers de support/générés à exclure dans `userIgnoreFilters` (visibles ou masqués avec *Hide Folders*), moteur pour `TABLEAU_DE_BORD_OBSIDIAN.md` (**Bases**, **Dataview** ou les deux), mise à jour de `.gitignore` et vérification des parseurs Markdown/WebApp locaux.
 2. **Configuration sûre** : gérez `.obsidian/app.json` (création, remplissage si `{}`, ou fusion non destructive s'il est personnalisé) et proposez le modèle `.gitignore` (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
 3. **Migration non destructive** (si rétroactive) : appliquez le standard YAML (dates entre guillemets, champs de base + champs attestés, `tags:` hiérarchiques sans `#` ni préfixes numériques) et les callouts `> [!warning]- Secret MJ` (ligne vide après tout badge `> 🛡️`), **sans avancer `Modifié`** si le lore ne change pas.
 4. **Vérification finale automatique** : validez le YAML, la synchro 1:1 avec les badges `🛡️` d'en-tête, `0` `[[wikiliens]]`, `0` nouveau lien rompu, l'intégrité des étiquettes `connaissances-campagne` et la séparation badge/callout.

@@ -173,3 +173,8 @@ Preserve status, attribution and variant links. Report the claim as attributed. 
 
 - In **`generate-Bible`** and **`update-bible`**: **always** strip each module's YAML frontmatter (`--- ... ---`) before merging into the monolithic Bible (keeping only the Bible's own optional header frontmatter). Preserve `> [!warning]- DM Secret` callouts (with a blank line after any `> 🛡️` badge) and `campaign-knowledge` labels intact.
 - In **`generate-structure-json`** and **`update-structure-json`**: always ignore YAML frontmatter blocks when parsing H1 headings, key concepts, tables, and DM notes.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.

@@ -48,6 +48,12 @@ Avant de créer ou modifier des fichiers sur un dépôt déjà peuplé, menez un
 .obsidian/*
 !.obsidian/app.json
 !.obsidian/graph.json
+
+# Index local SQLite FTS5 optionnel (cache reconstructible) et venv Python optionnel
+outils_index/*.db
+outils_index/*.db.tmp
+outils_index/__pycache__/
+.venv/
 ```
 
 ### Checklist de Vérification Finale Automatique
@@ -79,6 +85,8 @@ Lorsque le MJ active le **Niveau 1 + 2**, consignez le choix dans le `README.md`
 - **Champs de base obligatoires sur tout fichier canonique** : `type`, `tome` (`"racine"` ou le nom du dossier de tome, ex. `"05_personnages"`), `verifie`, `modifie`, `tags`.
 - **Vocabulaire contrôlé pour `type`** (strictement les dix tomes standards) :
   `index`, `bible`, `dashboard`, `cosmologie`, `geographie`, `region`, `societe`, `rumeur`, `coutume`, `festival`, `evenement`, `loi`, `pj`, `pj_module`, `pj_original`, `pnj`, `lieu`, `faction`, `objet`, `campagne`, `session`, `calendrier`, `chronologie`.
+- **Champs optionnels recommandés** :
+  - `titre: "<Nom de l'entité>"` sur les fichiers `README.md` représentant des entités canoniques (cités, quartiers-dossiers, nœuds géographiques dans `06_lieux/`, etc.), en parallèle de `pj:` dans les dossiers PJ. Associée à `usePropertiesForName: ["titre", "pj"]` dans **Extended Graph**, cette propriété évite des nœuds étiquetés `"README"`.
 - **Champs spécifiques** (renseignés **uniquement** à partir des données canoniques attestées ; `""` si inconnu ou `[A_DEFINIR_MJ]`) :
   - `pnj` : `statut`, `zone`, `lieu`, `faction`, `campagne`
   - `pj` / `pj_module` / `pj_original` : `pj`, `campagne`
@@ -305,14 +313,29 @@ views:
 | :--- | :--- | :--- |
 | **Obsidian Bases** | Core (natif) | Alternative sans plugin à Dataview ; édition en ligne des propriétés. |
 | **Dataview** | Communautaire | Idéal en lecture/consultation ; activez *Enable JavaScript Queries* seulement pour le bloc `dataviewjs`. |
-| **Hide Folders** | Communautaire | Masque les dossiers dans l'explorateur (distinct de `userIgnoreFilters` dans `app.json`). |
+| **Extended Graph** | Communautaire | Formes géométriques par `type`, noms lisibles (`titre`/`pj`), filtres de propriétés en légende et îles épinglées (`pinNodes`) synchronisées via `index_coffre.py sync-islands`. |
+| **Hide Folders** | Communautaire | Masque les dossiers dans l'explorateur (distinct de `userIgnoreFilters`). Ajoutez `outils_index` si souhaité. |
 | **Folder Notes** | Communautaire | *Inside folder*, modèle `README` (casse stricte `README.md`), *Sync folder name: OFF*, *Auto-create: OFF*, *Hide folder note: ON*. *Use wikilinks* ne concerne que les blocs `folder-overview`. |
-| **Omnisearch** | Communautaire | Recherche instantanée sur tout le Vault. |
+| **Omnisearch** | Communautaire | Recherche instantanée ; conseillé `ignoreDiacritics: true` et `excerptSkipFrontmatter: true`. |
 | **Hover Editor** | Communautaire | Aperçu et édition rapide au survol. |
 | **Markwhen** | Communautaire | Ouverture directe des sources `.mw` dans `10_chronologie/markwhen/`. |
-| **Iconize** | Communautaire | Icônes Lucide natives (`Li...`) pour distinguer les dix tomes. |
+| **Iconize** | Communautaire | Icônes Lucide natives (`Li...`) uniformes sur les dix tomes et fichiers maîtres racine. |
 | **Style Settings** (+ *ITS Theme*) | Communautaire | Thème JdR lisible à la table sans modifier les `.md`. |
 | **Excalidraw** | Communautaire | Cartes et schémas dans un dossier dédié hors racine (exclu des orphelins). |
 | **Obsidian Git** | Communautaire | **Auto-commit et auto-push sur OFF** lorsqu'un agent IA travaille sur le même dépôt. |
+
+### 6.1 Graph View natif (`.obsidian/graph.json`) & Favoris (`.obsidian/bookmarks.json`)
+- **Requête compacte par défaut** : `-tag:#type/index -tag:#type/dashboard -tag:#type/bible -tag:#type/pj-original -tag:#type/pj-module -tag:#type/campagne`
+- **Nettoyage** : `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`.
+- **Physique libre éprouvée** : `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`.
+- **Favoris de sous-graphes** : enregistrables dans `.obsidian/bookmarks.json` (fusion non destructive).
+
+### 6.2 Configuration recommandée d'**Extended Graph** (`extended-graph`)
+- **Activation propre (« zéro arc arc-en-ciel »)** : `enableFeatures.graph`: `auto-enabled`, `shapes`, `focus`, `names`, `properties`, `folders: true` ; **`tags`, `links`, `linksSameColorAsNode`, `arrows`, `imagesFromProperty`, `imagesFromEmbeds: false`**. `localgraph` identique avec `folders: false`.
+- **Filtres de légende** : `additionalProperties`: `type`, `<zone>`, `tome`, `statut` (`showOnGraph: false`, `enableByDefault: true`, `collapsedLegendRows`).
+- **Formes (`shapeQueries` sur `type`)** : `star5` (`pj`), `diamond` (`pnj`), `square` (`lieu|region|<zone>`), `hexagon` (`faction`), `triangle` (`objet`), `pentagon` (`session`), `octagon` (`loi|mandat`), `circle` (défaut).
+- **Noms lisibles & focus** : `usePropertiesForName: ["titre", "pj"]`, `showOnlyFileName: true`, `noExtension: true`, `addBackgroundToName: true`, `showNamesWhenNeighborHighlighted: true`, `focusScaleFactor: 1.8`, `zoomFactor: 2`, `highlightOpenNodes: true`, `showPinIcon: false`, `maxNodes: max(500, N*2)`.
+- **Physique des états en îles (`pinNodes`)** : `centerStrength: 0.0`, `repelStrength: 2`, `linkStrength: 0.05`, `linkDistance: 250` ; échelles (`dense`: `1.6 / 0.62 / -0.3`, `medium`: `1.75 / 0.78 / -0.7`, `focus`: `1.95 / 0.85 / -1.7` + `showOrphans: true`).
+- **Layout déterministe** : `outils_index/index_coffre.py sync-islands` (compétence `index-coffre`) + surcharge optionnelle `outils_index/iles_custom.json`.
 
 > **Note parseurs Markdown / WebApp locaux** : si le dépôt alimente un site statique ou parseur local, supprimez le bloc frontmatter YAML (`--- ... ---`) avant le rendu Markdown → HTML.

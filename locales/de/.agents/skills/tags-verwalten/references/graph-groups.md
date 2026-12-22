@@ -126,6 +126,13 @@ Beispiel: `#E74C3C` → `R = 231 (0xE7)`, `G = 76 (0x4C)`, `B = 60 (0x3C)` → `
 
 > **Wichtig**: Falls `.obsidian/graph.json` bereits andere Schlüssel enthält (`collapse-filter`, `search`, `showTags`, `showOrphans`, `nodeSizeMultiplier`, `repelStrength` usw.), **alle erhalten** und nach Bestätigung der SL ausschließlich `colorGroups` ändern.
 
+### Empfohlene Presets für den nativen Graph View (freie Physik)
+- **`search`**: `-tag:#typ/index -tag:#typ/dashboard -tag:#typ/bibel -tag:#typ/sc-original -tag:#typ/sc-modul -tag:#typ/kampagne`
+- **Aufräumen**: `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`
+- **Gewichte & Kräfte**: `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`
+- **Untergraph-Lesezeichen (`.obsidian/bookmarks.json`)**: vorgefertigte Abfragen nicht-destruktiv als Suchlesezeichen sichern.
+- **Extended-Graph-Hinweis**: Sind Extended Graph und `index_werkzeuge/vault_index.py` vorhanden, nach dem Aktualisieren von `colorGroups` vorschlagen, `python index_werkzeuge/vault_index.py sync-islands` auszuführen.
+
 ---
 
 ## 3. Kontrastreiche Standardpalette
