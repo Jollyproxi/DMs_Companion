@@ -121,3 +121,9 @@ Proposer des corrections ciblées sans rien appliquer avant confirmation.
 - **`connaissances-campagne`** : le tag `connaissance/...` est uniquement un filtre visuel de synthèse ; les étiquettes canoniques `> **Connaissance :** ...` sous chaque fait restent la source de vérité.
 - **`lier-noms-propres`** : les tags YAML **ne remplacent jamais** les liens Markdown relatifs `[Nom](chemin/fichier.md)` dans le texte ; les liens Markdown ne vont pas dans le frontmatter YAML.
 - **`statut-revision`** : préserver les badges `🛡️` lors des mises à jour de tags et signaler toute divergence entre les dates.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.
+- Si **Extended Graph** et `outils_index/index_coffre.py` sont présents, proposez `python outils_index/index_coffre.py sync-islands` après mise à jour de `colorGroups`.

@@ -173,3 +173,8 @@ Conservez le statut, l’attribution et les liens vers la variante. Présentez l
 
 - Dans **`generer-Bible`** et **`mettre-a-jour-bible`** : supprimez **toujours** le frontmatter YAML (`--- ... ---`) de chaque module avant fusion dans la Bible monolithique (en conservant uniquement le frontmatter éventuel de la Bible). Préservez intacts les callouts `> [!warning]- Secret MJ` (avec ligne vide après tout badge `> 🛡️`) et les étiquettes `connaissances-campagne`.
 - Dans **`generer-structure-json`** et **`mettre-a-jour-structure-json`** : ignorez toujours le frontmatter YAML lors de l'analyse des titres H1, concepts clés, tableaux et notes MJ.
+
+
+## Exclusion Index Local & Relais *Index-First*
+
+- Excluez toujours `outils_index/` et `.venv/` des analyses du canon et des contrôles d'orphelins.

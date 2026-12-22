@@ -80,6 +80,7 @@ Chaque procédure opérationnelle est décrite dans les compétences modulaires 
 13. **`glossaire-transcription`** : Extraction d'une liste compacte d'orthographe seule des noms propres déjà connus (sans faits ni divulgâchage) pour les transcriptions NotebookLM/LLM.
 14. **`connaissances-campagne`** — Consulter, vérifier et actualiser qui connaît un fait dans la fiction.
 15. **`gerer-tags`** — Gérer les tags hiérarchiques YAML (`tags:`), le registre canonique `REGISTRE_TAGS.md` et les groupes de couleurs (`colorGroups`) du Graph View dans `.obsidian/graph.json`.
+16. **`index-coffre`** — Initialiser, reconstruire et interroger l'index local SQLite FTS5 + Graphe (`outils_index/index_coffre.py`, Python 3 sans dépendance) pour la recherche BM25 `#Lstart-Lend`, les filtres, la navigation du graphe et la synchro des îles Extended Graph.
 
 ---
 
@@ -153,11 +154,19 @@ Dante conserve `<Cornice>/<Luogo_riferimento>/<Nome_PNG>.md` sous sa racine PNJ.
 
 Distinguez les rumeurs du tome 03 des faits lors des consultations, des comptes rendus et des mises à jour de la Bible, du JSON et de la chronologie. `03_societe_et_politique/ragots_et_rumeurs/` · `connaissances-campagne`.
 
+## Index Local & Recherche (*Index-First* si Présent)
+
+Avant des grep larges ou la lecture de `BIBLE_DE_L_UNIVERS.md`, vérifiez si `outils_index/index_coffre.py` existe dans le dépôt :
+
+- **S'il existe** : utilisez-le en priorité (`search`, `filter`, `neighbors`, `path`, `hubs`), ouvrez toujours les `.md` canoniques aux lignes indiquées avant de citer ou modifier le lore, et relancez `python outils_index/index_coffre.py build` (ou `build --sync-islands` si Extended Graph est présent) après des changements substantiels. Il prime sur les outils de graphe externes génériques (ex. `graphify`).
+- **S'il n'existe pas** : continuez normalement avec `structure_univers.json`, les `README.md` et la recherche standard. Pour l'activer sur un univers existant : `index-coffre` → `initialiser-index`.
+
 ## Compatibilité Obsidian (Optionnel)
 
 - Conservez toujours les liens Markdown relatifs standard (`[Nom](chemin/relatif/fichier.md)`) ; n'introduisez jamais de `[[wikiliens]]`.
 - Respectez strictement la casse `README.md` (tout en majuscules) pour la compatibilité avec *Folder Notes* et les systèmes de fichiers sensibles à la casse.
-- Excluez `.obsidian/`, `*.canvas` et les dossiers dédiés de support/Excalidraw des analyses du canon et des contrôles de fichiers orphelins.
+- Excluez `.obsidian/`, `outils_index/`, `.venv/`, `*.canvas` et les dossiers dédiés de support/Excalidraw des analyses du canon et des contrôles de fichiers orphelins.
+- Si **Extended Graph** est actif, renseignez `titre:` sur les `README.md` d'entités (`usePropertiesForName: ["titre", "pj"]`), préservez `.obsidian/bookmarks.json` et relancez `sync-islands` après modification de `colorGroups`.
 - Pour « obsidianiser » une archive existante sans régénérer les dix tomes, utilisez le sous-flux dédié dans `init-monde` (`references/obsidian-vault.md`).
 - Lorsque le frontmatter YAML optionnel (Niveau 2, consigné dans le `README.md` racine) est activé, écrivez les dates comme chaînes YAML entre guillemets (`verifie: "AAAA-MM-JJ"` / `"NON_VALIDE"`, `modifie: "AAAA-MM-JJ"` / `""`), suivez le schéma uniforme (`type`, `tome`, `verifie`, `modifie`, `tags` + champs attestés), alignez sur le badge `> 🛡️` principal d'en-tête et **n'avancez pas `Modifié`** lors des migrations purement structurelles.
 - Lorsque les callouts MJ du Niveau 2 sont activés, utilisez des blocs repliables (`> [!warning]- Secret MJ`) avec une **ligne vide obligatoire** après tout badge `> 🛡️` (titres et badges restent à l'extérieur) ; n'ajoutez jamais automatiquement `MJ seul` à des sections incertaines et ne repliez pas les faits étiquetés `PJ`/`Groupe` dans `connaissances-campagne`.

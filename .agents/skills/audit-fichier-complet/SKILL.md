@@ -59,3 +59,8 @@ Si le fichier est découpé en sections thématiques (`## Titre`), placez le bad
 
 5. **Actualisation du Tableau de Bord** :
    - Appelez la compétence `statut-revision` pour actualiser la synthèse globale dans `STATUT_REVISION.md`.
+
+
+## Relais *Index-First*
+
+- Si `outils_index/index_coffre.py` est présent, utilisez `search`/`neighbors` et relancez `build` en fin d'audit.

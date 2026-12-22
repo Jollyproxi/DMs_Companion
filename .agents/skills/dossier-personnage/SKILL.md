@@ -88,3 +88,8 @@ Si **Obsidian Niveau 2** est activé dans le `README.md` racine :
   - **PJ** : `type: pj` / `pj_module` / `pj_original`, `tome: "05_personnages"`, `pj`, `campagne`.
   - **PNJ** : `type: pnj`, `tome: "05_personnages"`, `statut`, `zone`, `lieu`, `faction`, `campagne` (données attestées uniquement, `""` si inconnu).
 - Encapsulez les blocs réservés au MJ (`06_accroches_et_secrets_mj.md`, `## Secrets & Accroches MJ`) dans `> [!warning]- Secret MJ` avec une **ligne vide obligatoire** après tout badge `> 🛡️`. Ne repliez jamais les faits `PJ`/`Groupe`.
+
+
+## Relais *Index-First* & Extended Graph
+
+- Si `outils_index/index_coffre.py` est présent, utilisez `neighbors`/`search` pour la propagation croisée et relancez `build` (ou `build --sync-islands`) après modifications ; pensez à `titre:` sur les `README.md` d'entités.

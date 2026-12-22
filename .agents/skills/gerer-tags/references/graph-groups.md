@@ -126,6 +126,13 @@ Exemple : `#E74C3C` → `R = 231 (0xE7)`, `G = 76 (0x4C)`, `B = 60 (0x3C)` → `
 
 > **Important** : si `.obsidian/graph.json` contient déjà d'autres clés (`collapse-filter`, `search`, `showTags`, `showOrphans`, `nodeSizeMultiplier`, `repelStrength`, etc.), **conservez-les toutes** et ne modifiez que `colorGroups` après confirmation du MJ.
 
+### Préréglages conseillés pour le Graph View natif (physique libre)
+- **`search`** : `-tag:#type/index -tag:#type/dashboard -tag:#type/bible -tag:#type/pj-original -tag:#type/pj-module -tag:#type/campagne`
+- **Nettoyage** : `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`
+- **Poids et forces** : `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`
+- **Favoris de sous-graphes (`.obsidian/bookmarks.json`)** : fusion non destructive des requêtes prêtes (global compact, constellation PJ, intrigues actives, factions & zones, factions seules, secrets MJ).
+- **Relais Extended Graph** : si Extended Graph et `outils_index/index_coffre.py` sont présents, proposez de relancer `python outils_index/index_coffre.py sync-islands` après la mise à jour de `colorGroups`.
+
 ---
 
 ## 3. Palette par Défaut à Fort Contraste
