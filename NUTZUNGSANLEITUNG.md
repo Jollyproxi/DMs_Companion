@@ -1,6 +1,6 @@
 # Kampagnen-Archivar — Nutzungsanleitung
 
-Alles, was Sie brauchen, um den **Kampagnen-Archivar** an Ihrem Spieltisch arbeiten zu lassen: Installation, erste Schritte, vollständige Referenz aller **14 Fähigkeiten**, typische Arbeitsabläufe, Fehlerbehebung und FAQ.
+Alles, was Sie brauchen, um den **Kampagnen-Archivar** an Ihrem Spieltisch arbeiten zu lassen: Installation, erste Schritte, vollständige Referenz aller **15 Fähigkeiten**, typische Arbeitsabläufe, Fehlerbehebung und FAQ.
 
 * Lokalisierte Fassungen dieser Anleitung: [Italiano](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/it/GUIDA-UTILIZZO.md) · [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) — siehe auch das projekteigene [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) auf dem `main`-Branch.
 * Du nutzt **Obsidian**? Siehe [OBSIDIAN-ANLEITUNG.md](OBSIDIAN-ANLEITUNG.md) (Einrichtung ohne Git, Stufe-1-Vault-Konfiguration und Stufe-2-Funktionen wie YAML, Callouts und Dashboard).
@@ -44,7 +44,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Einstiegspunkt für Claude Code. |
 | `.github/agents/kampagnen-archivar.agent.md` | Die Persona *Kampagnen-Archivar* (Eintrag im Agenten-Auswahlmenü von VS Code). |
 | `.agents/agents/kampagnen-archivar.md` | Dieselbe Persona im Antigravity-Format: Hauptagent und Subagent, mit nativen strukturierten Rückfragen. |
-| `.agents/skills/<faehigkeit>/SKILL.md` | Die 14 modularen Fähigkeiten (plus Vorlagen unter `references/`). |
+| `.agents/skills/<faehigkeit>/SKILL.md` | Die 15 modularen Fähigkeiten (plus Vorlagen unter `references/`). |
 | `NUTZUNGSANLEITUNG.md` | Diese Anleitung. |
 | `OBSIDIAN-ANLEITUNG.md` | Nutzung eines Obsidian-Vaults zusammen mit dem Kampagnen-Archivar (Stufe 1 & 2). |
 
@@ -53,7 +53,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | Harness | Was passiert |
 | :--- | :--- |
 | **VS Code / GitHub Copilot** | Der Agent erscheint im Agenten-Auswahlmenü des Chats; die Fähigkeiten stehen als `/slash`-Befehle bereit; Rückfragen kommen als strukturierte Dialoge (`vscode_askQuestions`). |
-| **Antigravity (App, IDE, CLI)** | Der Agent wird aus `.agents/agents/` erkannt, die 14 Fähigkeiten aus `.agents/skills/` – ohne Kopien. Rückfragen nutzen das native Werkzeug `ask_question` und verhalten sich wie die Schaltflächen und Kontrollkästchen in VS Code. |
+| **Antigravity (App, IDE, CLI)** | Der Agent wird aus `.agents/agents/` erkannt, die 15 Fähigkeiten aus `.agents/skills/` – ohne Kopien. Rückfragen nutzen das native Werkzeug `ask_question` und verhalten sich wie die Schaltflächen und Kontrollkästchen in VS Code. |
 | **Claude Code** | `CLAUDE.md` wird automatisch geladen. Werden die Fähigkeiten nicht erkannt, kopieren Sie `.agents/skills/*` nach `.claude/skills/` oder erstellen Sie einen Symlink. |
 | **OpenAI Codex CLI / Cursor / OpenCode / Gemini CLI** | `AGENTS.md` und `.agents/skills/` werden automatisch erkannt; fragen Sie einfach in natürlicher Sprache. |
 | **Optionale Erweiterungen** | Graphify MCP (Querverlinkungs-Graph) und die Markwhen-CLI/-Erweiterung (`@markwhen/mw`) für den Timeline-Render. Alles funktioniert auch ohne sie. |
@@ -133,6 +133,7 @@ Rufen Sie die Fähigkeiten über ihren Slash-Befehl auf, wo verfügbar (VS Code,
 | 12 | `eigennamen-verlinken` | Eigennamen stets mit kanonischen Bögen verknüpft. |
 | 13 | `transkriptions-glossar` | Kompaktes Eigennamen-Glossar (nur Schreibweise) für NotebookLM-/LLM-Transkriptionen. |
 | 14 | `kampagnenwissen` | Wissen über einzelne Sachverhalte in der Spielwelt abfragen, prüfen und aktualisieren. |
+| 15 | `tags-verwalten` | Hierarchische YAML-Tags, `TAG_REGISTER.md` und Obsidian-Graph-View-`colorGroups`. |
 
 ### 4.1 `welt-initialisieren` — Weltgerüst
 
@@ -232,6 +233,12 @@ Das vollständige Format steht in [`kampagnenwissen`](.agents/skills/kampagnenwi
 
 [Klatsch und Gerüchte](.agents/skills/kampagnenwissen/references/klatsch_und_geruechte.md) — Trenne Gerüchte in Band 03 bei Abfragen, Sitzungsprotokollen und der Synchronisation von Bibel, JSON und Zeitleiste von gesicherten Fakten.
 
+### 4.15 `tags-verwalten` — Obsidian-Tags & Graph-View-Gruppen
+
+* **Wann**: Du möchtest Knoten in der Obsidian Graph View nach Typ (`typ/`, `status/`) oder rund um zentrale NSC, SC, Fraktionen, Orte oder Handlungsstränge (`nsc/<slug>`, `sc/<slug>`, `handlung/<slug>` usw.) gruppieren, ein kanonisches Tag-Register pflegen oder `.obsidian/graph.json` abgleichen.
+* **Wie**: `/tags-verwalten` — gib eine Aktion (`tags-initialisieren`, `tags-zuweisen`, `tag-registrieren`, `tag-umbenennen`, `graph-synchronisieren`, `tags-pruefen`) und eine Datei, einen Ordner oder den gesamten Vault an.
+* **Ergebnis**: Reine YAML-`tags:`-Aktualisierungen (immer mit Bestätigung der SL), das Stammregister `TAG_REGISTER.md` und sicher zusammengeführte `colorGroups` in `.obsidian/graph.json` mit Säulen-Tags vor allgemeinen Struktur-Tags.
+
 ---
 
 ## 5. Typische Arbeitsabläufe
@@ -275,7 +282,7 @@ SC/NSC → `charakter-dossier` · Artefakt → `magischer-gegenstand` · Brauch/
 
 ## 7. FAQ
 
-* **Brauche ich alle 14 Fähigkeiten?** Nein. Installieren Sie sie alle (sie sind eigenständig) und nutzen Sie nur, was Sie brauchen.
+* **Brauche ich alle 15 Fähigkeiten?** Nein. Installieren Sie sie alle (sie sind eigenständig) und nutzen Sie nur, was Sie brauchen.
 * **Kann ich mehrere Kampagnen in einer Welt führen?** Ja — `09_chroniken/kampagnen/<name>/` hält die Protokolle jeder Kampagne getrennt; gemeinsame Lore lebt in den übrigen Bänden.
 * **Kann ich es für bezahlte Kampagnen, Streams oder Actual Plays nutzen?** Ja. Die Nicht-Kommerz-Klausel betrifft den Verkauf der Werkzeugsammlung selbst, niemals die Spiele, die Sie damit leiten.
 * **Kann ich die Fähigkeiten umverpacken oder verkaufen?** Nein — CC BY-NC-SA 4.0 (siehe `LICENSE` auf dem `main`-Branch).

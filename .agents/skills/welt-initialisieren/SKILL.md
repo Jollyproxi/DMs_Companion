@@ -75,6 +75,17 @@ Erzeuge nach Erhalt der Antworten des SL die modulare Struktur mithilfe der Schr
 5. **Abschließende Validierung**:
    Rufe nach Abschluss der Erstellung den Skill `struktur-validieren` auf, um sicherzustellen, dass der Verzeichnisbaum vollständig und frei von defekten Links ist.
 
+---
+
+## 3. Unterablauf: Bestehende Welt Obsidianisieren
+
+Auf einem **bereits gefüllten** Repository aufrufbar, ohne die zehn Bände neu anzulegen. Folge vollständig [obsidian-vault](./references/obsidian-vault.md):
+
+1. **Vorab-Interview**: Stufe (nur Stufe 1 vs. Stufe 1 + 2), rückwirkende Strategie (vollständig, nur Frontmatter, nur fortlaufend), auszuschließende Hilfs-/Generierungsordner in `userIgnoreFilters` (sichtbar oder per *Hide Folders* ausgeblendet), Engine für `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview** oder beide), `.gitignore`-Update und Prüfung lokaler Markdown-/WebApp-Parser.
+2. **Sichere Konfiguration**: `.obsidian/app.json` behandeln (anlegen, bei `{}` befüllen oder bei vorhandenen Schlüsseln nicht-destruktiv ergänzen) und das `.gitignore`-Muster vorschlagen (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
+3. **Nicht-destruktive Migration** (falls rückwirkend): YAML-Standard (quotierte Daten, Basis- + belegte Entitätsfelder, hierarchische `tags:` ohne `#` oder Zahlenpräfixe) und `> [!warning]- SL-Geheimnis`-Callouts (Leerzeile nach jedem `> 🛡️`-Badge) anwenden, **ohne `Geändert` hochzusetzen**, wenn sich keine Lore ändert.
+4. **Automatische Abschlussprüfung**: YAML-Syntax, 1:1-Sync mit Kopf-`🛡️`-Badges, `0` `[[Wikilinks]]`, `0` neue defekte Links, intakte `kampagnenwissen`-Markierungen und saubere Trennung von Badge und Callout prüfen.
+
 ## Klatsch und Gerüchte
 
 Lege die Sammlung mit README an, verlinke sie im Index von Band 03 und ergänze Unterordner nach Bedarf. `klatsch_und_geruechte/`

@@ -80,3 +80,11 @@ Erhalte bei bestehenden Dossiers den Inhalt der Aufhänger, benenne das bisherig
 ## Klatsch und Gerüchte
 
 Fasse für jede belegte Rolle die Version in einem Stichpunkt mit relativem Link zusammen. Ergänze die Haltung, soweit dokumentiert.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
+- Erzeuge/aktualisiere YAML-Frontmatter mit quotierten String-Daten synchron zum Kopf-`> 🛡️`-Badge (hierarchische `tags:` ohne `#` oder Zahlenpräfixe):
+  - **SC**: `typ: sc` / `sc_modul` / `sc_original`, `band: "05_charaktere"`, `sc`, `kampagne`.
+  - **NSC**: `typ: nsc`, `band: "05_charaktere"`, `status`, `gebiet`, `ort`, `fraktion`, `kampagne` (nur belegte Angaben, `""` falls unbekannt).
+- Kapsle reine SL-Blöcke (`06_aufhaenger_und_sl_geheimnisse.md`, `## Geheimnisse & SL-Aufhänger`) in `> [!warning]- SL-Geheimnis` mit **Pflicht-Leerzeile** nach jedem `> 🛡️`-Badge ein. Klappe keine `SC`/`Gruppe`-Fakten ein.

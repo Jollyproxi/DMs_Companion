@@ -55,6 +55,7 @@ Ist die Datei in Themenabschnitte (`## Titel`) gegliedert, wird das Badge unmitt
 
 4. **Setzen der Badges**:
    - Wende nach der Bestätigung die Änderungen an und setze die Badges `> 🛡️ *Geprüft: [HEUTIGES_DATUM] | Geändert: [HEUTIGES_DATUM]*` in jeden validierten Abschnitt.
+   - Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` aktiv ist, aktualisiere `geprueft` und `geaendert` (quotierte YAML-Strings) im Frontmatter gleichzeitig mit dem primären Kopf-Badge.
 
 5. **Dashboard aktualisieren**:
    - Rufe den Skill `pruefungsstatus` auf, um die Gesamtübersicht in `PRUEFUNGSSTATUS.md` zu aktualisieren.

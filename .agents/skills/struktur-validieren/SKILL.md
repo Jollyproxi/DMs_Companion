@@ -43,7 +43,7 @@ Prüft, ob jeder Haupt- und Unterordner eine funktionierende `README.md` besitzt
 Durchsucht relative Links in `.md`-Dateien (z. B. `[Name](../../05_charaktere/...)`), um zu verifizieren, dass die Zieldateien tatsächlich auf der Festplatte existieren, und meldet fehlerhafte Pfade oder unsynchronisierte Umbenennungen.
 
 ### D. Verwaiste oder fehlplatzierte Dateien
-Erkennt `.md`-Dateien im Wurzelverzeichnis oder an nicht-kanonischen Pfaden, die in einen der zehn Bände gehören (ausgenommen kanonische Masterdateien im Wurzelverzeichnis wie `README.md`, `AGENTS.md`, `CLAUDE.md`, `NUTZUNGSANLEITUNG.md`, `OBSIDIAN-ANLEITUNG.md`, `WELTENBIBEL.md`, `PRUEFUNGSSTATUS.md`, `OBSIDIAN_DASHBOARD.md`). Für die syntaktische und übergreifende Validierung von `.mw`-Quellen unter `10_zeitlinie/markwhen/` arbeitet der Skill mit `timeline-markwhen` (`mw-validieren`) zusammen.
+Erkennt `.md`-Dateien im Wurzelverzeichnis oder an nicht-kanonischen Pfaden, die in einen der zehn Bände gehören (ausgenommen kanonische Masterdateien im Wurzelverzeichnis wie `README.md`, `AGENTS.md`, `CLAUDE.md`, `NUTZUNGSANLEITUNG.md`, `OBSIDIAN-ANLEITUNG.md`, `WELTENBIBEL.md`, `PRUEFUNGSSTATUS.md`, `OBSIDIAN_DASHBOARD.md`, `TAG_REGISTER.md`). Für die syntaktische und übergreifende Validierung von `.mw`-Quellen unter `10_zeitlinie/markwhen/` arbeitet der Skill mit `timeline-markwhen` (`mw-validieren`) zusammen.
 
 ### E. Abdeckung verknüpfter Eigennamen
 Prüft, ob jeder Eigenname einer erfassten Entität (SCs, NSCs, Fraktionen, Häuser, Städte, Orte, magische Gegenstände, Bräuche, Feste, Ereignisse …) im Text als **Markdown-Link** auf die kanonische `.md`-Datei der Entität erscheint und nicht als bloßer Klartext (Regel der verknüpften Eigennamen, vorbehaltlich der festgelegten Ausnahmen). Die eingehende Analyse und Umwandlung werden der Skill `eigennamen-verlinken` übertragen, deren oberflächliche Diagnosekontrolle dieser Pfeiler darstellt.
@@ -60,7 +60,7 @@ Prüft, ob jeder Eigenname einer erfassten Entität (SCs, NSCs, Fraktionen, Häu
    - Analysiere `[Text](pfad)`-Links und verifiziere die Existenz der Zieldatei über den relativen Pfad.
    - Prüfe das Wurzelverzeichnis auf verwaiste Dateien.
    - Prüfe, ob Eigennamen erfasster Entitäten als Links und nicht als Klartext erscheinen (eingehende Analyse an `eigennamen-verlinken` delegieren).
-   - *(Falls `.obsidian/` vorhanden ist)* Optionale Vault-Prüfung: melde etwaige verbliebene `[[Wikilinks]]` in kanonischen `.md`-Dateien sowie, falls YAML-Frontmatter der Stufe 2 in der Welt aktiviert ist, Abweichungen zwischen den Daten im YAML-Frontmatter und den `🛡️`-Badges.
+   - *(Falls `.obsidian/` vorhanden ist)* Optionale Vault-Prüfung: prüfe strikte Großschreibung `README.md` (melde `Readme.md`/`readme.md`), syntaktische Gültigkeit des YAML-Frontmatters, Pflicht-Leerzeile zwischen `> 🛡️`-Badge und `> [!warning]-`-Callout, null verbliebene `[[Wikilinks]]`, Ausschluss von `.obsidian/`, `*.canvas` und dedizierten Excalidraw-Ordnern von Verwaist-Warnungen, Abweichungen zwischen YAML-Frontmatter und primärem Kopf-`🛡️`-Badge (falls Stufe 2 aktiv ist) sowie, sofern `TAG_REGISTER.md` existiert, etwaige Tag-/Register-Abweichungen (vollständige Prüfung über `tags-verwalten` → `tags-pruefen`).
 3. **Erstellung des Diagnoseberichts**:
    - Zeige dem SL eine übersichtliche Zusammenfassung:
      - 🟢 **Verzeichnisbaum-Konformität**: [OK / Hinweise auf fehlende Bände]

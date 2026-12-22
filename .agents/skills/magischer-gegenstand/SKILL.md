@@ -40,3 +40,9 @@ Dieser Skill regelt die formelle Katalogisierung von Artefakten, Relikten und ar
 
 4. **Querverlinkung zum Träger**:
    Gehört der Gegenstand einem SC, aktualisiere das Modul `04_ausruestung_und_faehigkeiten.md` im Dossier dieses SC mit einem Link auf den neuen Gegenstandsbogen.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` vermerkt ist:
+- Erzeuge/aktualisiere das YAML-Frontmatter (`typ: gegenstand`, `band` = Band-VIII-Ordner, `geprueft`/`geaendert` als quotierte Strings synchron zum Kopf-`> 🛡️`-Badge, `kategorie`, `hueter`, hierarchische `tags:` ohne `#` oder Zahlenpräfixe).
+- In gemischten Abschnitten (z. B. Rechtsstatus + SL-Aufhänger) nur ausdrücklich für die SL bestimmte Punkte in `> [!warning]- SL-Geheimnis` einkapseln (mit Leerzeile nach jedem `> 🛡️`-Badge).
