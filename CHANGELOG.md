@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v0.2.2] - 2026-12-22
+
+### Fixed
+
+* Aligned `build_state_obj` in all four localised indexer scripts (`it`, `en-gb`, `fr`, `de`) with the real `extended-graph/main.js` schema: removed top-level `graphOptions` and flattened `engineOptions` (no nested `engineOptions.graphOptions`).
+* Added a non-destructive migration guard in `SKILL.md` across all four locales warning never to overwrite an already-customised world indexer script blindly.
+
+### Added
+
+* Enriched custom-islands JSON override support across all four locales: `replace_default_states`, per-state `engineOptions` and `collapsedLegendRows`, per-island `node_spacing` (e.g. `260–420`), and explicit `color_query` with automatic fallback rules.
+
 ## [v0.2.1] - 2026-12-22
 
 ### Added
@@ -67,7 +78,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 * Removed unsupported `call_mcp_tool` references from standalone agent definitions across locales.
 * Fixed installation examples, multi-choice Codex prompts, version synchronisation, and minor typos across locales.
 
-[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.2...HEAD
+[v0.2.2]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.1...v0.2.2
 [v0.2.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...v0.2.0
 [v0.1.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.0...v0.1.1

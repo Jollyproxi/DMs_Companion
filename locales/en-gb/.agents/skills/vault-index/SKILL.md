@@ -21,7 +21,7 @@ This skill manages the optional **`index_tools/vault_index.py`** helper: a deter
 ### 1.1 `init-index`
 Installs `index_tools/` on **new worlds** (called by `init-world`) or **retroactively on existing worlds** (works with or without Obsidian and YAML frontmatter):
 
-1. Copy [`scripts/vault_index.py`](./scripts/vault_index.py) to `<world>/index_tools/vault_index.py`.
+1. Copy [`scripts/vault_index.py`](./scripts/vault_index.py) to `<world>/index_tools/vault_index.py` (**only if it does not already exist**; if a world already has a customised script with bespoke states or `exclude_dirs`, **never overwrite it blindly** — diff it first or migrate custom exclusions/states into `index_tools/custom_islands.json`).
 2. Copy [`references/readme-index-tools.md`](./references/readme-index-tools.md) to `<world>/index_tools/README.md`.
 3. Propose and, **only after GM confirmation**, non-destructively update `.gitignore`:
    ```gitignore
