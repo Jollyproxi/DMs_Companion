@@ -197,3 +197,18 @@ section Ongoing & Planned Events
 // Time windows, deadlines, and future occurrences (#ongoing / #planned)
 endSection
 ```
+
+---
+
+## Centring in the Obsidian Markwhen Plugin (`timeline.center` / `timeline.ranges`)
+
+To open `.mw` files directly in Obsidian without range buttons jumping to today's real-world date, set in the YAML header:
+
+```yaml
+timeline:
+  center: 0514-06-12
+  ranges:
+    - label: "Current year"
+      start: 0514-01-01
+      end: 0514-12-31
+```

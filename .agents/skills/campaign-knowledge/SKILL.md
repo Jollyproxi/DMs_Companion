@@ -35,3 +35,10 @@ Report the file and fact for malformed or duplicate labels, missing required rec
 Apply what the GM confirms or what the confirmed session record states explicitly. For discoveries, preserve existing assignments and replace GM only once a PC learns the fact. Edit the knowledge line and update the modification badge according to project conventions. Remove the line when the fact is common knowledge with no exceptions.
 
 The **Party** and **PCs** sections can each appear on their own. When a PC learns a fact they were excluded from, remove that PC from the exceptions.
+
+## Obsidian Compatibility (Level 2, Optional)
+
+When **Obsidian Level 2** is recorded in the root `README.md`:
+- For rumour sheets use `type: rumour`, `tome: "03_society_and_politics"`, `status`, and the shared family tag in `tags:` (dates `verified`/`modified` as quoted strings).
+- Wrap `## GM Note` in `> [!warning]- DM Secret`, keeping heading and `> 🛡️` badge outside (mandatory blank line).
+- Never auto-add `> **Knowledge:** GM only` to sections containing PC suspicions, observed events, or unconfirmed hooks; always keep facts labelled `PC — ...` or `Party — ...` **outside** DM callouts.

@@ -80,3 +80,9 @@ The minutes are compiled across the canonical sections:
 ## Gossip and rumours
 
 Record who heard or spread each version only as documented in the confirmed minutes. Preserve status, attribution and variant links. Report the claim as attributed. Add an event to the chronology only with independent confirmation.
+
+## Obsidian Compatibility (Level 2, Optional)
+
+When **Obsidian Level 2** is recorded in the root `README.md`:
+- Generate/update YAML frontmatter for the minutes (`type: session`, `tome: "09_chronicles"`, `verified`/`modified` as quoted strings synced with the header `> 🛡️` badge, `campaign`, `session` integer, hierarchical `tags:` without `#` or numeric prefixes).
+- Wrap explicitly DM-only blocks/hooks in `> [!warning]- DM Secret` with a **mandatory blank line** after any `> 🛡️` badge (headings, badges, and `PC`/`Party` facts stay outside).

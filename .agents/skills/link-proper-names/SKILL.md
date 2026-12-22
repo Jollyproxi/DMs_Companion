@@ -19,7 +19,7 @@ This skill enforces the universal rule whereby every proper name of a setting en
 - The link text is the entity's proper name in its canonical form (that of the sheet's H1 title or file name).
 - **Exceptions** (names allowed without a link):
   1. Headings and file names.
-  2. YAML frontmatter, code blocks, commands, and paths.
+  2. YAML frontmatter, code blocks (including `dataview`, `dataviewjs`, `base`, and `mw`), commands, and paths.
   3. Labels of Mermaid diagrams and Markwhen `.mw` sources (where Markdown links are not rendered).
   4. Generic designations not referring to registered entities.
 - **Entity Without a Sheet**: never invent the sheet. Insert the placeholder `[TO_BE_DEFINED_BY_DM: missing sheet for <Name>]` and flag the gap, or — in interactive mode — ask the DM whether to register the entity with the relevant skill (`character-dossier`, `magic-item`, `custom-festival-event`, etc.).
@@ -40,7 +40,7 @@ Before scanning, build the `name → canonical file path` map:
 ## 3. Operational Procedure
 
 1. **Determine the Scope**: single file, folder, or entire archive (excluding technical directories such as `.git`, `.agents`, `.github`, `.claude`, `node_modules`, `graphify-out`).
-2. **Scan the Text**: analyse `.md` files line by line, excluding the §1 exceptions (frontmatter, code blocks, Mermaid labels, `.mw` sources, headings).
+2. **Scan the Text**: analyse `.md` files line by line, excluding the §1 exceptions (frontmatter, code blocks including `dataview`/`dataviewjs`/`base`/`mw`, Mermaid labels, `.mw` sources, headings).
 3. **Classify Every Occurrence**:
    - ✅ **Already Linked**: the name is already a valid link (verify the target exists on disk).
    - 🔗 **To Be Linked**: bare name with an existing sheet → convert into a link.

@@ -80,3 +80,11 @@ In an existing dossier preserve the hooks, rename the former module 05 to 06, cr
 ## Gossip and rumours
 
 For each documented role add a bullet summarising the version with a relative link to it. Include the subject’s stance when documented.
+
+## Obsidian Compatibility (Level 2, Optional)
+
+When **Obsidian Level 2** is recorded in the root `README.md`:
+- Generate/update YAML frontmatter with quoted string dates synced with the header `> 🛡️` badge (hierarchical `tags:` without `#` or numeric prefixes):
+  - **PC**: `type: pc` / `pc_module` / `pc_original`, `tome: "05_characters"`, `pc`, `campaign`.
+  - **NPC**: `type: npc`, `tome: "05_characters"`, `status`, `area`, `location`, `faction`, `campaign` (attested canon only, `""` if unknown).
+- Wrap DM-only blocks (`06_hooks_and_dm_secrets.md`, `## Secrets & DM Hooks`) in `> [!warning]- DM Secret` with a **mandatory blank line** after any `> 🛡️` badge. Never collapse `PC`/`Party` facts.
