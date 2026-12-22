@@ -197,3 +197,18 @@ section Eventi in Svolgimento e Pianificati
 // Finestre temporali, scadenze e occorrenze future (#in_svolgimento / #pianificato)
 endSection
 ```
+
+---
+
+## Centratura nel Plugin Obsidian Markwhen (`timeline.center` / `timeline.ranges`)
+
+Per aprire i file `.mw` direttamente in Obsidian senza che i pulsanti range saltino alla data reale odierna, imposta nell'header YAML:
+
+```yaml
+timeline:
+  center: 0514-06-12
+  ranges:
+    - label: "Anno corrente"
+      start: 0514-01-01
+      end: 0514-12-31
+```

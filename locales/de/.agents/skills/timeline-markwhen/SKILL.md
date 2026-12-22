@@ -138,3 +138,7 @@ Wird der Skill ohne spezifische Argumente oder mit Teilparametern aufgerufen, fr
 - `mw-aktualisieren` — Ergänzt neue Ereignisse/Vorkommnisse oder aktualisiert Status und Tags in bestehenden `.mw`-Dateien
 - `mw-validieren` — Prüft `.mw`-Syntax, Tags, relative Links sowie Synchronisation mit Band 10 und JSON
 - `mw-exportieren` — Exportiert `.mw`-Quellen als abgeleitete Renderings nach `10_zeitlinie/exporte/`
+
+## Direkte Ansicht in Obsidian (Markwhen-Plugin)
+
+Zusätzlich zu `mw-exportieren` lassen sich `.mw`-Dateien unter `10_zeitlinie/markwhen/` direkt in Obsidian über das Community-Plugin **Markwhen** öffnen. Pflege stets `timeline.center` und `timeline.ranges` im YAML-Header mit dem aktuellen Weltdatum, damit die Bereichsschaltflächen des Plugins auf das Weltdatum statt auf das heutige Realdatum zentrieren.

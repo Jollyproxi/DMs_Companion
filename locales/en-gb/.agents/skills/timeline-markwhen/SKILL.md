@@ -138,3 +138,7 @@ If invoked without specific arguments or with partial parameters, ask the DM (us
 - `update-mw` — Add new events/occurrences or update statuses and tags in existing `.mw` files
 - `validate-mw` — Check `.mw` syntax, tags, relative links, and alignment with Tome 10 and JSON
 - `export-mw` — Export `.mw` sources into derived renders inside `10_timeline/exports/`
+
+## Direct Viewing in Obsidian (Markwhen Plugin)
+
+In addition to `export-mw`, `.mw` files under `10_timeline/markwhen/` can be opened directly inside Obsidian using the **Markwhen** community plugin. Always populate `timeline.center` and `timeline.ranges` in the YAML header with the current in-world date so the plugin's range buttons centre the view on the world's date rather than today's real-world date.

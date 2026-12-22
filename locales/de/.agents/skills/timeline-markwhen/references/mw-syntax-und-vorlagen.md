@@ -197,3 +197,18 @@ section Laufende & Geplante Ereignisse
 // Zeitfenster, Fristen und künftige Vorkommnisse (#laufend / #geplant)
 endSection
 ```
+
+---
+
+## Zentrierung im Obsidian-Plugin Markwhen (`timeline.center` / `timeline.ranges`)
+
+Damit `.mw`-Dateien in Obsidian nicht auf das heutige Realdatum springen, setze im YAML-Header:
+
+```yaml
+timeline:
+  center: 0514-06-12
+  ranges:
+    - label: "Aktuelles Jahr"
+      start: 0514-01-01
+      end: 0514-12-31
+```
