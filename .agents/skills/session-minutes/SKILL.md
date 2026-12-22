@@ -86,3 +86,9 @@ Record who heard or spread each version only as documented in the confirmed minu
 When **Obsidian Level 2** is recorded in the root `README.md`:
 - Generate/update YAML frontmatter for the minutes (`type: session`, `tome: "09_chronicles"`, `verified`/`modified` as quoted strings synced with the header `> 🛡️` badge, `campaign`, `session` integer, hierarchical `tags:` without `#` or numeric prefixes).
 - Wrap explicitly DM-only blocks/hooks in `> [!warning]- DM Secret` with a **mandatory blank line** after any `> 🛡️` badge (headings, badges, and `PC`/`Party` facts stay outside).
+
+
+## *Index-First* & Extended Graph Hook
+
+- If `index_tools/vault_index.py` is present, use `neighbors`/`search` for cross-propagation (and NPC moves), and run `build` (or `build --sync-islands` if Extended Graph is active) after edits.
+- On entity `README.md` files under Obsidian + Extended Graph, remember the optional YAML `title:` property.

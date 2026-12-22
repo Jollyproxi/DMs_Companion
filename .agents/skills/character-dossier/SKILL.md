@@ -88,3 +88,9 @@ When **Obsidian Level 2** is recorded in the root `README.md`:
   - **PC**: `type: pc` / `pc_module` / `pc_original`, `tome: "05_characters"`, `pc`, `campaign`.
   - **NPC**: `type: npc`, `tome: "05_characters"`, `status`, `area`, `location`, `faction`, `campaign` (attested canon only, `""` if unknown).
 - Wrap DM-only blocks (`06_hooks_and_dm_secrets.md`, `## Secrets & DM Hooks`) in `> [!warning]- DM Secret` with a **mandatory blank line** after any `> 🛡️` badge. Never collapse `PC`/`Party` facts.
+
+
+## *Index-First* & Extended Graph Hook
+
+- If `index_tools/vault_index.py` is present, use `neighbors`/`search` for cross-propagation (and NPC moves), and run `build` (or `build --sync-islands` if Extended Graph is active) after edits.
+- On entity `README.md` files under Obsidian + Extended Graph, remember the optional YAML `title:` property.

@@ -76,3 +76,9 @@ Verifies that every proper name of a registered entity (PCs, NPCs, factions, hou
 ## Gossip and rumours
 
 Check the index, record uniqueness, reciprocal links and distinct version files and their shared family tag. Check PC modules 05 and 06 and that links resolve to the intended content.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.
+- If `index_tools/` exists, verify that `vault_index.db` is ignored in `.gitignore` and — if `.obsidian/` is active — that `"index_tools/"` is in `userIgnoreFilters` in `.obsidian/app.json`.

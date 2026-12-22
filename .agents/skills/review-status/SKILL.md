@@ -84,3 +84,9 @@ This register tracks the progress of the formal lore audit, logging sections val
 2. **Parse Flags**: Extract `🛡️` badges, `Verified` and `Modified` dates, and `[TO_BE_DEFINED_BY_DM]` markers from each file. When optional YAML frontmatter (Obsidian Level 2) is enabled for the world, also verify consistency between YAML frontmatter (quoted string dates) and the primary header `🛡️` badge: for files without a badge accept `verified: "UNVALIDATED"` and `modified: ""`, for multi-badge files compare against the header badge, and report any mismatch.
 3. **Compute Statistics**: Calculate counts and percentages for each of the ten canonical tomes (reporting the `customs_festivals_and_events/` sub-series separately).
 4. **Write/Update**: Populate or update `REVIEW_STATUS.md` at the workspace root.
+
+
+## Local Index Exclusion & *Index-First* Hook
+
+- Always exclude `index_tools/` and `.venv/` from canon scans and orphan-file checks.
+- If `index_tools/vault_index.py` is present, use `filter --modified-post-audit`, `--unvalidated`, and `--gaps` as a fast pre-filter while still verifying multi-badge `.md` files.

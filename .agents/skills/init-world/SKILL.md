@@ -37,7 +37,10 @@ Before creating files or directories, ask the DM the following questions (using 
 
 9. For new projects, start with `<Reference_area>/<Reference_location>/<NPC_Name>.md` under the NPC root, with an index in the root and at each level used. The area can be a region or another stable grouping defined by the project. Placement follows the documented geographical or narrative connection. Present this as the default and collect any changes to names, levels, categories and handling of unresolved details. Use a flat archive only at the GM’s explicit request. In that case, keep the sheets directly under the NPC root with one archive index. Record the convention in the character volume README.
 10. **`obsidian_support`**: *Would you like to configure this folder as an Obsidian Vault as well?*
-   - Options: *No (standard Markdown only)*, *Yes — Level 1 (Obsidian-Ready: `.obsidian/app.json` with relative Markdown links and AI-folder ignore filters)*, *Yes — Level 1 + 2 (Obsidian-Enhanced: adds YAML frontmatter synced with `🛡️` badges, collapsible DM-secret callouts, and an optional Obsidian dashboard)*.
+    - Options: *No (standard Markdown only)*, *Yes — Level 1 (Obsidian-Ready)*, *Yes — Level 1 + 2 (Obsidian-Enhanced)*, *Yes — Level 1 + 2 + Extended Graph (adds geometric shapes by `type`, `title:` property, Graph View presets, subgraph bookmarks, and island states)*.
+11. **`local_index`**: *Would you like to enable the local SQLite FTS5 + Graph index (`index_tools/vault_index.py`) for instant searches, filters, and graph navigation by AI agents?*
+    - Options: *Yes (Recommended — zero dependencies, Python 3 stdlib only, works with or without Obsidian)* / *No (Markdown and JSON files only)*.
+    - **Combinations**: *Index only* runs `vault-index` → `init-index` (works without YAML); *Obsidian only* skips `index_tools/`; *Both together* adds `"index_tools/"` to `userIgnoreFilters` and `.gitignore` and runs `build --sync-islands`.
 
 ---
 
@@ -81,7 +84,7 @@ Once the DM's answers are received, generate the modular structure using file-wr
 
 Invocable on an **already-populated** repository without re-scaffolding the ten tomes. Follow [obsidian-vault](./references/obsidian-vault.md) in full:
 
-1. **Preliminary interview**: Level (Level 1 only vs Level 1 + 2), retroactive strategy (full, frontmatter only, progressive only), support/generated folders to exclude in `userIgnoreFilters` (visible or hidden with *Hide Folders*), engine for `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview**, or both), `.gitignore` update, and local Markdown/WebApp parser check.
+1. **Preliminary interview**: Level (Level 1 vs Level 1 + 2 vs Level 1 + 2 + **Extended Graph**), **subgraph bookmarks** (`.obsidian/bookmarks.json`), **optional co-activation of `vault-index`**, retroactive strategy (full, frontmatter only, progressive only), support/generated folders to exclude in `userIgnoreFilters` (visible or hidden with *Hide Folders*), engine for `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview**, or both), `.gitignore` update, and local Markdown/WebApp parser check.
 2. **Safe configuration**: handle `.obsidian/app.json` (create, populate if `{}`, or non-destructively merge if customised) and propose the `.gitignore` pattern (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
 3. **Non-destructive migration** (if retroactive): apply the YAML standard (quoted dates, base + attested entity fields, hierarchical `tags:` without `#` or numeric prefixes) and `> [!warning]- DM Secret` callouts (blank line after any `> 🛡️` badge), **without advancing `Modified`** when lore does not change.
 4. **Automatic final verification**: validate YAML, 1:1 sync with primary header `🛡️` badges, `0` `[[wikilinks]]`, `0` newly broken links, intact `campaign-knowledge` labels, and clean badge/callout separation.
