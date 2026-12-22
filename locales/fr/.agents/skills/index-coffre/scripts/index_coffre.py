@@ -1117,6 +1117,7 @@ def layout_islands(
     adj: dict[str, set[str]],
     global_deg: dict[str, int],
     node_spacing: float = 78.0,
+    island_spacings: dict[str, float] | None = None,
 ) -> dict[str, dict[str, float]]:
     """Algoritmo deterministico anti-sovrapposizione a spirale aurea + hub clearance."""
     pin_nodes: dict[str, dict[str, float]] = {}
@@ -1125,6 +1126,7 @@ def layout_islands(
     for island_id, nodes in islands.items():
         if not nodes:
             continue
+        spacing = float((island_spacings or {}).get(island_id, node_spacing))
         node_set = set(nodes)
         cx, cy = centers.get(island_id, (0.0, 0.0))
 
@@ -1140,11 +1142,11 @@ def layout_islands(
         # Disposizione iniziale a spirale aurea
         pos: dict[str, list[float]] = {}
         for i, n in enumerate(ordered):
-            r = node_spacing * 0.65 * math.sqrt(i + 0.5)
+            r = spacing * 0.65 * math.sqrt(i + 0.5)
             theta = i * golden_angle
             pos[n] = [cx + r * math.cos(theta), cy + r * math.sin(theta)]
 
-        max_radius = max(140.0, node_spacing * math.sqrt(len(ordered)) * 1.15)
+        max_radius = max(140.0, spacing * math.sqrt(len(ordered)) * 1.15)
 
         # 20 iterazioni di lieve attrazione verso adiacenti della stessa isola
         for _ in range(20):
@@ -1165,7 +1167,7 @@ def layout_islands(
 
         # 60 iterazioni di repulsione anti-sovrapposizione con hub clearance
         radii = {
-            n: node_spacing * 0.48 + min(85.0, 2.4 * global_deg.get(n, 0))
+            n: spacing * 0.48 + min(85.0, 2.4 * global_deg.get(n, 0))
             for n in ordered
         }
         for _ in range(60):
@@ -1274,19 +1276,23 @@ def build_state_obj(
     density: str,
     search: str,
     color_groups: list[dict[str, Any]] | None = None,
+    engine_overrides: dict[str, Any] | None = None,
+    collapsed_legend_rows: list[str] | None = None,
 ) -> dict[str, Any]:
     g_opts = density_graph_options(base_graph_opts, density, search)
     if color_groups is not None:
         g_opts["colorGroups"] = color_groups
-    return {
+    if engine_overrides:
+        g_opts.update(engine_overrides)
+    state: dict[str, Any] = {
         "id": state_id,
         "name": name,
         "pinNodes": pin_nodes,
-        "graphOptions": g_opts,
-        "engineOptions": {
-            "graphOptions": g_opts,
-        },
+        "engineOptions": g_opts,
     }
+    if collapsed_legend_rows is not None:
+        state["collapsedLegendRows"] = list(collapsed_legend_rows)
+    return state
 
 
 def sync_islands(
@@ -1323,6 +1329,7 @@ def sync_islands(
 
     graph_json = json.loads(graph_path.read_text(encoding="utf-8"))
     eg_data = json.loads(eg_path.read_text(encoding="utf-8"))
+    default_collapsed = eg_data.get("collapsedLegendRows") if isinstance(eg_data.get("collapsedLegendRows"), list) else None
     base_colors = graph_json.get("colorGroups", [])
     color_by_tag: dict[str, dict[str, Any]] = {}
     for cg in base_colors:
@@ -1591,7 +1598,8 @@ def sync_islands(
     # Applica override/aggiunte custom da isole_custom.json
     custom_states = config.get("states", [])
     if isinstance(custom_states, list):
-        by_id = {st["id"]: (ord_num, st) for ord_num, st in states_with_order}
+        replace_defaults = bool(config.get("replace_default_states", False))
+        by_id = {} if (replace_defaults and custom_states) else {st["id"]: (ord_num, st) for ord_num, st in states_with_order}
         for idx, cst in enumerate(custom_states):
             if not isinstance(cst, dict) or not cst.get("id"):
                 continue
@@ -1601,8 +1609,11 @@ def sync_islands(
             cdensity = str(cst.get("density", "medium"))
             cspacing = float(cst.get("node_spacing", 78.0))
             corder = int(cst.get("order", 5 + idx))
+            c_engine_overrides = cst.get("engineOptions") if isinstance(cst.get("engineOptions"), dict) else None
+            c_collapsed = cst.get("collapsedLegendRows") if isinstance(cst.get("collapsedLegendRows"), list) else default_collapsed
             islands_map: dict[str, list[str]] = defaultdict(list)
             centers_map: dict[str, tuple[float, float]] = {}
+            spacings_map: dict[str, float] = {}
             c_colors: list[dict[str, Any]] = []
             assigned_custom: set[str] = set()
             for isl in cst.get("islands", []):
@@ -1612,9 +1623,11 @@ def sync_islands(
                 ctr = isl.get("center", [0, 0])
                 if isinstance(ctr, list) and len(ctr) == 2:
                     centers_map[iid] = (float(ctr[0]), float(ctr[1]))
+                if isl.get("node_spacing") is not None:
+                    spacings_map[iid] = float(isl["node_spacing"])
                 rules = isl.get("rules", {}) if isinstance(isl.get("rules"), dict) else {}
                 r_tipi = {str(x).lower() for x in rules.get("type", [])}
-                r_areas = {str(x).lower() for x in rules.get("area", [])}
+                r_areas = {str(x).lower() for x in (rules.get("zone") or rules.get("area") or [])}
                 r_tags = {normalize_tag(x) for x in rules.get("tag", [])}
                 r_paths = [str(x) for x in rules.get("path_contains", [])]
                 r_tomi = {str(x) for x in rules.get("tomo", [])}
@@ -1637,11 +1650,29 @@ def sync_islands(
                         islands_map[iid].append(p)
                         assigned_custom.add(p)
                 if isl.get("color"):
-                    for tg in r_tags:
-                        c_colors.append(
-                            {"query": f"tag:#{tg}", "color": {"a": 1, "rgb": hex_to_rgb(str(isl["color"]))}}
-                        )
-            pins = layout_islands(islands_map, centers_map, adj, global_deg, node_spacing=cspacing)
+                    color_obj = {"a": 1, "rgb": hex_to_rgb(str(isl["color"]))}
+                    if isl.get("color_query"):
+                        c_colors.append({"query": str(isl["color_query"]), "color": color_obj})
+                    elif r_tags:
+                        for tg in sorted(r_tags):
+                            c_colors.append({"query": f"tag:#{tg}", "color": color_obj})
+                    elif r_paths:
+                        q = " OR ".join(f'path:"{rp}"' for rp in r_paths)
+                        c_colors.append({"query": q, "color": color_obj})
+                    elif r_tipi:
+                        q = " OR ".join(f"tag:#type/{rt}" for rt in sorted(r_tipi))
+                        c_colors.append({"query": q, "color": color_obj})
+                    elif r_areas:
+                        q = " OR ".join(f'[zone:"{ra}"]' for ra in sorted(r_areas))
+                        c_colors.append({"query": q, "color": color_obj})
+            pins = layout_islands(
+                islands_map,
+                centers_map,
+                adj,
+                global_deg,
+                node_spacing=cspacing,
+                island_spacings=spacings_map,
+            )
             by_id[cid] = (
                 corder,
                 build_state_obj(
@@ -1652,6 +1683,8 @@ def sync_islands(
                     cdensity,
                     csearch,
                     color_groups=c_colors or None,
+                    engine_overrides=c_engine_overrides,
+                    collapsed_legend_rows=c_collapsed,
                 ),
             )
         states_with_order = list(by_id.values())

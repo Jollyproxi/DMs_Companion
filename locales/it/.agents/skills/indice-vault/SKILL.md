@@ -21,7 +21,7 @@ Questa skill gestisce lo strumento opzionale **`strumenti_indice/indice_vault.py
 ### 1.1 `inizializza-indice`
 Installa `strumenti_indice/` sia su **mondi nuovi** (richiamato da `init-mondo`) sia **retroattivamente su mondi già esistenti** (funziona anche senza Obsidian e senza frontmatter YAML):
 
-1. Copia il template [`scripts/indice_vault.py`](./scripts/indice_vault.py) in `<mondo>/strumenti_indice/indice_vault.py`.
+1. Copia il template [`scripts/indice_vault.py`](./scripts/indice_vault.py) in `<mondo>/strumenti_indice/indice_vault.py` (**solo se non esiste già**; se il mondo possiede già uno script personalizzato con stati o esclusioni su misura, **non sovrascriverlo alla cieca**: confrontalo prima o migra esclusioni e stati in `strumenti_indice/isole_custom.json`).
 2. Copia il template [`references/readme-strumenti-indice.md`](./references/readme-strumenti-indice.md) in `<mondo>/strumenti_indice/README.md`.
 3. Proponi e, **solo previa conferma del Master**, aggiorna in modo **non distruttivo** `.gitignore` aggiungendo il blocco per la cache locale:
    ```gitignore
