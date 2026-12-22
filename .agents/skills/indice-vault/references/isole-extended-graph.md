@@ -23,7 +23,7 @@ Lo script genera automaticamente solo gli stati per cui esistono nodi o tag pert
 | `focus-campagna-attiva` | Focus — Campagna Attiva | Nodi della campagna principale (PG, PNG, luoghi, sessioni) | Pinnata (media) |
 | `arcipelago-lore-istituzioni` | Arcipelago — Lore, Diritto & Istituzioni | Cosmologia, geografia, società, diritto, fazioni, calendario/cronologia | Pinnata (densa) |
 | `focus-segreti-dm` | Focus — Solo Segreti DM | Nodi con tag `conoscenza/solo-master` o sezioni segrete | Pinnata (focus) |
-| `globale-compatto` | Globale Compatto — Fisica Libera | `pinNodes: {}`, query compatta e fisica libera di `.obsidian/graph.json` | Libera |
+| `default-vault` | Default Vault — Fisica Libera | Stato di sistema protetto del plugin (`pinNodes: {}`, query compatta e fisica libera di `.obsidian/graph.json`) | Libera |
 
 ---
 
@@ -65,15 +65,18 @@ Se un mondo desidera stati speciali (mappe verticali, hub cittadini, arcipelaghi
 
 ### Campi supportati
 - `startingStateID`: ID dello stato iniziale da aprire in Extended Graph.
-- `replace_default_states`: se `true` (e `states[]` non è vuoto), sostituisce interamente i 10 stati standard con gli stati custom.
+- `replace_default_states`: se `true` (e `states[]` non è vuoto), sostituisce i 9 stati pinnati standard mantenendo sempre lo stato di sistema protetto `id: "default-vault"` (a meno che non sia già definito tra gli stati custom).
 - `exclude_dirs`: cartelle extra da escludere in aggiunta a quelle tecniche di default (es. app locali, cartelle audio/media o build).
 - `area_keys`: ordine personalizzato delle chiavi YAML da mappare nella colonna `area`.
-- `states[]`: elenco di stati custom che sovrascrivono per `id` uno stato standard o ne aggiungono uno nuovo (tutti gli stati scrivono `engineOptions` piatto, compatibile con `extended-graph/main.js`, senza chiave `graphOptions` nidificata).
+- `collapsedLegendRows`: elenco opzionale di righe legenda collassate di default (se omesso, viene rilevato dal primo stato esistente in `data.json` oppure dalle chiavi attive di `additionalProperties`).
+- `states[]`: elenco di stati custom che sovrascrivono per `id` uno stato standard o ne aggiungono uno nuovo. Ogni stato esporta sempre `id`, `name`, `pinNodes`, `toggleTypes: {}`, `logicTypes: {}`, `collapsedLegendRows`, `enableLayers: false`, `currentLayerLevel: 0` e un `engineOptions` piatto filtrato sulla whitelist esatta di **18 chiavi** valide di `extended-graph/main.js` (`colorGroups`, `search`, `hideUnresolved`, `showAttachments`, `showOrphans`, `showTags`, `localBacklinks`, `localForelinks`, `localInterlinks`, `localJumps`, `lineSizeMultiplier`, `nodeSizeMultiplier`, `showArrow`, `textFadeMultiplier`, `centerStrength`, `linkDistance`, `linkStrength`, `repelStrength`).
   - `density`: `"dense"`, `"medium"`, `"focus"` oppure `"free"`.
-  - `engineOptions`: dizionario opzionale di chiavi piatte unite sopra quelle calcolate da `density` (es. `nodeSizeMultiplier`, `linkDistance`, `colorGroups`).
+  - `include_types` / `exclude_types`: filtrano il pool dei nodi dello stato prima dello smistamento tra isole.
+  - `engineOptions`: dizionario opzionale di chiavi piatte (filtrate sulla whitelist delle 18 chiavi) unite sopra quelle calcolate da `density`.
   - `collapsedLegendRows`: elenco opzionale di righe legenda collassate per quello stato.
-  - `islands[].node_spacing`: spaziatura specifica della singola isola (es. `260`–`420`), con fallback a `state.node_spacing`.
-  - `islands[].color_query`: query colore esplicita per `colorGroups` (se omessa, viene derivata da `tag`, `path_contains`, `tipo` o `area`).
+  - `islands[].node_spacing`: spaziatura specifica della singola isola (es. `250`–`420`), con fallback a `state.node_spacing`.
+  - `islands[].fallback`: se `true`, raccoglie tutti i nodi rimanenti del pool dello stato dopo le isole con regole esplicite.
+  - `islands[].color_query`: query colore esplicita per `colorGroups` (se omessa, viene derivata da `tag`, `path_contains`, `tipo`, `area` oppure da `path:"..."` sui nodi assegnati).
   - `islands[].rules`: criteri opzionali in OR tra loro (`tag`, `tipo`, `area`, `path_contains`, `tomo`).
-  - `center`: coordinate `[x, y]` del baricentro dell'isola.
+  - `center`: coordinate `[x, y]` del baricentro dell'isola (hub centrale ancorato).
   - `order`: priorità numerica di ordinamento (valori più bassi compaiono prima).
