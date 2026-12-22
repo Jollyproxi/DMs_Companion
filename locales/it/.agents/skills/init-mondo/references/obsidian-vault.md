@@ -49,6 +49,12 @@ Prima di creare o modificare file su un archivio già popolato, esegui una breve
 .obsidian/*
 !.obsidian/app.json
 !.obsidian/graph.json
+
+# Indice locale SQLite FTS5 opzionale (cache pura ricostruibile) e venv Python opzionale
+strumenti_indice/*.db
+strumenti_indice/*.db.tmp
+strumenti_indice/__pycache__/
+.venv/
 ```
 
 ### Checklist di Verifica Finale Automatica
@@ -80,6 +86,8 @@ Quando il Master attiva il **Livello 1 + 2**, registra la scelta nel `README.md`
 - **Campi base obbligatori su tutti i file canonici**: `tipo`, `tomo` (`"radice"` oppure il nome della cartella del tomo, es. `"05_personaggi"`), `verificato`, `modificato`, `tags`.
 - **Vocabolario controllato per `tipo`** (strettamente basato sui dieci tomi standard):
   `indice`, `bibbia`, `dashboard`, `cosmologia`, `geografia`, `regione`, `societa`, `diceria`, `usanza`, `festival`, `evento`, `legge`, `pg`, `pg_modulo`, `pg_originale`, `png`, `luogo`, `fazione`, `oggetto`, `campagna`, `sessione`, `calendario`, `cronologia`.
+- **Campi opzionali consigliati**:
+  - `titolo: "<Nome entità>"` sui file `README.md` che rappresentano entità canoniche (città, quartieri-cartella, nodi geografici in `06_luoghi/`, ecc.), in parallelo a `pg:` nei `README.md` dei dossier PG. Abbinata a `usePropertiesForName: ["titolo", "pg"]` in **Extended Graph**, evita nodi etichettati genericamente `"README"`.
 - **Campi specifici per entità** (popolati **esclusivamente** da dati canonici attestati nel testo; `""` se ignoto o `[DA_DEFINIRE_MASTER]`):
   - `png`: `stato`, `area`, `luogo`, `fazione`, `campagna`
   - `pg` / `pg_modulo` / `pg_originale`: `pg`, `campagna`
@@ -306,14 +314,35 @@ views:
 | :--- | :--- | :--- |
 | **Obsidian Bases** | Core (nativo) | Alternativa zero-plugin a Dataview; modifica inline delle proprietà. |
 | **Dataview** | Community | Ottimo in consultazione; attiva *Enable JavaScript Queries* solo per il conteggio `dataviewjs`. |
-| **Hide Folders** | Community | Nasconde cartelle dal File Explorer (distinto da `userIgnoreFilters` di `app.json`, che esclude solo da Ricerca/Grafo). |
+| **Extended Graph** | Community | Forme geometriche per `tipo`, nomi leggibili (`titolo`/`pg`), filtri proprietà in legenda e stati ad isole pinnati (`pinNodes`) sincronizzabili con `indice_vault.py sync-islands`. |
+| **Hide Folders** | Community | Nasconde cartelle dal File Explorer (distinto da `userIgnoreFilters` di `app.json`, che esclude solo da Ricerca/Grafo). Includi `strumenti_indice` se vuoi nasconderla anche dalla barra laterale. |
 | **Folder Notes** | Community | *Inside folder*, template `README` (casing rigoroso `README.md`), *Sync folder name: OFF*, *Auto-create: OFF*, *Hide folder note: ON*. Nota: *Use wikilinks* riguarda solo i blocchi `folder-overview`. |
-| **Omnisearch** | Community | Ricerca istantanea su tutto il Vault. |
+| **Omnisearch** | Community | Ricerca istantanea su tutto il Vault; consiglia `ignoreDiacritics: true` (utile per nomi con accenti/diacritici) e `excerptSkipFrontmatter: true`. |
 | **Hover Editor** | Community | Anteprima ed editing rapido sui link senza perdere la scheda corrente. |
 | **Markwhen** | Community | Visualizzazione diretta dei sorgenti `.mw` di `10_timeline/markwhen/`. |
-| **Iconize** | Community | Icone Lucide native (`Li...`) per distinguere visivamente i 10 tomi. |
+| **Iconize** | Community | Icone Lucide native (`Li...`) uniformi sui 10 tomi e sui file master radice (`README.md`, `DASHBOARD_OBSIDIAN.md`, `BIBBIA DELL'AMBIENTAZIONE.md`, `STATO_REVISIONE.md`). |
 | **Style Settings** (+ *ITS Theme*) | Community | Tema TTRPG leggibile al tavolo; personalizzabile senza alterare i file `.md`. |
 | **Excalidraw** | Community | Mappe e schemi in una cartella dedicata fuori dalla radice (da escludere dai controlli file orfani). |
 | **Obsidian Git** | Community | Imposta **auto-commit e auto-push su OFF** quando usi agenti AI sul medesimo workspace per evitare conflitti. |
+
+### 6.1 Graph View Nativo (`.obsidian/graph.json`) e Segnalibri (`.obsidian/bookmarks.json`)
+- **Query compatta di default** (esclude rumore strutturale):
+  `-tag:#tipo/indice -tag:#tipo/dashboard -tag:#tipo/bibbia -tag:#tipo/pg-originale -tag:#tipo/pg-modulo -tag:#tipo/campagna`
+- **Pulizia**: `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`.
+- **Pesi, forze e misure collaudate (fisica libera)**: `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`.
+- **Segnalibri sottografici**: le query pronte (vedi `REGISTRO_TAG.md`) possono essere salvate in `.obsidian/bookmarks.json` con merge non distruttivo.
+
+### 6.2 Configurazione Consigliata di **Extended Graph** (`extended-graph`)
+- **Attivazione pulita ("zero archi arcobaleno")**:
+  - `enableFeatures.graph`: `auto-enabled: true`, `shapes: true`, `focus: true`, `names: true`, `properties: true`, `folders: true`; **`tags: false`**, **`links: false`**, **`linksSameColorAsNode: false`**, **`arrows: false`**, **`imagesFromProperty: false`**, **`imagesFromEmbeds: false`**.
+  - `enableFeatures.localgraph`: analogo con `folders: false`.
+- **Filtri laterali a proprietà puliti**: `additionalProperties`: `tipo`, `<area/macroarea>`, `tomo`, `stato` (`graph: true`, `localgraph: true`). In `interactiveSettings`: **`showOnGraph: false`**, `enableByDefault: true`, `collapsedLegendRows: ["tipo", "<area>", "tomo", "stato"]`.
+- **Forme geometriche (`shapeQueries` su `tipo`)**: `star5` (`pg`), `diamond` (`png`), `square` (`luogo|regione|<macroarea>`), `hexagon` (`fazione`), `triangle` (`oggetto`), `pentagon` (`sessione`), `octagon` (`legge|mandato`), `circle` (fallback).
+- **Nomi leggibili & focus**: `usePropertiesForName: ["titolo", "pg"]`, `showOnlyFileName: true`, `noExtension: true`, `addBackgroundToName: true`, `showNamesWhenNeighborHighlighted: true`, `focusScaleFactor: 1.8`, `zoomFactor: 2`, `highlightOpenNodes: true`, `showPinIcon: false`, `maxNodes: max(500, N*2)`.
+- **Fisica per Stati ad Isole pinnati (`pinNodes`)**: `centerStrength: 0.0`, `repelStrength: 2`, `linkStrength: 0.05`, `linkDistance: 250`.
+  - Viste dense/arcipelaghi: `nodeSizeMultiplier: 1.6`, `lineSizeMultiplier: 0.60–0.65`, `textFadeMultiplier: -0.3`, `showOrphans: false`.
+  - Viste medie (PG, trame, campagna): `nodeSizeMultiplier: 1.7–1.8`, `lineSizeMultiplier: 0.75–0.80`, `textFadeMultiplier: -0.6` a `-0.8`.
+  - Viste focus ridotte (Fazioni, Geopolitica, Segreti DM): `nodeSizeMultiplier: 1.9–2.0`, `lineSizeMultiplier: 0.80–0.90`, `textFadeMultiplier: -1.5` a `-2.0`, `showOrphans: true`.
+- **Layout deterministico e stati data-driven**: con `strumenti_indice/indice_vault.py sync-islands` (skill `indice-vault`), le isole usano spirale aurea, attrazione leggera (20 iter.) e repulsione anti-sovrapposizione con hub clearance proporzionale al grado (60 iter.), più override opzionale via `strumenti_indice/isole_custom.json`.
 
 > **Nota per WebApp / parser Markdown locali**: se il repository alimenta anche un sito statico o un parser locale, ricorda di rimuovere il blocco frontmatter YAML (`--- ... ---`) prima del rendering Markdown → HTML.

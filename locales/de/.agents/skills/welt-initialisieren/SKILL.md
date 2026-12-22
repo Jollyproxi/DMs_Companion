@@ -37,7 +37,10 @@ Stelle dem SL vor dem Anlegen von Dateien oder Ordnern folgende Fragen (mit dem 
 
 9. Verwende für neue Projekte standardmäßig `<Bezugsgebiet>/<Bezugsort>/<NSC_Name>.md` unter dem NSC-Stammordner, mit einem Index im Stammordner und auf jeder genutzten Ebene. Das Gebiet kann eine Region oder eine andere dauerhafte, vom Projekt definierte Gruppierung sein. Die Ablage folgt der belegten geografischen oder erzählerischen Bindung. Stelle die Standardstruktur vor und erfasse gewünschte Anpassungen an Namen, Ebenen, Kategorien und am Umgang mit ungeklärten Angaben. Verwende eine flache Ablage nur auf ausdrücklichen Wunsch der SL. Lege dann die Bögen direkt im NSC-Stammordner mit einem einzigen Archivindex ab. Halte die Konvention im README des Charakterbands fest.
 10. **`obsidian_unterstuetzung`**: *Möchtest du diesen Ordner auch als Obsidian-Vault einrichten?*
-   - Optionen: *Nein (nur Standard-Markdown)*, *Ja — Stufe 1 (Obsidian-Ready: `.obsidian/app.json` mit relativen Markdown-Links und Ausschlussfiltern für KI-Ordner)*, *Ja — Stufe 1 + 2 (Obsidian-Enhanced: ergänzt mit `🛡️`-Badges synchronisiertes YAML-Frontmatter, einklappbare SL-Geheimnis-Callouts und ein optionales Obsidian-Dashboard)*.
+    - Optionen: *Nein (nur Standard-Markdown)*, *Ja — Stufe 1 (Obsidian-Ready)*, *Ja — Stufe 1 + 2 (Obsidian-Enhanced)*, *Ja — Stufe 1 + 2 + Extended Graph (geometrische Formen nach `typ`, `titel:`-Eigenschaft, Graph-View-Presets, Untergraph-Lesezeichen und Inselzustände)*.
+11. **`lokaler_index`**: *Möchtest du den lokalen SQLite-FTS5- + Graph-Index (`index_werkzeuge/vault_index.py`) für sofortige Suche, Filter und Graph-Navigation durch KI-Agenten aktivieren?*
+    - Optionen: *Ja (Empfohlen — null Abhängigkeiten, nur Python 3, mit oder ohne Obsidian)* / *Nein*.
+    - **Kombinationen**: *Nur Index* (`vault-index` → `index-initialisieren`); *Nur Obsidian*; *Beides zusammen* (ergänzt `"index_werkzeuge/"` in `userIgnoreFilters` und `.gitignore` und führt `build --sync-islands` aus).
 
 ---
 
@@ -81,7 +84,7 @@ Erzeuge nach Erhalt der Antworten des SL die modulare Struktur mithilfe der Schr
 
 Auf einem **bereits gefüllten** Repository aufrufbar, ohne die zehn Bände neu anzulegen. Folge vollständig [obsidian-vault](./references/obsidian-vault.md):
 
-1. **Vorab-Interview**: Stufe (nur Stufe 1 vs. Stufe 1 + 2), rückwirkende Strategie (vollständig, nur Frontmatter, nur fortlaufend), auszuschließende Hilfs-/Generierungsordner in `userIgnoreFilters` (sichtbar oder per *Hide Folders* ausgeblendet), Engine für `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview** oder beide), `.gitignore`-Update und Prüfung lokaler Markdown-/WebApp-Parser.
+1. **Vorab-Interview**: Stufe (Stufe 1 vs. Stufe 1 + 2 vs. Stufe 1 + 2 + **Extended Graph**), **Untergraph-Lesezeichen** (`.obsidian/bookmarks.json`), **optionale Mitaktivierung von `vault-index`**, rückwirkende Strategie (vollständig, nur Frontmatter, nur fortlaufend), auszuschließende Hilfs-/Generierungsordner in `userIgnoreFilters` (sichtbar oder per *Hide Folders* ausgeblendet), Engine für `OBSIDIAN_DASHBOARD.md` (**Bases**, **Dataview** oder beide), `.gitignore`-Update und Prüfung lokaler Markdown-/WebApp-Parser.
 2. **Sichere Konfiguration**: `.obsidian/app.json` behandeln (anlegen, bei `{}` befüllen oder bei vorhandenen Schlüsseln nicht-destruktiv ergänzen) und das `.gitignore`-Muster vorschlagen (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
 3. **Nicht-destruktive Migration** (falls rückwirkend): YAML-Standard (quotierte Daten, Basis- + belegte Entitätsfelder, hierarchische `tags:` ohne `#` oder Zahlenpräfixe) und `> [!warning]- SL-Geheimnis`-Callouts (Leerzeile nach jedem `> 🛡️`-Badge) anwenden, **ohne `Geändert` hochzusetzen**, wenn sich keine Lore ändert.
 4. **Automatische Abschlussprüfung**: YAML-Syntax, 1:1-Sync mit Kopf-`🛡️`-Badges, `0` `[[Wikilinks]]`, `0` neue defekte Links, intakte `kampagnenwissen`-Markierungen und saubere Trennung von Badge und Callout prüfen.

@@ -126,6 +126,13 @@ Example: `#E74C3C` → `R = 231 (0xE7)`, `G = 76 (0x4C)`, `B = 60 (0x3C)` → `(
 
 > **Important**: if `.obsidian/graph.json` already contains other keys (`collapse-filter`, `search`, `showTags`, `showOrphans`, `nodeSizeMultiplier`, `repelStrength`, etc.), **preserve every one of them** and modify only `colorGroups` after GM confirmation.
 
+### Recommended Native Graph View Presets (Free Physics)
+- **`search`**: `-tag:#type/index -tag:#type/dashboard -tag:#type/bible -tag:#type/pc-original -tag:#type/pc-module -tag:#type/campaign`
+- **Cleanup**: `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`
+- **Weights & forces**: `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`
+- **Subgraph bookmarks (`.obsidian/bookmarks.json`)**: ready-made queries (compact global, PC constellation, active plots, factions & areas, factions only, GM secrets only) can be saved via non-destructive merge.
+- **Extended Graph hook**: if both Extended Graph and `index_tools/vault_index.py` are present, propose running `python index_tools/vault_index.py sync-islands` after updating `colorGroups`.
+
 ---
 
 ## 3. Default High-Contrast Palette

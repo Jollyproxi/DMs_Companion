@@ -54,6 +54,21 @@ Nel Graph View di Obsidian vince la **prima regola** di `colorGroups` che corris
 1. **Tag pilastro e custom** (`png/...`, `pg/...`, `trama/...`, `arco/...`, `fazione/...`, `luogo/...`).
 2. **Tag di stato/campagna** (se colorati esplicitamente).
 3. **Tag strutturali generici** (`tipo/...`).
+
+---
+
+## 5. Sottografici Obsidian (Query Pronte per Graph View & Segnalibri)
+
+Copia queste query nella barra di ricerca del Graph View oppure salvale come segnalibri di ricerca in `.obsidian/bookmarks.json` (merge non distruttivo):
+
+| Vista | Query Graph View |
+| :--- | :--- |
+| **Globale compatto** | `-tag:#tipo/indice -tag:#tipo/dashboard -tag:#tipo/bibbia -tag:#tipo/pg-originale -tag:#tipo/pg-modulo -tag:#tipo/campagna` |
+| **Costellazione PG** | `tag:#tipo/pg OR tag:#tipo/sessione OR tag:#tipo/png` |
+| **Trame attive** | `tag:#trama/` |
+| **Fazioni e Macro-aree** | `tag:#tipo/fazione OR tag:#tipo/regione OR tag:#tipo/geografia` |
+| **Solo Fazioni** | `tag:#tipo/fazione` |
+| **Solo Segreti DM** | `tag:#conoscenza/solo-master` |
 ```
 
 ---
@@ -125,6 +140,13 @@ Esempio: `#E74C3C` → `R = 231 (0xE7)`, `G = 76 (0x4C)`, `B = 60 (0x3C)` → `(
 ```
 
 > **Importante**: se `.obsidian/graph.json` contiene già altre chiavi (`collapse-filter`, `search`, `showTags`, `showOrphans`, `nodeSizeMultiplier`, `repelStrength`, ecc.), **preservale tutte** e modifica soltanto `colorGroups` dopo conferma del Master.
+
+### Preset Consigliati Graph View Nativo (Fisica Libera)
+Se il Master desidera anche un preset pulito per `.obsidian/graph.json` (da proporre senza sovrascrivere preferenze esistenti):
+- **`search`**: `-tag:#tipo/indice -tag:#tipo/dashboard -tag:#tipo/bibbia -tag:#tipo/pg-originale -tag:#tipo/pg-modulo -tag:#tipo/campagna`
+- **Pulizia**: `showTags: false`, `showAttachments: false`, `showOrphans: false`, `hideUnresolved: false`, `showArrow: false`
+- **Pesi e forze**: `nodeSizeMultiplier: 1.6–2.0`, `lineSizeMultiplier: 0.7`, `textFadeMultiplier: 0`, `centerStrength: 0.08`, `repelStrength: 18`, `linkStrength: 0.35`, `linkDistance: 130–150`
+- **Raccordo Extended Graph**: se nel workspace sono attivi sia Extended Graph sia `strumenti_indice/indice_vault.py`, dopo aver aggiornato `colorGroups` proponi al Master di rilanciare `python strumenti_indice/indice_vault.py sync-islands` per riallineare `backupGraphOptions` e gli stati basati sui colori globali.
 
 ---
 
