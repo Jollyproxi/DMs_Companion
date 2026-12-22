@@ -76,6 +76,7 @@ Ogni procedura operativa è definita nelle skill modulari dentro `.agents/skills
 12. **`collega-nomi-propri`**: Scansione, verifica e conversione dei nomi propri in collegamenti Markdown ai file canonici delle entità (regola dei nomi-propri-collegati).
 13. **`glossario-trascrizione`**: Estrazione dal repository di un elenco compatto di sola grafia dei nomi propri già noti (senza spoiler né fatti) per trascrizioni NotebookLM/LLM.
 14. **`conoscenze-campagna`** — Verificare, consultare e aggiornare chi conosce un fatto nella fiction.
+15. **`gestisci-tag`** — Gestire i tag gerarchici YAML (`tags:`), il registro canonico `REGISTRO_TAG.md` e i gruppi colore (`colorGroups`) del Graph View in `.obsidian/graph.json`.
 
 ---
 
@@ -152,10 +153,14 @@ Gestisci le voci del tomo 03 separatamente dai fatti, anche durante consultazion
 ## Compatibilità Obsidian (Opzionale)
 
 - Mantieni sempre i link Markdown relativi standard (`[Nome](percorso/relativo/file.md)`); non introdurre `[[wikilink]]`.
-- Escludi `.obsidian/` dalle scansioni del canone e dai controlli sui file orfani.
-- Se il mondo adotta il frontmatter YAML opzionale (Livello 2, registrato nel `README.md` radice), mantieni le date `verificato` e `modificato` sincronizzate con il badge `> 🛡️` a ogni creazione, modifica o audit.
-- Se il mondo usa callout per i segreti DM (Livello 2), usa blocchi collassabili (`> [!warning]- Segreto DM`) preservando le etichette di `conoscenze-campagna`.
-- Per `10_timeline/`, su richiesta collega o incorpora gli export HTML generati in `esportazioni/`.
+- Usa il casing rigoroso `README.md` (tutto maiuscolo) per compatibilità con *Folder Notes* e filesystem case-sensitive.
+- Escludi `.obsidian/`, `*.canvas` e cartelle dedicate di supporto/Excalidraw dalle scansioni del canone e dai controlli sui file orfani.
+- Per «obsidianizzare» un archivio già esistente senza ricreare i dieci tomi, usa il sotto-flusso dedicato in `init-mondo` (`references/obsidian-vault.md`).
+- Se il mondo adotta il frontmatter YAML opzionale (Livello 2, registrato nel `README.md` radice), usa date sempre come stringhe YAML quotate (`verificato: \"AAAA-MM-GG\"` / `\"NON_CONVALIDATO\"`, `modificato: \"AAAA-MM-GG\"` / `\"\"`), schema uniforme (`tipo`, `tomo`, `verificato`, `modificato`, `tags` più i soli campi entità attestati), allineamento al badge primario di testata e **nessun avanzamento di `Modificato`** nelle migrazioni puramente strutturali.
+- Se il mondo usa callout per i segreti DM (Livello 2), usa blocchi collassabili (`> [!warning]- Segreto DM`) con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️` (titoli e badge restano esterni), senza aggiungere in automatico `Solo Master` a sezioni incerte né collassare fatti con etichetta `PG`/`Party` di `conoscenze-campagna`.
+- Per `10_timeline/`, su richiesta collega o incorpora gli export HTML generati in `esportazioni/` (oppure apri i `.mw` col plugin Obsidian **Markwhen**).
+- Gestisci i tag gerarchici solo nel frontmatter YAML (`tags:`, senza `#` né prefissi numerici delle cartelle), il registro canonico `REGISTRO_TAG.md` e i gruppi colore (`colorGroups`) di `.obsidian/graph.json` tramite `gestisci-tag` (tag pilastro solo per entità/temi chiave approvati dal Master, sempre ordinati sopra i tag strutturali generici).
+- **TOS per AI in Obsidian**: non consigliare mai di collegare token OAuth di abbonamenti consumer (es. Claude Pro/Max, Google Antigravity) dentro plugin di terze parti; raccomanda gli strumenti ufficiali sul workspace oppure modelli locali / API key ufficiali.
 
 ## Specifiche del client
 

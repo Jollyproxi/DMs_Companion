@@ -90,6 +90,7 @@ Chaque procédure opérationnelle est décrite dans les compétences modulaires 
 12. **`lier-noms-propres`** : Analyse, vérification et conversion des noms propres en liens Markdown vers les fichiers canoniques des entités (règle des noms propres liés).
 13. **`glossaire-transcription`** : Extraction d'une liste compacte d'orthographe seule des noms propres déjà connus (sans faits ni divulgâchage) pour les transcriptions NotebookLM/LLM.
 14. **`connaissances-campagne`** — Consulter, vérifier et actualiser qui connaît un fait dans la fiction.
+15. **`gerer-tags`** — Gérer les tags hiérarchiques YAML (`tags:`), le registre canonique `REGISTRE_TAGS.md` et les groupes de couleurs (`colorGroups`) du Graph View dans `.obsidian/graph.json`.
 
 ---
 
@@ -166,10 +167,14 @@ Distinguez les rumeurs du tome 03 des faits lors des consultations, des comptes 
 ## Compatibilité Obsidian (Optionnel)
 
 - Conservez toujours les liens Markdown relatifs standard (`[Nom](chemin/relatif/fichier.md)`) ; n'introduisez jamais de `[[wikiliens]]`.
-- Excluez `.obsidian/` des analyses du canon et des contrôles de fichiers orphelins.
-- Lorsque le frontmatter YAML optionnel (Niveau 2, consigné dans le `README.md` racine) est activé pour l'univers, gardez les dates `verifie` et `modifie` synchronisées avec le badge `> 🛡️` à chaque création, modification ou audit.
-- Lorsque les callouts MJ du Niveau 2 sont activés, formatez les blocs réservés au MJ en callouts repliables (`> [!warning]- Secret MJ`) tout en conservant les étiquettes `connaissances-campagne`.
-- Pour `10_chronologie/`, liez ou intégrez sur demande les exports HTML générés dans `exportations/`.
+- Respectez strictement la casse `README.md` (tout en majuscules) pour la compatibilité avec *Folder Notes* et les systèmes de fichiers sensibles à la casse.
+- Excluez `.obsidian/`, `*.canvas` et les dossiers dédiés de support/Excalidraw des analyses du canon et des contrôles de fichiers orphelins.
+- Pour « obsidianiser » une archive existante sans régénérer les dix tomes, utilisez le sous-flux dédié dans `init-monde` (`references/obsidian-vault.md`).
+- Lorsque le frontmatter YAML optionnel (Niveau 2, consigné dans le `README.md` racine) est activé, écrivez les dates comme chaînes YAML entre guillemets (`verifie: "AAAA-MM-JJ"` / `"NON_VALIDE"`, `modifie: "AAAA-MM-JJ"` / `""`), suivez le schéma uniforme (`type`, `tome`, `verifie`, `modifie`, `tags` + champs attestés), alignez sur le badge `> 🛡️` principal d'en-tête et **n'avancez pas `Modifié`** lors des migrations purement structurelles.
+- Lorsque les callouts MJ du Niveau 2 sont activés, utilisez des blocs repliables (`> [!warning]- Secret MJ`) avec une **ligne vide obligatoire** après tout badge `> 🛡️` (titres et badges restent à l'extérieur) ; n'ajoutez jamais automatiquement `MJ seul` à des sections incertaines et ne repliez pas les faits étiquetés `PJ`/`Groupe` dans `connaissances-campagne`.
+- Pour `10_chronologie/`, liez ou intégrez sur demande les exports HTML générés dans `exportations/` (ou ouvrez les `.mw` avec le plugin Obsidian **Markwhen**).
+- Gérez les tags hiérarchiques exclusivement dans le frontmatter YAML (`tags:`, sans `#` ni préfixes numériques de dossiers), le registre canonique `REGISTRE_TAGS.md` et les `colorGroups` de `.obsidian/graph.json` via `gerer-tags` (tags piliers réservés aux entités/thèmes clés approuvés par le MJ, toujours placés au-dessus des tags structurels génériques).
+- **CGU IA dans Obsidian** : ne recommandez jamais de connecter des jetons OAuth d'abonnements grand public (ex. Claude Pro/Max, Google Antigravity) dans des plugins tiers ; recommandez les outils officiels sur l'espace de travail, des modèles locaux ou des clés API officielles.
 
 ## Consignes propres au client
 
