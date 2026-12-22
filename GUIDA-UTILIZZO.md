@@ -1,6 +1,6 @@
 # Archivista di Campagna — Guida di Utilizzo
 
-Tutto ciò che serve per mettere a lavoro l'**Archivista di Campagna** al tuo tavolo: installazione, primi passi, riferimento completo delle **15 skill**, flussi di lavoro tipici, risoluzione dei problemi e FAQ.
+Tutto ciò che serve per mettere a lavoro l'**Archivista di Campagna** al tuo tavolo: installazione, primi passi, riferimento completo delle **16 skill**, flussi di lavoro tipici, risoluzione dei problemi e FAQ.
 
 * Copie localizzate di questa guida: [British English](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/en-gb/USAGE.md) · [Français](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/fr/GUIDE-UTILISATION.md) · [Deutsch](https://github.com/Jollyproxi/DMs_Companion/blob/main/locales/de/NUTZUNGSANLEITUNG.md) — vedi anche il [USAGE.md](https://github.com/Jollyproxi/DMs_Companion/blob/main/USAGE.md) di progetto sul branch `main`.
 * Usi **Obsidian**? Consulta la guida dedicata [GUIDA-OBSIDIAN.md](GUIDA-OBSIDIAN.md) (setup senza Git, configurazione Vault Livello 1 e funzioni Livello 2 con YAML, callout e dashboard).
@@ -45,7 +45,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | `CLAUDE.md` | Punto di ingresso per Claude Code. |
 | `.github/agents/archivista-di-campagna.agent.md` | La persona *Archivista di Campagna* (voce nella selezione agenti di VS Code). |
 | `.agents/agents/archivista-di-campagna.md` | La stessa persona in formato Antigravity: agente primario e subagent, con domande strutturate native. |
-| `.agents/skills/<skill>/SKILL.md` | Le 15 skill modulari (più i template in `references/`). |
+| `.agents/skills/<skill>/SKILL.md` | Le 16 skill modulari (più i template in `references/`). |
 | `GUIDA-UTILIZZO.md` | Questa guida. |
 | `GUIDA-OBSIDIAN.md` | Guida per usare il Vault Obsidian insieme all'Archivista AI (Livelli 1 e 2). |
 
@@ -54,7 +54,7 @@ npx skills add "https://github.com/Jollyproxi/DMs_Companion/tree/main/locales/$d
 | Harness | Cosa Succede |
 | :--- | :--- |
 | **VS Code / GitHub Copilot** | L'agente compare nella selezione agenti della chat; le skill sono disponibili come comandi `/slash`; le domande di approfondimento arrivano come prompt strutturati (`vscode_askQuestions`). |
-| **Antigravity (App, IDE, CLI)** | L'agente viene scoperto da `.agents/agents/` e le 15 skill da `.agents/skills/`, senza copie. Le domande di approfondimento usano il tool nativo `ask_question`, con lo stesso comportamento a pulsanti e caselle di VS Code. |
+| **Antigravity (App, IDE, CLI)** | L'agente viene scoperto da `.agents/agents/` e le 16 skill da `.agents/skills/`, senza copie. Le domande di approfondimento usano il tool nativo `ask_question`, con lo stesso comportamento a pulsanti e caselle di VS Code. |
 | **Claude Code** | `CLAUDE.md` viene caricato automaticamente. Se le skill non vengono rilevate, copia o crea un symlink di `.agents/skills/*` in `.claude/skills/`. |
 | **OpenAI Codex** | Apri la cartella della campagna. Per una skill scrivi «Usa `$verbale-sessione` per intervistarmi». Per delegare un compito scrivi «Usa il subagente `archivista-di-campagna` per controllare il verbale». |
 | **Cursor / OpenCode / Gemini CLI** | `AGENTS.md` e `.agents/skills/` vengono scoperti automaticamente; basta chiedere in linguaggio naturale. |

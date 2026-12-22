@@ -37,7 +37,17 @@ Prima di creare file o cartelle, poni al Master le seguenti domande (usando lo s
 
 9. Per i nuovi progetti usa come base `<Area_di_riferimento>/<Luogo_di_riferimento>/<Nome_PNG>.md` sotto la radice PNG, con un indice alla radice e ai livelli utilizzati. L’area può essere una regione o un altro raggruppamento stabile definito dal progetto. La collocazione segue il legame geografico o narrativo documentato. Presenta la struttura come base e raccogli eventuali personalizzazioni di nomi, livelli, categorie e gestione dei dati incerti. Passa a un archivio piatto solo su richiesta esplicita del Master. In quel caso salva le schede direttamente nella radice PNG e mantieni un solo indice per l’archivio. Registra la convenzione nel README del tomo dei personaggi.
 10. **`supporto_obsidian`**: *Vuoi configurare questa cartella anche come Vault di Obsidian?*
-   - Opzioni: *No (solo Markdown standard)*, *Sì — Livello 1 (Obsidian-Ready: `.obsidian/app.json` con link Markdown relativi e filtri per cartelle AI)*, *Sì — Livello 1 + 2 (Obsidian-Enhanced: aggiunge frontmatter YAML sincronizzato coi badge `🛡️`, callout collassabili per segreti DM e dashboard Obsidian opzionale)*.
+    - Opzioni:
+      - *No (solo Markdown standard)*
+      - *Sì — Livello 1 (Obsidian-Ready: `.obsidian/app.json` con link Markdown relativi e filtri per cartelle AI)*
+      - *Sì — Livello 1 + 2 (Obsidian-Enhanced: aggiunge frontmatter YAML sincronizzato coi badge `🛡️`, callout collassabili per segreti DM e dashboard Obsidian opzionale)*
+      - *Sì — Livello 1 + 2 + Extended Graph (aggiunge forme geometriche per `tipo`, proprietà `titolo:`, preset Graph View, segnalibri sottografici e stati ad isole)*
+11. **`indice_locale`**: *Vuoi attivare l'indice locale SQLite FTS5 + Grafo (`strumenti_indice/indice_vault.py`) per ricerche istantanee, filtri e navigazione del grafo da parte degli agenti AI?*
+    - Opzioni: *Sì (Consigliato — zero dipendenze, solo Python 3, funziona sia con sia senza Obsidian)* / *No (solo file Markdown e JSON)*.
+    - **Combinazioni supportate**:
+      - *Solo Indice*: richiama `indice-vault` → `inizializza-indice`, aggiorna `.gitignore` e costruisce `vault_index.db` (anche senza YAML).
+      - *Solo Obsidian (+ opzionale Extended Graph)*: applica `obsidian-vault.md` senza creare `strumenti_indice/`.
+      - *Entrambi insieme*: configura Obsidian (+ Extended Graph), installa `strumenti_indice/`, aggiunge `"strumenti_indice/"` a `userIgnoreFilters` di `.obsidian/app.json` e a `.gitignore`, ed esegue `build --sync-islands`.
 
 ---
 
@@ -81,7 +91,7 @@ Una volta ricevute le risposte del Master, genera la struttura modulare utilizza
 
 Richiamabile su un archivio **già popolato** senza rigenerare i dieci tomi. Segui integralmente [obsidian-vault](./references/obsidian-vault.md):
 
-1. **Intervista preliminare**: Livello (solo Livello 1 vs Livello 1 + 2), strategia retroattiva (completa, solo frontmatter, solo progressiva), cartelle di supporto/generate da escludere in `userIgnoreFilters` (visibili o nascoste con *Hide Folders*), motore di `DASHBOARD_OBSIDIAN.md` (**Bases**, **Dataview** o entrambi), aggiornamento `.gitignore` e controllo parser Markdown/WebApp locali.
+1. **Intervista preliminare**: Livello (Livello 1 vs Livello 1 + 2 vs Livello 1 + 2 + **Extended Graph**), **segnalibri sottografici** (`.obsidian/bookmarks.json`), **attivazione congiunta di `indice-vault`** (`strumenti_indice/indice_vault.py`), strategia retroattiva (completa, solo frontmatter, solo progressiva), cartelle di supporto/generate da escludere in `userIgnoreFilters` (visibili o nascoste con *Hide Folders*), motore di `DASHBOARD_OBSIDIAN.md` (**Bases**, **Dataview** o entrambi), aggiornamento `.gitignore` e controllo parser Markdown/WebApp locali.
 2. **Configurazione sicura**: gestisci `.obsidian/app.json` (creazione, popolamento se `{}`, oppure merge non distruttivo se già personalizzato) e proponi il pattern `.gitignore` (`.obsidian/*`, `!.obsidian/app.json`, `!.obsidian/graph.json`).
 3. **Migrazione non distruttiva** (se retroattiva): applica lo standard YAML (date quotate, campi base e specifici attestati, `tags:` gerarchici senza `#` né prefissi numerici) e i callout `> [!warning]- Segreto DM` (con riga vuota dopo eventuali badge `> 🛡️`), **senza avanzare `Modificato`** quando la lore non cambia.
 4. **Verifica finale automatica**: valida YAML, sincronizzazione 1:1 con i badge `🛡️` di testata, `0` `[[wikilink]]`, `0` link rotti introdotti, integrità delle etichette `conoscenze-campagna` e separazione tra badge e callout.

@@ -46,3 +46,9 @@ Questa skill governa la catalogazione formale di artefatti, reliquie e focus arc
 Se nel `README.md` radice è registrato **Obsidian Livello 2**:
 - Genera/aggiorna il frontmatter YAML (`tipo: oggetto`, `tomo` del tomo VIII, `verificato`/`modificato` come stringhe quotate sincronizzate col badge `> 🛡️` di testata, `categoria`, `custode`, `tags:` gerarchici senza `#` né prefissi numerici).
 - Nelle sezioni miste (es. statuto giuridico e spunti DM), incapsula in `> [!warning]- Segreto DM` solo i punti esplicitamente riservati al DM (con riga vuota dopo eventuali badge `> 🛡️`).
+
+
+## Richiamo *Index-First* & Extended Graph
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `neighbors` e `search` per verificare la propagazione incrociata (e spostamenti PNG) prima di modificare i file; al termine rilancia `build` (o `build --sync-islands` se Extended Graph è attivo).
+- Sui `README.md` di entità canoniche in modalità Obsidian + Extended Graph ricorda la proprietà YAML opzionale `titolo:`.

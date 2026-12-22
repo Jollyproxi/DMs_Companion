@@ -88,3 +88,9 @@ Se nel `README.md` radice è registrato **Obsidian Livello 2**:
   - **PG**: `tipo: pg` / `pg_modulo` / `pg_originale`, `tomo: "05_personaggi"`, `pg`, `campagna`.
   - **PNG**: `tipo: png`, `tomo: "05_personaggi"`, `stato`, `area`, `luogo`, `fazione`, `campagna` (solo dati canonici attestati, `""` se ignoto).
 - Incapsula i blocchi riservati al Master (`06_ganci_e_segreti_dm.md`, `## Segreti & Ganci DM`) in `> [!warning]- Segreto DM` con **riga vuota obbligatoria** dopo eventuali badge `> 🛡️`. Non collassare fatti con etichetta `PG`/`Party`.
+
+
+## Richiamo *Index-First* & Extended Graph
+
+- Se `strumenti_indice/indice_vault.py` è presente, usa `neighbors` e `search` per verificare la propagazione incrociata (e spostamenti PNG) prima di modificare i file; al termine rilancia `build` (o `build --sync-islands` se Extended Graph è attivo).
+- Sui `README.md` di entità canoniche in modalità Obsidian + Extended Graph ricorda la proprietà YAML opzionale `titolo:`.

@@ -4,7 +4,7 @@
 
 Entrambi lavorano sulla **stessa identica cartella locale** di file `.md`: nessun lock-in, nessuna esportazione proprietaria e **nessun obbligo di usare Git**.
 
-* Guida generale e catalogo delle 15 skill: [GUIDA-UTILIZZO.md](GUIDA-UTILIZZO.md)
+* Guida generale e catalogo delle 16 skill: [GUIDA-UTILIZZO.md](GUIDA-UTILIZZO.md)
 
 ---
 
@@ -13,7 +13,7 @@ Entrambi lavorano sulla **stessa identica cartella locale** di file `.md`: nessu
 Obsidian è un'app locale per note in Markdown: di per sé **non** include un agente AI integrato e non legge nativamente `AGENTS.md` o `.agents/skills/`. Il flusso più semplice e completo al 100% consiste nell'usare **due app puntate sulla stessa cartella del Vault**:
 
 1. **Obsidian** — tieni aperto il tuo mondo come Vault per leggere schede, esplorare il Graph View, tenere chiusi i segreti DM al tavolo e consultare le dashboard.
-2. **Un'app AI compatibile con Agent Skills** — apri **la stessa identica cartella** in **Antigravity**, **Cursor**, **VS Code + GitHub Copilot**, **Claude Code**, **OpenAI Codex**, **OpenCode** o **Gemini CLI** per eseguire tutte le 15 skill dell'Archivista (`init-mondo`, `verbale-sessione`, `dossier-personaggio`, `audit-passo-passo`, `gestisci-tag`, ecc.).
+2. **Un'app AI compatibile con Agent Skills** — apri **la stessa identica cartella** in **Antigravity**, **Cursor**, **VS Code + GitHub Copilot**, **Claude Code**, **OpenAI Codex**, **OpenCode** o **Gemini CLI** per eseguire tutte le 16 skill dell'Archivista (`init-mondo`, `verbale-sessione`, `dossier-personaggio`, `audit-passo-passo`, `gestisci-tag`, ecc.).
 
 Ogni modifica salvata dall'Archivista su disco si aggiorna in tempo reale dentro Obsidian.
 
@@ -64,14 +64,17 @@ Se attivi anche il **Livello 1 + 2**, l'Archivista applica convenzioni pensate a
 - **Obsidian Bases** (nativo) oppure **Dataview** (attiva *Enable JavaScript Queries* per `dataviewjs`).
 - **Hide Folders** (nasconde cartelle nella barra laterale; distinto da `userIgnoreFilters` di `app.json`).
 - **Folder Notes** (*Inside folder*, template `README`, casing rigoroso `README.md`, *Sync folder name: OFF*, *Auto-create: OFF*, *Hide folder note: ON*).
-- **Omnisearch**, **Hover Editor**, **Markwhen**, **Iconize** (Lucide `Li...`), **Style Settings** (+ *ITS Theme*).
+* **16 skill modulari**: oltre a `gestisci-tag`, la nuova skill **`indice-vault`** gestisce l'indice locale SQLite FTS5 + Grafo (`strumenti_indice/indice_vault.py`, zero dipendenze Python 3, utile anche senza Obsidian; per eventuali strumenti Python ausiliari usa `uv` o `python -m venv .venv`).
+* **Extended Graph e segnalibri sottografici**: forme geometriche per `tipo`, proprietà opzionale `titolo:` nei `README.md` di entità, pesi/forze collaudati per `.obsidian/graph.json`, segnalibri in `.obsidian/bookmarks.json` e stati ad isole pinnati sincronizzabili con `indice_vault.py sync-islands`.
+* **Omnisearch**, **Hover Editor**, **Markwhen**, **Iconize** (Lucide `Li...` uniformi), **Style Settings** (+ *ITS Theme*).
+* Per **Omnisearch** consiglia `ignoreDiacritics: true` e `excerptSkipFrontmatter: true`; per **Hide Folders** ricorda di aggiungere `strumenti_indice` se vuoi nasconderla dal File Explorer.
 - **Excalidraw** (cartella dedicata fuori dalla radice) e **Obsidian Git** (**auto-commit / auto-push OFF** insieme agli agenti AI).
 
 ---
 
 ## 5. FAQ per Utenti Obsidian
 
-* **Posso usare le 15 skill *dentro* Obsidian con un plugin di chat/RAG?**
+* **Posso usare le 16 skill *dentro* Obsidian con un plugin di chat/RAG?**
   I normali plugin chat/RAG di Obsidian (ricerca semantica o chat con le note) sono utili per fare domande sul testo, ma **non** leggono né eseguono automaticamente `.agents/skills/*/SKILL.md` o `AGENTS.md`. Per avere le interviste guidate e gli audit notarili dentro la sidebar di Obsidian servirebbe un plugin wrapper/terminale collegato a Claude Code, OpenCode o un motore agente analogo; con il flusso **Due App sulla stessa cartella** invece hai subito il 100% delle funzionalità.
 * **Posso collegare un abbonamento AI consumer (es. Claude Pro/Max, Google Antigravity) dentro un plugin di terze parti in Obsidian?**
   **No — evita di collegare token OAuth di abbonamenti consumer in plugin di terze parti**, perché potrebbe violare i TOS dei provider. Usa invece gli strumenti ufficiali sul workspace (flusso Due App), modelli locali oppure API key ufficiali.
