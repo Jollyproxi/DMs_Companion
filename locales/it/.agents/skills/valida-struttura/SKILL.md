@@ -43,7 +43,7 @@ Verifica che ciascuna cartella e sottocartella principale contenga un file `READ
 Scansiona i collegamenti relativi nei file `.md` (es. `[Nome](../../05_personaggi/...)`) per verificare che i file target esistano effettivamente sul disco, segnalando eventuali percorsi errati o ridenominazioni non sincronizzate.
 
 ### D. File Orfani o Fuori Posto
-Individua file `.md` salvati nella radice del progetto o in percorsi non canonici che dovrebbero essere collocati all'interno di uno dei dieci tomi specifici (escludendo i file master radice canonici come `README.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDA-UTILIZZO.md`, `GUIDA-OBSIDIAN.md`, `BIBBIA DELL'AMBIENTAZIONE.md`, `STATO_REVISIONE.md`, `DASHBOARD_OBSIDIAN.md`). Per la validazione sintattica e incrociata dei sorgenti `.mw` in `10_timeline/markwhen/`, si integra con la skill `timeline-markwhen` (`valida-mw`).
+Individua file `.md` salvati nella radice del progetto o in percorsi non canonici che dovrebbero essere collocati all'interno di uno dei dieci tomi specifici (escludendo i file master radice canonici come `README.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDA-UTILIZZO.md`, `GUIDA-OBSIDIAN.md`, `BIBBIA DELL'AMBIENTAZIONE.md`, `STATO_REVISIONE.md`, `DASHBOARD_OBSIDIAN.md`, `REGISTRO_TAG.md`). Per la validazione sintattica e incrociata dei sorgenti `.mw` in `10_timeline/markwhen/`, si integra con la skill `timeline-markwhen` (`valida-mw`).
 
 ### E. Copertura dei Nomi Propri Collegati
 Verifica che ogni nome proprio di entità censita (PG, PNG, fazioni, casate, città, luoghi, oggetti magici, usanze, festival, eventi…) compaia nel testo come **collegamento Markdown** al file `.md` canonico dell'entità e non come semplice testo nudo (regola dei nomi-propri-collegati, con le eccezioni previste). La scansione analitica e la conversione dei nomi sono demandate alla skill `collega-nomi-propri`, di cui questo pilastro costituisce il controllo diagnostico di superficie.
@@ -60,7 +60,7 @@ Verifica che ogni nome proprio di entità censita (PG, PNG, fazioni, casate, cit
    - Analizza le stringhe di link `[Testo](percorso)` e verifica l'esistenza del file tramite path relativo.
    - Ispeziona la radice per rilevare file orfani.
    - Controlla che i nomi propri di entità censite compaiano come collegamenti e non come testo nudo (per l'analisi approfondita delega a `collega-nomi-propri`).
-   - *(Se `.obsidian/` è presente)* Controllo opzionale Vault: segnala eventuali `[[wikilink]]` residui nei file `.md` del canone e, se il frontmatter YAML di Livello 2 è attivo nel mondo, eventuali disallineamenti di data tra frontmatter YAML e badge `🛡️`.
+   - *(Se `.obsidian/` è presente)* Controllo opzionale Vault: verifica il casing rigoroso `README.md` (segnala `Readme.md`/`readme.md`), la validità sintattica del frontmatter YAML, la riga vuota obbligatoria tra badge `> 🛡️` e callout `> [!warning]-`, l'assenza di `[[wikilink]]` residui, l'esclusione di `.obsidian/`, `*.canvas` e cartelle Excalidraw dedicate dai file orfani, eventuali disallineamenti di data tra frontmatter YAML e badge `🛡️` di testata (se Livello 2 è attivo) e, se `REGISTRO_TAG.md` è presente, eventuali disallineamenti di tag/registro (demandando la verifica completa a `gestisci-tag` → `verifica-tag`).
 3. **Produzione del Report Diagnostico**:
    - Mostra al Master un riepilogo sintetico:
      - 🟢 **Conformità Alberatura**: [OK / Segnalazioni Tomi Mancanti]

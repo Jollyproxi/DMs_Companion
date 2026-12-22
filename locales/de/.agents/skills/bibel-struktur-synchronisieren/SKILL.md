@@ -168,3 +168,8 @@ Nach Abschluss jeder Operation:
 ## Klatsch und Gerüchte
 
 Erhalte Status, Zuschreibung und Variantenlinks. Gib Aussagen als überliefert wieder. Trage ein Ereignis erst bei unabhängiger Bestätigung in die Chronik ein.
+
+## Obsidian-Kompatibilität (Stufe 2, Optional)
+
+- In **`Bibel-generieren`** und **`Bibel-aktualisieren`**: entferne **immer** das YAML-Frontmatter (`--- ... ---`) jedes einzelnen Moduls vor dem Zusammenführen in die monolithische Bibel (behalte nur das optionale Kopf-Frontmatter der Bibel). Erhalte `> [!warning]- SL-Geheimnis`-Callouts (mit Leerzeile nach jedem `> 🛡️`-Badge) und `kampagnenwissen`-Markierungen unverändert.
+- In **`Struktur-JSON-generieren`** und **`Struktur-JSON-aktualisieren`**: ignoriere YAML-Frontmatter beim Parsen von H1-Überschriften, Schlüsselkonzepten, Tabellen und SL-Notizen.

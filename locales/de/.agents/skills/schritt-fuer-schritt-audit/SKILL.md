@@ -78,5 +78,6 @@ Nach der Validierung jedes Blocks oder Elements wird das offizielle Markdown-Bad
 
 4. **Speicherung & Abschluss**:
    - Wende die Änderungen mit den Bearbeitungswerkzeugen direkt auf die Datei an.
+   - Wenn **Obsidian Stufe 2** in der Wurzel-`README.md` aktiv ist, aktualisiere `geprueft` und `geaendert` (quotierte YAML-Strings) im Frontmatter gleichzeitig mit dem primären Kopf-`> 🛡️`-Badge.
    - Fahre mit dem nächsten Schritt fort, bis die Datei abgeschlossen ist.
    - Rufe am Dateiende den Skill `pruefungsstatus` auf, um das Übersichts-Dashboard `PRUEFUNGSSTATUS.md` zu aktualisieren.

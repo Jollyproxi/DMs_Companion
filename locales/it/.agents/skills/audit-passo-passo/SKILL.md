@@ -81,5 +81,6 @@ Al termine della validazione di ciascun blocco o elemento, viene apposto il badg
 
 4. **Persistenza & Chiusura**:
    - Applica le modifiche direttamente sul file con gli strumenti di editing.
+   - Se nel `README.md` radice è attivo **Obsidian Livello 2**, aggiorna contestualmente `verificato` e `modificato` (stringhe YAML quotate) nel frontmatter quando cambia il badge `> 🛡️` primario di testata.
    - Prosegui con il passo successivo finché il file non è completato.
    - Al termine del file, invoca la skill `stato-revisione` per aggiornare la dashboard riassuntiva `STATO_REVISIONE.md`.

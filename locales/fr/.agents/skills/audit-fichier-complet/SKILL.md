@@ -55,6 +55,7 @@ Si le fichier est découpé en sections thématiques (`## Titre`), placez le bad
 
 4. **Application des Balises** :
    - Après confirmation, appliquez les modifications et apposez les badges `> 🛡️ *Vérifié : [DATE_DU_JOUR] | Modifié : [DATE_DU_JOUR]*` sur chaque section validée.
+   - Lorsque **Obsidian Niveau 2** est activé dans le `README.md` racine, mettez simultanément à jour `verifie` et `modifie` (chaînes YAML entre guillemets) dans le frontmatter avec le badge principal d'en-tête.
 
 5. **Actualisation du Tableau de Bord** :
    - Appelez la compétence `statut-revision` pour actualiser la synthèse globale dans `STATUT_REVISION.md`.
