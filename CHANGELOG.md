@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v0.2.3] - 2026-12-22
+
+### Fixed
+
+* Enforced the exact 18-key `engineOptions` whitelist expected by `extended-graph/main.js` across all four localised indexer scripts (`it`, `en-gb`, `fr`, `de`), preventing `.obsidian/graph.json` UI keys (`scale`, `close`, `collapse-*`) from leaking into states and adding `localBacklinks`, `localForelinks`, `localInterlinks`, and `localJumps`.
+* Preserved the protected plugin system state `id: "default-vault"` (even when `replace_default_states: true` is active, unless overridden explicitly).
+* Always emitted required state fields (`toggleTypes: {}`, `logicTypes: {}`, `collapsedLegendRows`, `enableLayers: false`, `currentLayerLevel: 0`) and fixed `collapsedLegendRows` detection to read from custom config, existing states, or active `additionalProperties`.
+* Calibrated default island scale (`node_spacing: 250–320`), dynamic ring radii (`compute_ring_radius`), and hub-anchored repulsion (80 iterations) to prevent overlapping clusters at `nodeSizeMultiplier: 1.6–1.95`.
+* Aligned `search` queries with `pinNodes` across universal pinned states (`focus-pg-costellazioni`, `focus-campagna-attiva`, `arcipelago-lore-istituzioni`, `focus-segreti-dm`, and equivalents).
+* Removed duplicated `rules.get("area") or rules.get("area")` check in `sync_islands`.
+
+### Added
+
+* Added `include_types`, `exclude_types`, `islands[].fallback: true`, and automatic `path:"..."` `colorGroups` generation for custom island configs (`isole_custom.json` and equivalents), updated across all four reference docs.
+* Added prefix matching on `--tag` in `search` and `filter`, non-meta-first `resolve_node` ordering (exact stem → exact title → partial), and UTF-8 `stdout`/`stderr` reconfiguration for Windows consoles.
+
 ## [v0.2.2] - 2026-12-22
 
 ### Fixed
@@ -78,7 +94,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 * Removed unsupported `call_mcp_tool` references from standalone agent definitions across locales.
 * Fixed installation examples, multi-choice Codex prompts, version synchronisation, and minor typos across locales.
 
-[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.3...HEAD
+[v0.2.3]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.2...v0.2.3
 [v0.2.2]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.1...v0.2.2
 [v0.2.1]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/Jollyproxi/DMs_Companion/compare/v0.1.1...v0.2.0

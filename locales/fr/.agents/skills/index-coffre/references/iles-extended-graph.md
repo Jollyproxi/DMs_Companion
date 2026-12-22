@@ -7,7 +7,9 @@ python outils_index/index_coffre.py sync-islands
 ## 1. États universels pilotés par les données
 
 Générés uniquement si les nœuds/tags correspondants existent dans `vault_index.db` :
-`zones-par-type`, `archipel-geographique`, `geopolitique-factions-zones`, `reseau-factions`, `focus-intrigues`, `focus-pj-constellations`, `focus-campagne-active`, `archipel-lore-institutions`, `focus-secrets-mj`, `global-compact`.
+`zones-par-type`, `archipel-geographique`, `geopolitique-factions-zones`, `reseau-factions`, `focus-intrigues`, `focus-pj-constellations`, `focus-campagne-active`, `archipel-lore-institutions`, `focus-secrets-mj`, `default-vault`.
+
+> **Schéma** : chaque état exporte `toggleTypes: {}`, `logicTypes: {}`, `collapsedLegendRows`, `enableLayers: false`, `currentLayerLevel: 0` et un `engineOptions` plat limité aux 18 clés valides. Les états custom acceptent aussi `include_types`, `exclude_types`, `replace_default_states`, `islands[].node_spacing`, `islands[].fallback: true` et `islands[].color_query`.
 
 ## 2. Surcharge optionnelle : `outils_index/iles_custom.json`
 
